@@ -588,3 +588,6 @@ marking the old one superseded.
   records. Verified all newly written issue URLs through the GitHub API,
   including the Open Design URL corrected from a guessed org to `nexu-io`.
   No PR body, issue comment or remote state changed.
+- 2026-11-16 — Supersedes the two long entries above. Mock detail:
+  `docs/mocks/README.md`. Paradev #9271 binding detail:
+  `issues/paradev-9271.md`.
