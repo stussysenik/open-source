@@ -14,8 +14,8 @@ installed-copy lookup and resolves the project's own declared range, including p
 `catalog:` references. The docgen version helper uses that option. Default behavior
 for all other callers is unchanged.
 
-AI assistance: Claude (via OpenCode) wrote the fix and regression tests; a human
-reviewed the diff and gates.
+AI assistance: an AI assistant (Hy4 Flash Free) running in OpenCode wrote the
+fix and regression tests; a human reviewed the diff and gates.
 
 ## Checklist for Contributors
 

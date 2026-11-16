@@ -2,6 +2,17 @@
 
 ## Active
 
+- LIVE: Storybook PR #37488 `CLI: Use the declared TypeScript version for
+  docgen checks` opened 2026-11-16 on
+  `stussysenik:fix/storybook-37377-ts-declared-version` → `next`. Closes
+  Storybook #37377. Four files +46/−7. Staff-engineer verification on the exact
+  pushed tree: red 2 fails by reverting only the source files, green 70/70,
+  broad suites 1046/1046, fmt/lint/CLI tsc exit 0; core tsc's 16 errors are all
+  in untouched files. Maintainer edits on, AI tool disclosed, issue
+  cross-reference confirmed. Danger JS, agentscan, get-branch, get-parameters
+  pass; aggregate Danger fails only on the two maintainer-only label checks.
+  Owner acts: respond within 3 days, prompt maintainer for `bug`/`qa:skip`,
+  reply to human review. Record: `issues/storybook-37377.md`.
 - LIVE: Storybook PR #37487 `CLI: Name the preview file in storySort migration
   error` opened 2026-11-16 on `stussysenik:fix/story-sort-error-file` → `next`.
   Closes Storybook #37381. Two files +24/−6, all gates re-verified green before

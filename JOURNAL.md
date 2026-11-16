@@ -460,3 +460,26 @@ marking the old one superseded.
   lint 0, typecheck 42/42. `test:e2e` is 26/27 with one pre-existing flake —
   the same test fails identically on the pristine base. No push, no PR; draft
   body and named gaps in `issues/paradev-6698.md`.
+
+- 2026-11-16 — Published the second PR. The owner's directive to "create another
+  PR and attack an issue like a staff engineer" was treated as explicit
+  authorization for this one publication. Picked Storybook #37377 (`sev:S3`,
+  false TypeScript 7 automigration warning in a pnpm monorepo) over #37373 and
+  #37382: genuine user-visible bug with a pinned repro, no competing PR
+  (#37345 only references #37373 and is merged and unrelated), and a minimal
+  opt-in fix that preserves behavior for every other caller. Before publishing I
+  re-derived the bug myself: reverted only the two source files to `next` while
+  keeping the new tests and watched the exact 2 red assertions
+  (`{ version: '7.0.2' }` → null, `'7.0.2'` → `'6.0.2'`), restored to 70/70 green,
+  then ran broad suites 1046/1046 and fmt/lint/CLI tsc exit 0. Verified all 16
+  core tsc errors sit in untouched files, so the branch adds none. Checked every
+  caller of the changed API: all others use the single-argument form. Pushed
+  `fix/storybook-37377-ts-declared-version` (`36200fa`) to the existing fork and
+  opened PR #37488 against `next` with `Closes #37377`, maintainer edits on,
+  AI tool disclosed (corrected the draft's wrong tool name), issue cross-reference
+  confirmed. No AI comment posted — CONTRIBUTING.md:29 hides low-value AI
+  comments and requires a real person to respond within 3 days. Danger JS,
+  agentscan, get-branch and get-parameters pass; aggregate Danger fails only on
+  the two maintainer-only label checks (`bug` via bot, `qa:skip` via human).
+  Owner acts on both #37487 and #37488: respond within 3 days, prompt a
+  maintainer for the labels, reply to human review.

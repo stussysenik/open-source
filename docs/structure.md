@@ -34,6 +34,7 @@ open-source/
 | Paradev #9271 | `~/Desktop/paradev` | `fix/sidebar-pinned` | code at `240aca093`, no PR |
 | Open Design #9481 | `~/Desktop/open-design` | `fix/design-files-tab-close` | all four asks, commits `fdc80b8`/`cbc073f`/`ecd30e5`, no fork or PR |
 | Storybook #37381 | `~/Desktop/storybook` | `fix/story-sort-error-file` | PR #37487 open on `next`, fork `stussysenik/storybook` |
+| Storybook #37377 | `~/Desktop/storybook` | `fix/storybook-37377-ts-declared-version` | PR #37488 open on `next`, same fork |
 
 A fork is created only when the owner authorizes a PR. No worktree is open:
 there is one in-flight change per clone. Never edit one repo's source from

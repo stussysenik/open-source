@@ -10,7 +10,7 @@ outside this pass); branches 2–4 are local and PR-ready. No other PR was opene
 | `fix/story-sort-error-file` | `5afe1b7` | #37381 | 2 | +24/−6 | PR #37487 open |
 | `fix/storybook-37373-default-viewport` | `30e910d` | #37373 | 3 | +120/−0 | local |
 | `docs/storybook-37382-skills-requirement` | `68a8842` | #37382 | 3 | +11/−1 | local |
-| `fix/storybook-37377-ts-declared-version` | `36200fa` | #37377 | 4 | +46/−7 | local |
+| `fix/storybook-37377-ts-declared-version` | `36200fa` | #37377 | 4 | +46/−7 | PR #37488 open |
 
 ## Review one branch
 

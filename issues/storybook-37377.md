@@ -1,8 +1,11 @@
 # Storybook #37377 — false TypeScript 7 automigration warning
 
-Status: implemented and verified, waiting on owner to publish. 2026-11-16.
+Status: PR #37488 open on `next`, waiting on review. 2026-11-16.
 Issue: https://github.com/storybookjs/storybook/issues/37377
-Base: `next` at `5aea8b6`. Publishing is an owner gate.
+PR: https://github.com/storybookjs/storybook/pull/37488
+Base: `next` at `5aea8b6`. Head: `stussysenik:fix/storybook-37377-ts-declared-version`.
+Maintainer edits enabled, `Closes #37377`, AI tool disclosed, issue
+cross-reference confirmed.
 
 ## Why this issue
 
@@ -60,10 +63,26 @@ Branch `fix/storybook-37377-ts-declared-version`, commit `36200fa`
 | `tsc --noEmit -p code/lib/cli-storybook/tsconfig.json` | exit 0 |
 | Post-commit targeted test | 38 passed |
 
-`tsc --noEmit -p code/core/tsconfig.json` reports six errors in untouched files
-(`csf-factories.test.ts`, `globals.ts`, `renderToCanvas.tsx`). The same command on
-`next` with these changes stashed reports the identical six errors, so they are
-pre-existing and not from this branch.
+Re-verified 2026-11-16 on the exact tree pushed: red proof by reverting only the
+two source files to `next` while keeping the new tests — 2 failed
+(`expected { version: '7.0.2' } to be null`, `expected '7.0.2' to be '6.0.2'`);
+restored → 70/70 green; fmt/lint/CLI tsc exit 0; automigrate +
+js-package-manager 1046/1046.
+
+`tsc --noEmit -p code/core/tsconfig.json` reports 16 errors, all in untouched
+files (`.storybook/preview.tsx`, `addons/docs`, `csf-factories.test.ts`, …).
+None reference `JsPackageManager.ts`, `docgen-typescript.ts` or any
+`js-package-manager` file, so this branch adds no new core type error. The
+earlier record's "six errors" was a narrower earlier invocation; the count
+varies with tsconfig state, the invariant is that none touch the changed files.
+
+## Live PR status
+
+Fork `stussysenik/storybook` already existed; pushed the branch and opened PR
+#37488 against `next` with `Closes #37377`. Corrected the drafted body's tool
+disclosure to name the actual assistant. Cross-reference confirmed on issue
+#37377. Checks at creation: Danger JS, agentscan, Greptile pending;
+get-branch and get-parameters pass; CircleCI skips fork PRs.
 
 PR body: `issues/storybook-37377-pr-body.md`.
 Review map: `issues/storybook-branches.md`.
