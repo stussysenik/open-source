@@ -136,6 +136,11 @@ marking the old one superseded.
   The commit also picked up `docs/paradev-conventions.md`, an untracked upstream
   conventions note that appeared in the working tree during this session; it
   was left intact and committed as-is, not authored by this change.
+- Committed the open-design fix locally as `fdc80b8` on
+  `fix/design-files-tab-close`; no fork, push or PR. Switched to the separate
+  Paradev clone on `fix/sidebar-pinned` and re-ran its gates: targeted shortcut
+  test 1 pass / 0 fail, `bun run lint` exit 0, `bun run typecheck` 42/42. The
+  two repos stay in their own clones and branches; no worktree was created.
 - Rechecked the owner's hypothesis with the fix temporarily de-applied. With a
   real project and workspace present: collapsing the Projects **section** header
   unmounts Pinned (bug), but collapsing only the Demo Project row leaves Pinned
@@ -166,3 +171,13 @@ marking the old one superseded.
   files" is our house ceiling for #9271, not upstream format. Exact upstream
   items added to `docs/paradev-conventions.md` and the correction recorded in
   `tasks/lessons.md`.
+- Reviewed the owner-edited body of #9821. Template shape, four test bullets and
+  real before/after images are in place. Three fixes reported: the "Allow edits
+  from maintainers" tick is false (`maintainer_can_modify=false`), "one concern,
+  three files" is a house rule that must not sit in the upstream checklist, and
+  "Fix for #9271" should be "Fixes #9271" to auto-close. Recorded in
+  `issues/paradev-9271.md`. No publishing action.
+- Documented the follow-up loop in `docs/paradev-conventions.md`: both comment
+  streams, defect-vs-preference triage, local gates, and the head-branch trap —
+  #9821 points at fork `main`, so a push to `fix/sidebar-pinned` alone does not
+  update it. Reply text stays owner-written.

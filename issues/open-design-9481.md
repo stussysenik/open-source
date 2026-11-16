@@ -1,6 +1,7 @@
 # Open Design #9481 — Design Files tab cannot be closed
 
-Status: fix on a local branch, tests and build green. No fork, push or PR.
+Status: fix committed on a local branch at `fdc80b8`; tests, build and real-app
+visual check green. No fork, push or PR.
 Opened: 2026-11-16 upstream. Record created: 2026-11-16.
 
 ## Links
@@ -44,10 +45,13 @@ through the daemon, so the hidden flag has one home.
 - Green: both pass after the fix.
 - Full affected suites: 221 passed, 3 skipped (web); 3 passed (daemon).
 - Web typecheck, daemon typecheck, web production build: exit 0.
-- Visual: pending real-app screenshot.
+- Visual: real app via `pnpm tools-dev start web`; close, reopen and reload
+  persistence observed. Shots and verdict in
+  `docs/mocks/2026-11-16-open-design-9481/`.
 
 ## Activity
 
 - 2026-11-16 — Selected under owner direction; no claim and no open PR found.
 - 2026-11-16 — Cloned upstream, wrote red tests, applied the smallest fix,
   ran suites, typechecks and production build green.
+- 2026-11-16 — Committed `fdc80b8` on `fix/design-files-tab-close`. No fork.

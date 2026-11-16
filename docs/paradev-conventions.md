@@ -115,6 +115,20 @@ git fixtures fail at `git update-ref` status 129.
    We may set state only; the owner edits the body.
 6. Check "Allow edits from maintainers" on fork PRs.
 
+## Follow-up loop (reviewer feedback)
+
+1. Read both streams: issue comments (`/issues/<n>/comments`) and inline review
+   comments (`/pulls/<n>/comments`). Bots post in both.
+2. Real defect → fix now. Preference → one-line reason, then defer.
+3. Edit, run lint + typecheck + targeted test, commit.
+4. Push to the PR **head** branch — only after the owner's explicit yes.
+   #9821's head is fork `main`, not `fix/sidebar-pinned`. A push to the topic
+   branch alone does not update this PR. For #9821, work on `main`.
+5. CI reruns on the new commit. The owner posts a short factual reply in the
+   thread; the agent drafts but never posts without a yes.
+6. If closed, log the stated reason in `JOURNAL.md`. Do not reopen the same
+   change without new evidence.
+
 ## Sources
 
 1. `CONTRIBUTING.md` and `.github/pull_request_template.md` in upstream `main`.

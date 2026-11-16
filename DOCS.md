@@ -3,12 +3,13 @@
 ## Active
 
 - Paradev #9271 is complete (fix, gates, screenshots) on branch
-  `fix/sidebar-pinned` at `240aca093`. No PR open. Awaits the owner's PR
+  `fix/sidebar-pinned` at `240aca093`. Re-verified 2026-11-16: targeted test
+  green, lint exit 0, typecheck 42/42. No PR open. Awaits the owner's PR
   authorization and message.
-- Open Design #9481 fix is on branch `fix/design-files-tab-close` in
-  `~/Desktop/open-design`. Red tests, full suites, both typechecks, production
-  build and real-app screenshots all pass. No fork, push or PR. See
-  `issues/open-design-9481.md` and `docs/decisions/ADR-002.md`.
+- Open Design #9481 fix is committed as `fdc80b8` on
+  `fix/design-files-tab-close` in `~/Desktop/open-design`. Red tests, full
+  suites, both typechecks, production build and real-app screenshots all pass.
+  No fork, push or PR. See `issues/open-design-9481.md` and `ADR-002`.
 - No fork or PR for open-design yet: publishing stays an owner gate. The owner
   writes the PR message.
 - Onlook dropped: dormant since 2026-07-22, retired docs. See `ADR-001`.

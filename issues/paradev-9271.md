@@ -117,6 +117,9 @@ in R1 before widening the diff.
   [SUPERSEDED] The owner had not authorized the PR or its message. PR #9821
   was closed the same day at the owner's request. The fork branch and commit
   remain; no reviewer replies were posted.
+- 2026-11-16 — Re-verified on branch `fix/sidebar-pinned`: targeted shortcut
+  test 1 pass / 0 fail, `bun run lint` exit 0, `bun run typecheck` 42/42.
+  Paradev work stays in `~/Desktop/paradev`, separate from open-design.
 
 ## Visual verification
 
@@ -169,6 +172,21 @@ in R1 before widening the diff.
   owner's comment: `I have read the CLA Document and I hereby sign the CLA`.
 - `CONTRIBUTING.md` requires real clicks, not injected DOM state, for evidence.
   Our collapse click was real; the pin was seeded in localStorage. Named gap.
+
+## PR body review (2026-11-16)
+
+Reviewed the live body of #9821 as edited by the owner.
+
+- Good: `## What & why`, `## How I tested it`, `## Checklist` match the
+  contributor template. The four test bullets use `<check> — <result>`.
+  Real before/after images are attached from `user-attachments/assets/`.
+  The false CLA claim and the stale "no screenshots" line are gone.
+- Fix 1: `maintainer_can_modify=false` but the checklist ticks "Allow edits
+  from maintainers". False tick. The author must tick the box in the PR UI.
+- Fix 2: "One concern, three files" is our house ceiling, not upstream format.
+  Replace with the upstream "I have signed the CLA" item, left unticked.
+- Fix 3: "Fix for #9271" does not auto-close. Use "Fixes #9271".
+- FYI: PR head is fork `main`, not `fix/sidebar-pinned`. Fine for a reopen.
 
 ## Outcome
 
