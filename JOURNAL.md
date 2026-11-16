@@ -578,3 +578,13 @@ marking the old one superseded.
   target-repo source change.
 - 2026-11-16 — Committed the mock treatments and their doc updates locally as
   `docs(mocks): complete issue treatments`. No push, no PR.
+- 2026-11-16 — Audited link binding both ways. Live PR bodies: Storybook #37488
+  `Closes #37377`, #37487 `Closes #37381`, Argent #2001 `Fixes #1969`, #2002
+  `Fixes #1971`. Paradev #9821 says `Fix for #9271`, not an auto-close keyword;
+  owner-only body edit still pending. Rebuilt `issues/README.md` as the index
+  of 14 records with each issue URL paired to its PR URL, added the live #9821
+  link to `issues/paradev-9271.md` and refreshed its stale status and outcome,
+  and added full issue URLs to the five Storybook PR body drafts and three PR
+  records. Verified all newly written issue URLs through the GitHub API,
+  including the Open Design URL corrected from a guessed org to `nexu-io`.
+  No PR body, issue comment or remote state changed.

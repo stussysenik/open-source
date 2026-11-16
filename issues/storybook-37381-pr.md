@@ -1,7 +1,8 @@
 # PR draft — Storybook #37381
 
 Status: PUBLISHED 2026-11-16 as PR
-https://github.com/storybookjs/storybook/pull/37487. Fork created, branch
+https://github.com/storybookjs/storybook/pull/37487. Issue:
+https://github.com/storybookjs/storybook/issues/37381. Fork created, branch
 pushed, PR open on `next`, maintainer edits enabled, issue cross-reference
 confirmed. Manual test steps in the body are intentionally unchecked.
 

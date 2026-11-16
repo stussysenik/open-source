@@ -1,7 +1,8 @@
 # Argent #1971 — PR #2002 (live)
 
 - Prepared 2026-11-16. Status: **published 2026-11-16 as PR #2002**.
-- URL: https://github.com/software-mansion/argent/pull/2002
+- PR: https://github.com/software-mansion/argent/pull/2002
+- Issue: https://github.com/software-mansion/argent/issues/1971 — body opens with `Fixes #1971`.
 - Repo: `~/Desktop/argent`; fork remote `stussysenik/argent` (already existed
   from PR #2001).
 - Branch: `fix/upload-stream-fd-leak` → base `main`, head `63858cbb`.

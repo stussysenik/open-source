@@ -1,11 +1,12 @@
 # Paradev #9271 — Pinned section hides when Projects collapses
 
-Status: code ready in fork; PR closed on owner request. Owner writes the next PR message.
+Status: PR #9821 open, waiting on human maintainer review. 2026-11-16.
 Opened: 2026-11-02 upstream. Record created: 2026-11-16.
 
 ## Links
 
 - Issue: https://github.com/ParadevAI/Paradev/issues/9271
+- Live PR: https://github.com/ParadevAI/Paradev/pull/9821
 - Prior attempt: https://github.com/ParadevAI/Paradev/pull/9317
 - Decoupling reference: commit `961cb5a01` (#6871)
 - Fork: https://github.com/stussysenik/paradev
@@ -122,6 +123,13 @@ in R1 before widening the diff.
   Paradev work stays in `~/Desktop/paradev`, separate from open-design.
 - 2026-11-16 — `bun run build` exit 0: 2/2 tasks, arm64 DMG and zip produced
   in `apps/desktop/release/`. Ad-hoc signing, no notarization attempted.
+- 2026-11-16 — PR #9821 reopened at the owner's `let's reopen it`. Live state
+  checked via API: OPEN, not draft, not merged, head `main` at `240aca093`.
+  https://github.com/ParadevAI/Paradev/pull/9821
+- 2026-11-16 — Link binding checked on all five live PRs. Storybook #37488
+  says `Closes #37377`, #37487 says `Closes #37381`; Argent #2001 says
+  `Fixes #1969`, #2002 says `Fixes #1971`. PR #9821 says `Fix for #9271`,
+  which is not an auto-close keyword. Owner-only body edit still pending.
 
 ## Visual verification
 
@@ -193,6 +201,8 @@ Reviewed the live body of #9821 as edited by the owner.
 ## Outcome
 
 Code ready at `240aca093` on local branch `fix/sidebar-pinned` in
-`~/Desktop/paradev`. PR #9821 closed unmerged. Next PR needs the owner's CLA
-comment, owner-written message, and explicit authorization. Upstream format:
+`~/Desktop/paradev`. PR #9821 is open and waiting on human review.
+https://github.com/ParadevAI/Paradev/pull/9821
+Owner-only body edits still pending: `Fix for #9271` → `Fixes #9271`, and
+`One concern, three files` → the upstream CLA item, unticked. Upstream format:
 `docs/paradev-conventions.md`.

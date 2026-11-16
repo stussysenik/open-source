@@ -1,7 +1,8 @@
 # PR #2001 — Argent #1969
 
 - Status: PUBLISHED 2026-11-16, open, MERGEABLE.
-- URL: https://github.com/software-mansion/argent/pull/2001
+- PR: https://github.com/software-mansion/argent/pull/2001
+- Issue: https://github.com/software-mansion/argent/issues/1969 — body opens with `Fixes #1969`.
 - Base `main` ← head `stussysenik:fix/cache-artifact-size-cap`.
 - Single commit `4469c6c fix(tools-client): cap artifact download` in
   `~/Desktop/argent`. Two files, +57/-7.
