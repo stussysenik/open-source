@@ -596,3 +596,6 @@ marking the old one superseded.
   `docs/storybook-pr-conventions.md`.
 - 2026-11-16 — Tightened both Storybook body drafts to the shortest form that
   keeps every Danger gate. See `issues/storybook-37377-pr-body.md`.
+- 2026-11-16 — Posted the minimal bodies to PRs #37488 and #37487; live bodies
+  match the local drafts apart from a GitHub trailing newline. Gate:
+  `docs/storybook-pr-conventions.md`.

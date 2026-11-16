@@ -1,20 +1,16 @@
 Closes #37381
-Issue: https://github.com/storybookjs/storybook/issues/37381
 
 ## What I did
 
-The `story-sort-to-main` failure was thrown from the main hook, so the pipeline blamed
-`.storybook/main.ts` for a preview-config problem. The error now names the preview file
-and links MIGRATION.md. The early throw stays in main so both configs remain untouched
-on failure.
+Fixes `storybook upgrade` blaming `.storybook/main.ts` for a `parameters.options.storySort`
+problem in `.storybook/preview.tsx`. The failure was thrown from the main hook, so the
+pipeline attributed it to main. The error now names the preview file and links MIGRATION.md.
+The early throw stays in main so both configs remain untouched on failure.
+
+Regression tests cover computed keys and main-config cases. 75 targeted pass, 754 automigrate
+pass, fmt, lint and CLI tsc exit 0.
 
 AI assistance: OpenCode (Hy4 Flash Free). The author reviewed the diff and CI.
-
-## Evidence
-
-`yarn test code/lib/cli-storybook/src/automigrate/fixes/story-sort-to-main.test.ts` — 75 pass.
-`yarn test code/lib/cli-storybook/src/automigrate` — 754 pass / 38 files.
-`yarn fmt:check`, `yarn lint`, CLI tsc — exit 0.
 
 ## Checklist for Contributors
 
@@ -31,13 +27,10 @@ AI assistance: OpenCode (Hy4 Flash Free). The author reviewed the diff and CI.
 
 #### Manual testing
 
-> [!CAUTION]
-> This section is mandatory for all contributions. If you believe no manual test is necessary, please state so explicitly. Thanks!
-
 1. In a project with `options.storySort` beside a computed key, run `upgrade --yes`
    with this build.
-2. The error names `.storybook/preview.tsx`, links MIGRATION.md, and neither config
-   changed.
+2. Before: `.../main.ts: Cannot automigrate storySort ...`. After: the error names
+   `.storybook/preview.tsx` and links MIGRATION.md; neither config changed.
 
 ### Documentation
 

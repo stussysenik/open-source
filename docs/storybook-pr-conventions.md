@@ -322,6 +322,13 @@ Optional, when a revert has a blast radius: append `## Merge Danger` with
 [#36799](https://github.com/storybookjs/storybook/pull/36799) and
 [#37004](https://github.com/storybookjs/storybook/pull/37004).
 
+Shortest accepted form, taken from the merged external bugfixes
+([#37394](https://github.com/storybookjs/storybook/pull/37394),
+[#37443](https://github.com/storybookjs/storybook/pull/37443)): fold pass counts into
+`## What I did`, omit the `> [!CAUTION]` block under `#### Manual testing`, and omit
+`## Merge Danger` on a small diff. Keep `## Checklist for Maintainers` verbatim; both
+merged PRs carry it.
+
 ## Gaps in our two PRs — exact proposed body edits
 
 Both PRs currently have a bare `- [x] unit tests` instead of the template's

@@ -1,32 +1,21 @@
 Closes #37377
-Issue: https://github.com/storybookjs/storybook/issues/37377
 
 ## What I did
 
-The docgen TypeScript check used the first installed copy, which in a monorepo can
-belong to another workspace or catalog. It now resolves the project's declared
-range through `{ preferDeclared: true }`, including pnpm catalogs. Other callers
-are unchanged.
+Fixes a false TypeScript 7 notice on upgrade when a monorepo declares TypeScript 6 for
+Storybook but installs 7 elsewhere. `getDeclaredVersionSpecifier` now reads the project's
+declared range for the docgen check via `{ preferDeclared: true }`; other callers unchanged.
+
+Regression tests cover declared versions and pnpm catalogs. 1046 targeted pass; fmt, lint
+and CLI tsc exit 0.
 
 AI assistance: OpenCode (Hy4 Flash Free). The author reviewed the diff and CI.
 
-## Evidence
+## Open questions
 
-Red: `{ version: '7.0.2' }` → `null`; catalog `7.0.2` → `6.0.2`.
-`yarn test code/lib/cli-storybook/src/automigrate code/core/src/common/js-package-manager` — 1046 pass / 51 files.
-`yarn fmt:check`, `yarn lint`, CLI tsc — exit 0.
-
-## Open review questions
-
-- Greptile P1 (`JsPackageManager.ts:344`): root declarations override the app's declaration.
-- Greptile P1 (`docgen-typescript.ts:21`): ranges such as `>=6` read as `6.0.0`.
-- Both tests mock `getAllDependencies()`; these cases are untested.
-
-## Merge Danger
-
-**Door:** two-way — revert restores the installed-copy lookup.
-
-**Blast Radius:** CLI upgrade advice in catalog and multi-manifest workspaces.
+- Greptile P1 (`JsPackageManager.ts:344`): root declarations can override the app's declaration.
+- Greptile P1 (`docgen-typescript.ts:21`): `>=6` reads as `6.0.0`, hiding an installed 7.
+- Both tests mock `getAllDependencies()`; real-manifest cases untested.
 
 ## Checklist for Contributors
 
@@ -43,12 +32,9 @@ Red: `{ version: '7.0.2' }` → `null`; catalog `7.0.2` → `6.0.2`.
 
 #### Manual testing
 
-> [!CAUTION]
-> This section is mandatory for all contributions. If you believe no manual test is necessary, please state so explicitly. Thanks!
-
-1. In a pnpm monorepo declaring TypeScript 6 through a catalog with TypeScript 7
-   installed elsewhere, run `upgrade --yes` with this build.
-2. No TypeScript 7 notice appears; a project that declares TypeScript 7 still gets one.
+1. In a pnpm monorepo declaring TypeScript 6 by catalog with TypeScript 7 installed
+   elsewhere, run `upgrade --yes` with this build.
+2. No TypeScript 7 notice; a project declaring 7 still gets one.
 
 ### Documentation
 
@@ -56,7 +42,7 @@ Red: `{ version: '7.0.2' }` → `null`; catalog `7.0.2` → `6.0.2`.
 - [ ] If you are deprecating/removing a feature, make sure to update
       [MIGRATION.MD](https://github.com/storybookjs/storybook/blob/next/MIGRATION.md)
 
-Not applicable — warning text unchanged; only its version source changed.
+Not applicable — warning text unchanged.
 
 ## Checklist for Maintainers
 
