@@ -594,3 +594,5 @@ marking the old one superseded.
 - 2026-11-16 — Added the sourced Storybook PR guide and polished both local
   body drafts; live PRs and labels need owner action. See
   `docs/storybook-pr-conventions.md`.
+- 2026-11-16 — Tightened both Storybook body drafts to the shortest form that
+  keeps every Danger gate. See `issues/storybook-37377-pr-body.md`.

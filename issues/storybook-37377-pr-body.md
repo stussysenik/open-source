@@ -3,38 +3,30 @@ Issue: https://github.com/storybookjs/storybook/issues/37377
 
 ## What I did
 
-The `typescript-compiler-api` automigration resolved the TypeScript version through
-`getDeclaredVersionSpecifier`, which prefers the first installed copy of a package. In
-a monorepo that copy can belong to another workspace or catalog: the repro declares
-TypeScript 6.0.2 for its Storybook project, while another catalog installs 7.0.2, so
-the upgrade printed a TypeScript 7 / side-by-side instruction for a project that
-resolves TypeScript 6.0.2.
-
-`getDeclaredVersionSpecifier` now accepts `{ preferDeclared: true }`, which skips the
-installed-copy lookup and resolves the project's own declared range, including pnpm
-`catalog:` references. The docgen version helper uses that option. Default behavior
-for all other callers is unchanged.
+The docgen TypeScript check used the first installed copy, which in a monorepo can
+belong to another workspace or catalog. It now resolves the project's declared
+range through `{ preferDeclared: true }`, including pnpm catalogs. Other callers
+are unchanged.
 
 AI assistance: OpenCode (Hy4 Flash Free). The author reviewed the diff and CI.
 
 ## Evidence
 
-Red first: the new automigration assertion returned `{ version: '7.0.2' }` instead of `null`; the new catalog assertion returned `7.0.2` instead of `6.0.2`.
-
-`yarn test code/lib/cli-storybook/src/automigrate code/core/src/common/js-package-manager` — 1046 passed / 51 files.
-`yarn fmt:check`, `yarn lint`, `tsc --noEmit -p code/lib/cli-storybook/tsconfig.json` — exit 0.
+Red: `{ version: '7.0.2' }` → `null`; catalog `7.0.2` → `6.0.2`.
+`yarn test code/lib/cli-storybook/src/automigrate code/core/src/common/js-package-manager` — 1046 pass / 51 files.
+`yarn fmt:check`, `yarn lint`, CLI tsc — exit 0.
 
 ## Open review questions
 
-- `getAllDependencies()` gives a root declaration precedence over the app's own declaration — Greptile P1 on `JsPackageManager.ts:344` in this PR.
-- A declared range such as `>=6` is read as `6.0.0` — Greptile P1 on `docgen-typescript.ts:21` in this PR.
-- Both regression tests mock `getAllDependencies()`; neither case is covered yet.
+- Greptile P1 (`JsPackageManager.ts:344`): root declarations override the app's declaration.
+- Greptile P1 (`docgen-typescript.ts:21`): ranges such as `>=6` read as `6.0.0`.
+- Both tests mock `getAllDependencies()`; these cases are untested.
 
 ## Merge Danger
 
-**Door:** two-way. Reverting restores the installed-copy lookup for the docgen version check.
+**Door:** two-way — revert restores the installed-copy lookup.
 
-**Blast Radius:** CLI upgrade advice in workspaces that declare TypeScript through another manifest or a pnpm catalog.
+**Blast Radius:** CLI upgrade advice in catalog and multi-manifest workspaces.
 
 ## Checklist for Contributors
 
@@ -54,13 +46,9 @@ Red first: the new automigration assertion returned `{ version: '7.0.2' }` inste
 > [!CAUTION]
 > This section is mandatory for all contributions. If you believe no manual test is necessary, please state so explicitly. Thanks!
 
-1. In a pnpm monorepo where the Storybook project declares TypeScript 6 through a
-   catalog and another workspace installs TypeScript 7, run the upgrade with this PR's
-   CLI build.
-2. Confirm `typescript-compiler-api` is not reported and no TypeScript 7 instruction
-   is printed.
-3. In a project that really declares TypeScript 7.0, confirm the instruction still
-   appears (existing tests cover Vue and Angular).
+1. In a pnpm monorepo declaring TypeScript 6 through a catalog with TypeScript 7
+   installed elsewhere, run `upgrade --yes` with this build.
+2. No TypeScript 7 notice appears; a project that declares TypeScript 7 still gets one.
 
 ### Documentation
 
@@ -68,7 +56,7 @@ Red first: the new automigration assertion returned `{ version: '7.0.2' }` inste
 - [ ] If you are deprecating/removing a feature, make sure to update
       [MIGRATION.MD](https://github.com/storybookjs/storybook/blob/next/MIGRATION.md)
 
-Documentation/MIGRATION.md: not applicable — the warning text is unchanged; only the version it is based on is corrected.
+Not applicable — warning text unchanged; only its version source changed.
 
 ## Checklist for Maintainers
 
