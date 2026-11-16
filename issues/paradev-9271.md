@@ -163,13 +163,16 @@ in R1 before widening the diff.
   linked issue. Repo has 1305 open issues.
 - Prior PR #9317 was closed by its own author after 5 days; all review comments
   came from bots. Its 3/3 checks are not maintainer approval.
-- PR #9821 checks: CLA Assistant fail (CLA not signed — real blocker),
-  CodeRabbit fail, cubic skipping. Next PR needs the CLA comment from the
-  owner: `I have read the CLA Document and I hereby sign the CLA`.
+- PR #9821 check runs on `240aca093`: CLA Assistant `failure` (CLA unsigned —
+  the only real blocker), CodeRabbit `cancelled`, cubic `neutral`. Zero review
+  comments, zero requested reviewers. No code finding to fix. Next PR needs the
+  owner's comment: `I have read the CLA Document and I hereby sign the CLA`.
 - `CONTRIBUTING.md` requires real clicks, not injected DOM state, for evidence.
   Our collapse click was real; the pin was seeded in localStorage. Named gap.
 
 ## Outcome
 
-Code ready at `stussysenik/paradev:main` commit `240aca093`. PR #9821 closed
-unmerged. Next PR needs owner-written message and explicit authorization.
+Code ready at `240aca093` on local branch `fix/sidebar-pinned` in
+`~/Desktop/paradev`. PR #9821 closed unmerged. Next PR needs the owner's CLA
+comment, owner-written message, and explicit authorization. Upstream format:
+`docs/paradev-conventions.md`.

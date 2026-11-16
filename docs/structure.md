@@ -18,12 +18,26 @@ open-source/
     reviews/             dated problem briefs before code
   issues/                one record per issue, Linear-style
     README.md            index and status legend
-    paradev-9271.md      active ticket
+    paradev-9271.md      code ready, PR awaits owner
+    open-design-9481.md  fix on branch, tests and build green
   targets/               research data, never copied target code
   tasks/lessons.md       corrections, read at session start
   notes/                 owner-written markdown, hands-off
     README.md            signpost only
 ```
+
+## Workspaces — one branch per in-flight change
+
+| Work | Clone | Branch | State |
+|---|---|---|---|
+| Campaign ledger | `~/Desktop/open-source` | `main` | docs, issues, evidence |
+| Paradev #9271 | `~/Desktop/paradev` | `fix/sidebar-pinned` | code at `240aca093`, no PR |
+| Open Design #9481 | `~/Desktop/open-design` | `fix/design-files-tab-close` | fix on branch, no fork or PR |
+
+A fork is created only when the owner authorizes a PR. No worktree is open:
+there is one in-flight change per clone. Never edit one repo's source from
+another repo's session. Each change gets its own branch and its own issue
+record under `issues/`.
 
 ## Why files sit where they do
 

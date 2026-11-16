@@ -90,28 +90,8 @@ Record each review in `JOURNAL.md` with the date, the verdict, and the evidence.
 
 ## PR package
 
-Title: `fix(desktop): <concrete result>` or `fix(mobile): <concrete result>`.
-
-Body, in this order:
-
-```
-Fixes #<issue>
-
-<one or two sentences: what changed>
-
-Before: <screenshot>
-After: <screenshot>
-
-Verified: bun run lint, bun run typecheck, bun run test
-Exit codes: 0 / 0 / 0
-
-Risk: none | <named risk and why it is acceptable>
-
-[x] one concern
-[x] allow edits from maintainers
-[x] CLA signed
-```
-
+Title, body, CLA, checks, screenshots, and merge rules are specified in
+`docs/paradev-conventions.md`. That is the only home for upstream format.
 Short and factual. No essay, no generated rationale, no claim without a
 command behind it.
 
@@ -123,18 +103,6 @@ command behind it.
   reopen the same change without new evidence.
 - On merge, record the commit SHA and the review outcome in `JOURNAL.md`, then
   tick the task in `DOCS.md`.
-
-## Merge authority
-
-- Auto-merge is a maintainer-only setting. A fork contributor cannot enable it,
-  and when enabled it only queues the merge until required checks and approvals
-  pass — it bypasses nothing.
-- #9821 could not merge: CLA Assistant failed (CLA unsigned), CodeRabbit failed,
-  no maintainer approval, and the PR was closed at the owner's request.
-- The contributor never merges their own PR here. A maintainer squash-merges it
-  using the PR title as the commit subject.
-- The fix commit now lives on local branch `fix/sidebar-pinned`; fork `main`
-  still holds it too, which is a deviation from the one-branch-per-PR model.
 
 ## Definition of done
 

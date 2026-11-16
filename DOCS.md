@@ -2,20 +2,19 @@
 
 ## Active
 
-- Paradev #9271 is complete (fix, gates, screenshots) and awaits the owner's
-  PR authorization and message. No PR open.
-- Next issue: open-design #9481 — Design Files tab cannot be closed and freezes
-  the app on large projects. Owner directed a return to open-design, with a
-  maintainer-prioritized or core-experience issue. No claim, no open PR. Scope:
-  closable/hideable tab with a persisted choice; lazy loading deferred. See
-  `docs/decisions/ADR-002.md`. Supersedes the #8814 choice.
+- Paradev #9271 is complete (fix, gates, screenshots) on branch
+  `fix/sidebar-pinned` at `240aca093`. No PR open. Awaits the owner's PR
+  authorization and message.
+- Open Design #9481 fix is on branch `fix/design-files-tab-close` in
+  `~/Desktop/open-design`. Red tests, full suites, both typechecks, production
+  build and real-app screenshots all pass. No fork, push or PR. See
+  `issues/open-design-9481.md` and `docs/decisions/ADR-002.md`.
+- No fork or PR for open-design yet: publishing stays an owner gate. The owner
+  writes the PR message.
 - Onlook dropped: dormant since 2026-07-22, retired docs. See `ADR-001`.
-- Fork `stussysenik/paradev` cloned to `~/Desktop/paradev`, clean `main` at
-  `db5c02dd6`; `origin` = fork, `upstream` = ParadevAI/Paradev. No worktree.
-- #9271 code is ready at fork commit `240aca093`. PR #9821 was opened without
-  authorization and closed on owner request. No PR is open. The owner writes
-  the next PR message and authorizes opening it.
-- Issue records: `issues/`; active ticket `issues/paradev-9271.md`.
+- One clone per repo, one branch per change: `docs/structure.md` lists the map.
+  No worktree is open.
+- Issue records: `issues/` — `paradev-9271.md`, `open-design-9481.md`.
 - Process, verification gates, and three review passes: `docs/process.md`.
 - Matrix in `targets/matrix.md` is a record, no longer the gating decision.
 - Tooling: stay on this OpenCode setup. No second agent runtime.
@@ -46,3 +45,9 @@
 - 2026-11-16 — Three-file essential diff only; run the test green plus lint, typecheck, sidebar suite. [x]
 - 2026-11-16 — Capture before/after screenshots through the real app; owner confirms. [superseded by risk note in PR #9821]
 - 2026-11-16 — R1/R2/R3 reviews; open the PR; log verdict and SHA in `JOURNAL.md`. [x] [superseded: PR was opened without authorization and closed; owner writes the next PR message]
+- 2026-11-16 — Commit campaign work and record the open-design choice. [x]
+- 2026-11-16 — Clone open-design upstream; write red tests for close/persist. [x]
+- 2026-11-16 — Apply the smallest fix; run affected suites, typechecks and build. [x]
+- 2026-11-16 — Verify close, reopen and reload persistence in the real app. [x]
+- 2026-11-16 — Document the clone/branch map so Paradev and open-design stay separate. [x]
+- 2026-11-16 — Fork open-design and open the PR. [blocked: owner authorization and PR message]

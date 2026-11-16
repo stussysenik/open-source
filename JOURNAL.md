@@ -122,6 +122,17 @@ marking the old one superseded.
   exclusion deferred. Risks: broad report with unfilled template fields, no
   maintainer confirmation, Windows Electron ramp. Supersedes the #8814 choice;
   rationale in `docs/decisions/ADR-002.md`.
+- Shipped the #9481 fix on branch `fix/design-files-tab-close` in
+  `~/Desktop/open-design`, without a fork or PR. Red first: the root tab had no
+  close control, and the daemon normalizer dropped the hidden flag. Then the
+  seven-file diff: optional flag on `ProjectTabsState`, preservation in web and
+  daemon state, reuse of the existing `Tab` close button, a reopen tab, and
+  central reopen on activation. Full web suites 221 passed / 3 skipped; daemon
+  tabs suite 3 passed; web and daemon typechecks and the production build exit
+  0. Real app via `pnpm tools-dev start web` confirmed close, reopen and
+  persistence across reload; screenshots and verdict in
+  `docs/mocks/2026-11-16-open-design-9481/`. Added the issue record and a
+  clone/branch map so Paradev and open-design work never mix. No publishing.
 - Rechecked the owner's hypothesis with the fix temporarily de-applied. With a
   real project and workspace present: collapsing the Projects **section** header
   unmounts Pinned (bug), but collapsing only the Demo Project row leaves Pinned
@@ -134,3 +145,16 @@ marking the old one superseded.
   no CLA was signed — so the next PR needs the owner's CLA comment. PR #9317 was
   closed by its own author with bot-only reviews. Recorded in
   `issues/paradev-9271.md`.
+- Read the closed PR's check runs: CLA Assistant `failure` (only real blocker),
+  CodeRabbit `cancelled`, cubic `neutral`, no review comments or requested
+  reviewers. No code fix is needed; the blocker is the owner's CLA signature.
+  Restored the fix branch: `fix/sidebar-pinned` at `240aca093`.
+- Read merged upstream PR bodies to learn the message convention. Length is not
+  the issue — small fixes run 400–1500 chars of human text inside 2k–9k bodies
+  with bot release notes. Two claims in #9821's body were wrong: CLA signed on
+  #9317 (different account) and "no screenshots" (now stale). Conventions
+  recorded in `docs/process.md`.
+- Created `docs/paradev-conventions.md` as the single home for upstream format:
+  issue shape, PR title/body shapes, CLA phrase, checks, CDP screenshots, and
+  merge/reopen authority. Moved the duplicated sections out of `docs/process.md`,
+  linked it from `README.md`, and pointed the issue record at it.

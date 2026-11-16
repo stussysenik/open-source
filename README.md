@@ -12,6 +12,7 @@ carries deltas only.
 - `JOURNAL.md` — why decisions were made, append-only
 - `AGENTS.md` — rules for this repo
 - `docs/process.md` — how work is verified and reviewed
+- `docs/paradev-conventions.md` — upstream Paradev issue/PR/CLA/check format
 - `docs/decisions/` — numbered ADRs, one decision per file
 - `docs/reviews/` — dated, reviewable problem briefs before code
 - `docs/problem-solution.md` — dated campaign context and progress
