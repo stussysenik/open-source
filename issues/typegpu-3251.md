@@ -5,7 +5,7 @@ PR: https://github.com/software-mansion/TypeGPU/pull/3389
 Issue: https://github.com/software-mansion/TypeGPU/issues/3251
 Related: https://github.com/software-mansion/TypeGPU/issues/2521 (`fix: Array casts`, still open)
 Repo: `software-mansion/TypeGPU`. Base branch: `main` `4faaec9`. Clone
-`~/Desktop/typegpu`, branch `fix/array-type-mismatch`, commit `2a6d0e4`.
+`~/Desktop/typegpu`, branch `fix/array-type-mismatch`, commits `2a6d0e4` + `f878d81`.
 Fork `stussysenik/TypeGPU`, branch pushed, PR #3389 open. No reviewer requested,
 by owner decision. "Allow edits from maintainers" enabled. No issue comment.
 Body: `issues/typegpu-3251-pr-body.md`. Packet: `issues/typegpu-3251-pr.md`.
@@ -178,3 +178,13 @@ each is a gate for our version:
   `tests/internal/getBestConversion.test.ts`. Built suite now 170 files / 2655
   passed; source suite 211 / 3154. Commit amended to `2a6d0e4`, force-pushed,
   PR body updated to say only the browser project was not run.
+- 2026-11-17 — Review round, commits `2a6d0e4`+`f878d81`. Copilot's implicit-
+  pointer finding fixed by holding the array mismatch in `getBestConversion`
+  until the implicit pass runs; `unifyStrict` uses `findBestType(..., false)`
+  directly and is untouched. The nested literal `[[1,2],[3,4,5]]` now throws —
+  lengths can never be unified, same-length element-type differences stay
+  permissive, so `comptime.test.ts:135` still passes. Texture guards extracted
+  to `texturePredicates.ts` via a type-only edge (`dpdm` clean). Error hint no
+  longer suggests invalid TypeScript. Tests 13–15 added. Red 9 fail / 6 pass
+  on main; green 15/15; source 211 / 3157; built 170 / 2658; style/types/
+  circular-deps exit 0. Body no longer lists a gap.

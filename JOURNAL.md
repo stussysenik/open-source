@@ -651,6 +651,16 @@ marking the old one superseded.
   trap. Maintainer read: hubgan (9 approvals) and latekvo (4) approve most merges;
   outside fixes do merge; the two recent closed outside PRs were superseded by
   other PRs, not rejected. Docs only; no PR state change, push or reviewer reply.
+- 2026-11-17 — Argent PR review pass. Derived the merged-outsider body standard
+  from 11 merged outside PRs (title convention, `Fixes #n` first line, Summary/
+  Why/Testing with red/green numbers, AI-assistance line, no template or CLA).
+  Restructured both bodies to that pattern as local drafts; #2002 gained the
+  missing AI-assistance line. Re-ran knip the way CONTRIBUTING requires — unbuilt
+  tree (`npx tsc --build --clean` then `npm run knip`) — exit 0 on both branches,
+  and both suites stayed green after the clean/rebuild cycle. CONTRIBUTING's
+  knip-on-unbuilt-tree rule means the previous built-tree knip results carried
+  phantom headroom; recorded as the process correction. Docs only; bodies not
+  posted, neither PR marked ready — both wait on a fresh owner yes.
 - 2026-11-17 — Answered the AI-policy question from primary sources. TypeGPU has
   no formal AI rule: no CONTRIBUTING clause, no policy file, no PR template,
   no CLA check. Disclosure is a custom with varied wording across five merged
@@ -690,6 +700,17 @@ marking the old one superseded.
   `tests/internal/getBestConversion.test.ts`. Built suite 170 files / 2655
   passed, source 211 / 3154, style/types/circular exit 0. Amended to `2a6d0e4`,
   force-pushed, updated PR #3389. Browser project still not run; it needs WebGPU.
+- 2026-11-17 — Close-it-now round on PR #3389. Fixed Copilot's implicit-pointer
+  finding: `getBestConversion` now holds the array mismatch until the implicit
+  pass runs (`unifyStrict` untouched). Mismatched array lengths now always
+  throw, closing the nested-literal gap the body used to name while keeping
+  same-length element-type differences permissive for comptime. Shared texture
+  guards in `data/texturePredicates.ts` via a type-only edge (`dpdm` clean).
+  Error hint no longer suggests invalid TypeScript. Tests 13–15 added; red 9
+  fail / 6 pass on main; green 15/15; built suite rebuilt and green at 170
+  files / 2658 tests. Review commit `f878d81` pushed to the PR branch. No
+  in-thread replies posted yet — replying to reviewers needs an explicit owner
+  yes this turn.
 - 2026-11-17 — Aligned the #9481 PR1 draft with upstream precedent: checked
   Default behavior change and added the required Adjacent issues section so the
   three remaining asks stay tracked in the parent. Record:

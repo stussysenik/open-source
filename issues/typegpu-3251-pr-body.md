@@ -6,20 +6,16 @@ Fixes #3251
 
 ## Fix
 
-It now throws a `WgslTypeError` naming both types, per the maintainer's decision on the issue. Multi-value unification stays permissive for comptime consumers.
+It now throws a `WgslTypeError` naming both types, per the maintainer's decision on the issue. Multi-value unification stays permissive for same-length arrays with different element types (comptime consumers), while mismatched lengths always throw — including in untyped nested literals.
 
 ## Changes
 
 - Compare element count and undecorated element type; separately created equal schemas still match.
-- A mismatched candidate rules out only that candidate, not the whole search.
-- Move the comparison into a comptime-free leaf to avoid a module cycle.
+- An array mismatch rules out only that candidate. The implicit pass still gets its turn, so a mixed candidate set can use the pointer conversion.
+- The comparison lives in a comptime-free leaf; texture guards are shared in `texturePredicates.ts` so they cannot drift.
 
 ## Tests
 
-12 new. Red on main (7 fail / 5 pass), green with fix (12/12). Full unit suite 211 files / 3154 tests in source mode and 170 files / 2655 against built packages; types, style and circular-deps clean. Not run: browser project.
-
-## Still open
-
-Untyped nested literals with mismatched inner lengths still emit invalid WGSL; closing that needs a generator-level change.
+15 new. Red on main (9 fail / 6 pass), green with fix (15/15). Full unit suite 211 files / 3157 tests, and 170 files / 2658 against built packages; types, style and circular-deps clean. Not run: browser project.
 
 Note: I used an AI coding assistant (OpenCode) while working on this.

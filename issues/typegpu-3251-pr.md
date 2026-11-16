@@ -6,10 +6,11 @@ request. Body: `issues/typegpu-3251-pr-body.md`. Standard:
 PR: https://github.com/software-mansion/TypeGPU/pull/3389
 
 Clone: `~/Desktop/typegpu`. Branch: `fix/array-type-mismatch` off clean `main`
-`4faaec9`. Commit: `2a6d0e4 fix: throw on incompatible array types`.
-Four files, +433/−119. Fork `stussysenik/TypeGPU` created, branch pushed, PR
-#3389 opened, maintainer edits enabled, zero reviewers requested. Verified on
-GitHub: title, head/base, first line `Fixes #3251`, body. No issue comment.
+`4faaec9`. Commits: `2a6d0e4 fix: throw on incompatible array types`, then
+`f878d81 fix: address review findings`. Six files total. Fork
+`stussysenik/TypeGPU` created, branch pushed, PR #3389 opened, maintainer edits
+enabled, zero reviewers requested. Verified on GitHub after each push: title,
+head/base, first line `Fixes #3251`, body. No issue comment.
 
 Title: `fix: Throw on incompatible array types`
 
@@ -17,10 +18,10 @@ Title: `fix: Throw on incompatible array types`
 
 | Gate | Result |
 |---|---|
-| new tests on pristine main | 7 fail / 5 pass (exit 1) |
-| new tests with fix | 12/12 pass (exit 0) |
-| full typegpu unit suite | 211 files, 3154 passed |
-| full suite against built packages (`TEST_BUILT=1`) | 170 files, 2655 passed |
+| new tests on pristine main | 9 fail / 6 pass (exit 1) |
+| new tests with fix | 15/15 pass (exit 0) |
+| full typegpu unit suite | 211 files, 3157 passed |
+| full suite against built packages (`TEST_BUILT=1`) | 170 files, 2658 passed |
 | `pnpm --filter typegpu run test:types` | exit 0 |
 | `pnpm test:style` | exit 0 |
 | `pnpm test:circular-deps` | exit 0 |
@@ -63,7 +64,7 @@ Use `git show main:`, not `git checkout --`: HEAD is the fix commit, so checkout
 restores the fixed file and the suite cannot even load. The seven failures are
 the mismatch cases; the four passes are controls that must pass on both sides.
 
-### The twelve-case matrix
+### The fifteen-case matrix
 
 | Case | Input | Expected | Guards |
 |---|---|---|---|
@@ -79,6 +80,9 @@ the mismatch cases; the four passes are controls that must pass on both sides.
 | 10 | direct `getBestConversion` on two separate `arrayOf(atomic(u32), 4)` | no throw, target is dest | separately created equal element schemas compare equal — final bot finding on #3323 |
 | 11 | direct `getBestConversion` from `arrayOf(u32, 3)` to `arrayOf(u32, 5)` | throw | conversion layer, independent of shader resolution |
 | 12 | `getBestConversion([match], [match, mismatch])` in both orders | no throw | one bad candidate must not abort a search with a valid match |
+| 13 | `[[1, 2], [3, 4, 5]]` untyped nested literal | throw | lengths can never be unified; closes the gap the first PR body named |
+| 14 | attribute `[B, ptrFn(A)]` with A mismatched | pointer (`ref`) wins | implicit pass must still run after the explicit array mismatch (Copilot) |
+| 15 | `getBestConversion([arrayOf(i32,3), arrayOf(u32,3)])` | first type wins | permissive branch for same-length element-type differences stays documented (pullfrog) |
 
 ### Every gate and what it proves
 
@@ -154,11 +158,6 @@ requested at opening, by owner decision; bots do not approve.
 - No live WebGPU/runtime verification — resolution-time evidence only.
 - #2521 stays open unless the owner decides to close it in the same PR; the
   draft body links it for triage and does not claim to close it.
-- An untyped nested literal with mismatched inner lengths (`[[1,2],[3,4,5]]`)
-  still emits invalid WGSL. Always-throw was tried and failed
-  `comptime.test.ts:135`, where same-length arrays of different element types
-  must unify for a comptime consumer. Closing this needs a generator-level
-  change and is named in the PR body as "Still open, not in this PR".
 - If a maintainer prefers a different diagnostic wording, change only
   `ArrayConversionError` in `packages/typegpu/src/tgsl/conversion.ts`.
 
@@ -178,3 +177,12 @@ requested at opening, by owner decision; bots do not approve.
   Diagnostics pinned with inline snapshots, scope note reframed to effects,
   reviewer request moved to the GitHub reviewer field. Final: 12/12, 3154,
   types/style/circular-deps exit 0, commit `2a6d0e4`, 4 files +433/−119.
+- 2026-11-17 — Review fixes (`f878d81`): Copilot's implicit-pointer finding
+  fixed by holding the array mismatch in `getBestConversion` until the implicit
+  pass runs (`unifyStrict` uses `findBestType(..., false)` directly and is
+  untouched). The nested literal `[[1,2],[3,4,5]]` now throws — lengths can never
+  be unified; same-length element-type differences stay permissive. Texture
+  guards extracted to `texturePredicates.ts` (type-only edge, `dpdm` clean).
+  Error hint no longer suggests invalid TypeScript. New tests 13–15. Red 9
+  fail / 6 pass on main; green 15/15; built suite rebuilt and green at
+  170 files / 2658 tests.

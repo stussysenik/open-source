@@ -10,13 +10,13 @@
   bot-only review, no human maintainer, and was closed by its own author on
   11-13 — abandoned, not rejected. #3307 landed 11-16 in the same file but
   closes #2708; our fix preserves its `abstract-cast` behavior.
-  Clone `~/Desktop/typegpu`, branch `fix/array-type-mismatch`, commit `2a6d0e4`,
-  4 files +433/−119. Red 7 fail / 5 pass, green 12/12, source suite 3154 pass,
-  built suite 2655 pass, types/style/circular-deps exit 0. Correctness audit
-  fixed the false throw in multi-candidate search; the built-package run caught
-  and fixed a symbol-mixing test bug. One named gap: untyped nested literals
-  with mismatched inner lengths still emit invalid WGSL; always-throw breaks a
-  comptime test.
+  Clone `~/Desktop/typegpu`, branch `fix/array-type-mismatch`, commits `2a6d0e4`
+  + `f878d81`, 6 files total. Red 9 fail / 6 pass, green 15/15, source suite
+  3157 pass, built suite 2658 pass, types/style/circular-deps exit 0.
+  Correctness audit fixed the false throw in multi-candidate search; the
+  built-package run caught and fixed a symbol-mixing test bug; review fixes
+  closed the implicit-pointer fallback and the nested-literal gap (mismatched
+  lengths always throw). No named gap remains in the behavior of this fix.
   Body and packet in `issues/typegpu-3251*`.
   Standard: `docs/typegpu-pr-conventions.md`. Published 11-17: PR #3389 open
   on software-mansion/TypeGPU, no reviewer requested by owner decision,
@@ -96,6 +96,16 @@
   command and the branch-coupled dist rebuild note in `issues/argent-1971.md`.
   Both diffs are 2 files, one commit, one concern; #2001 still merges cleanly
   with upstream #1299. No code change.
+- Argent review pass 2026-11-17: knip re-run on the unbuilt tree CONTRIBUTING
+  requires (`npx tsc --build --clean` first) — exit 0 on both branches; both
+  PRs' claimed behavior still green after the clean/rebuild cycle. Merged-body
+  pattern derived from 11 outsider PRs: conventional-commit title, `Fixes #n`
+  first line, `## Summary` + `## Why` + `## Testing` with red/green numbers,
+  AI-assistance line, no template/CLA. Bodies restructured to that pattern as
+  drafts in `issues/argent-*-pr.md` (#2002 gained the AI line it was missing);
+  not posted. Rebase of #2001 onto #1299 offered as an option — both PRs are
+  still drafts with `mergeStateStatus: BLOCKED`. No remote change without a
+  fresh owner yes.
 - LIVE: Paradev PR #9821 reopened 2026-11-16 on the owner's `let's reopen it`.
   State only; body untouched. Fix is `240aca093` on local `fix/sidebar-pinned`;
   PR head is fork `main`. Gates re-verified: targeted 12 pass, lint 0,
