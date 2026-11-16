@@ -15,6 +15,7 @@ carries deltas only.
 - `docs/paradev-conventions.md` — upstream Paradev issue/PR/CLA/check format
 - `docs/decisions/` — numbered ADRs, one decision per file
 - `docs/reviews/` — dated, reviewable problem briefs before code
+- `docs/mocks/` — one full treatment per open issue (problem, scenarios, mock)
 - `docs/problem-solution.md` — dated campaign context and progress
 - `docs/structure.md` — current layout and the multi-project shape
 - `issues/` — one record per issue, with links, context, and activity log

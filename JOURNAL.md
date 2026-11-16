@@ -538,3 +538,21 @@ marking the old one superseded.
   policy, not a failure of this change. CodeRabbit reported `skipped`. Only a
   maintainer can approve the runs; every gate under PR control was verified
   locally and is green. Updated `issues/argent-1971-pr.md` and `DOCS.md`.
+- Led a third unsubmitted Paradev PR, again filtered for merge odds. Rebuilt the
+  all-open-PR reference map and rejected candidates with a competing PR or an
+  unconfirmed fix (#9724 is claimed in-issue, #9402 spans migration state,
+  #8927 needs a 2.x SQLite schema, #8564 needs a SQLite cache, #9669 is partly
+  unfixable in the renderer). Picked #9288: tmux 3.8 gets its identity replies
+  after its five-second deadline, so the text lands in the pane as typed input.
+  Added a streaming `TerminalIdentityQueries` parser in the pty-daemon, modeled
+  on the existing colour-query path: it answers DA1, DA2, XTVERSION and DECRQM
+  2026 straight to the PTY and strips them from delivered and replayed bytes,
+  with handoff state and legacy-buffer sanitization. Committed as `3896a3a51
+  fix(pty-daemon): answer identity queries early` on local branch
+  `fix/daemon-identity-replies` off pristine `db5c02dd6`, 9 files. Red/green
+  proved three ways (missing module, pre-wiring 2 FAIL, pre-handoff-fix 1 FAIL);
+  13/13 new tests, 31/31 neighbouring suites, lint 0, typecheck 42/42. Full
+  daemon suite has the same three pre-existing PTY-tree-kill timeouts as the
+  clean base. No push, no PR; draft body and named gaps in
+  `issues/paradev-9288.md`. Relationship to #6698 documented: complementary,
+  different files, no overlap.

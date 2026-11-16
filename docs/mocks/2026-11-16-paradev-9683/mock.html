@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paradev #9683 — port kill / chat session</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--panel:#141416;--stage:#111113;--line:#26262a;--text:#d4d4d8;--muted:#71717a;--accent:#f59e0b;--good:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:12px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{height:48px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+h1{font-size:14px;font-weight:600;margin:0}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:2px 6px}
+.sub{color:var(--muted);font-size:11px;flex:1}
+.shell{display:grid;grid-template-columns:256px minmax(0,1fr) 248px;min-height:calc(100vh - 48px)}
+.col{padding:12px;border-right:1px solid var(--line);min-width:0}
+.col:last-child{border-right:0;border-left:1px solid var(--line)}
+.label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+.scen{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:1px solid transparent;border-radius:4px;padding:6px 8px;margin-bottom:4px;cursor:pointer;font:12px/1.3 inherit}
+.scen:hover{background:#1c1c20}
+.scen[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:#1a1712}
+.scen small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.seg button{flex:1;background:transparent;color:var(--muted);border:0;border-right:1px solid var(--line);padding:6px 0;cursor:pointer;font:12px inherit}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:#27272a;color:var(--text)}
+.note{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.stage{background:var(--stage);border:1px solid var(--line);border-radius:4px;padding:12px;min-height:280px}
+.stage h2{font-size:13px;margin:0 0 4px}
+.stage .setup{color:var(--muted);font-size:11px;margin:0 0 12px}
+.process{display:flex;align-items:center;gap:8px;height:24px;padding:0 8px;border:1px solid var(--line);border-radius:4px;margin:4px 0;background:var(--panel)}
+.process .pid{color:var(--muted);font-variant-numeric:tabular-nums;width:52px}
+.process .name{flex:1}
+.process .cap{font-size:11px;color:var(--muted)}
+.process.root{border-left:3px solid var(--accent)}
+.process.agent{border-left:3px solid #60a5fa}
+.process.server{border-left:3px solid #a78bfa}
+.process.dead{opacity:.45;text-decoration:line-through;border-left-color:var(--bad)}
+.process.gone{opacity:.35}
+.arrow{color:var(--muted);padding-left:16px;font-size:11px}
+.ctl{height:24px;background:var(--panel);border:1px solid var(--line);border-radius:4px;display:flex;align-items:center;padding:0 8px;margin:8px 0;color:var(--muted)}
+.ctl strong{color:var(--text);font-weight:500}
+.verdict{border:1px solid var(--line);border-left:3px solid var(--muted);border-radius:4px;padding:8px 10px;background:var(--panel);font-size:12px}
+.verdict.bad{border-left-color:var(--bad)}
+.verdict.good{border-left-color:var(--good)}
+.verdict b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+.kv{display:grid;grid-template-columns:88px 1fr;gap:4px 8px;font-size:11px;margin-top:12px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+code{background:#27272a;padding:1px 4px;border-radius:3px;font-size:11px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Paradev #9683</h1>
+  <span class="tag">Close all ports</span>
+  <span class="sub">Adapter PID vs agent PID — synthetic process tree</span>
+  <span class="tag">mock.html · 2026-11-16</span>
+</header>
+<div class="shell">
+  <div class="col">
+    <p class="label">Scenarios</p>
+    <div id="scenarios"></div>
+    <div class="seg" role="group" aria-label="Build version">
+      <button id="before" aria-pressed="true">Before fix</button>
+      <button id="after" aria-pressed="false">After fix</button>
+    </div>
+    <p class="note">Before = commit <code>db5c02dd6</code>. After = <code>b47c70fbc</code>. Logic replay, not the real app. Full steps in <code>scenarios.md</code>.</p>
+  </div>
+  <div class="col">
+    <p class="label">Process tree / stage</p>
+    <div class="stage" id="stage"></div>
+  </div>
+  <div class="col state">
+    <p class="label">State</p>
+    <div class="verdict" id="verdict"></div>
+    <dl class="kv">
+      <dt>Commit</dt><dd><code>b47c70fbc</code></dd>
+      <dt>Files</dt><dd>3 · +130/−4</dd>
+      <dt>Gates</dt><dd>112 + 100 pass</dd>
+      <dt>Record</dt><dd><code>issues/paradev-9683.md</code></dd>
+    </dl>
+    <p class="note">Named gap: no live ACP desktop repro; Windows unverified; process-name match is a fallback.</p>
+  </div>
+</div>
+<script>
+const scenarios = [
+  {
+    id: "S1", title: "Session registration", sub: "adapter PID stored as root",
+    setup: "claude-acp starts. Adapter is a child of host-service; the real agent is a descendant.",
+    render(mode) {
+      const agent = mode === "after" ? '<div class="process agent"><span class="pid">9142</span><span class="name">claude (agentBinary)</span><span class="cap">stored</span></div>' : '';
+      return `<h2>${mode === "after" ? "Session record: root + agent identity" : "Session record: root only"}</h2>
+      <p class="setup">${this.setup}</p>
+      <div class="process root"><span class="pid">9100</span><span class="name">adapter (transport.pid)</span><span class="cap">root</span></div>
+      <div class="arrow">└─ spawns real agent via CLAUDE_CODE_EXECUTABLE</div>
+      ${agent || '<div class="process"><span class="pid">9142</span><span class="name">claude (agentBinary)</span><span class="cap">not stored</span></div>'}
+      <div class="process server"><span class="pid">9188</span><span class="name">vite dev server</span><span class="cap">child</span></div>`;
+    },
+    verdict(mode) { return mode === "after"
+      ? ["good", "FIXED — agentBinary stored beside the adapter root.", "chatAgentBridge.ts passes the agent id to upsertSession."]
+      : ["bad", "BUG — only the adapter PID is stored.", "No later guard can identify an agent-owned listener."]; }
+  },
+  {
+    id: "S2", title: "Close all ports", sub: "agent-owned listener offered",
+    setup: "The chat agent spawned a dev server listening on 5173. The port scan sees it.",
+    render(mode) {
+      const offered = mode === "before";
+      return `<h2>Port list → kill request</h2>
+      <p class="setup">${this.setup}</p>
+      <div class="ctl">Close all ports · <strong>${offered ? "2 ports listed" : "1 port listed"}</strong></div>
+      <div class="process ${offered ? "server" : "gone"}"><span class="pid">9188</span><span class="name">:5173 vite (agent child)</span><span class="cap">${offered ? "closeable" : "filtered"}</span></div>
+      <div class="process server"><span class="pid">9301</span><span class="name">:3000 standalone server</span><span class="cap">closeable</span></div>
+      <div class="arrow">${offered ? "kill request → treeKillWithEscalation(9188)" : "no kill request for 9188"}</div>
+      <div class="process agent ${offered ? "dead" : ""}"><span class="pid">9142</span><span class="name">claude chat session</span><span class="cap">${offered ? "killed — needs --resume" : "alive"}</span></div>`;
+    },
+    verdict(mode) { return mode === "after"
+      ? ["good", "FIXED — agent-owned port filtered from the list.", "Red test: does not offer an agent-owned listener."]
+      : ["bad", "BUG — listener offered, tree-kill ends the session.", "Red test failed before the fix."]; }
+  },
+  {
+    id: "S3", title: "Stale UI entry", sub: "recheck before kill",
+    setup: "The rendered port list is stale: a PID now resolves to the agent itself, not its child.",
+    render(mode) {
+      return `<h2>killPort() guard sequence</h2>
+      <p class="setup">${this.setup}</p>
+      <div class="ctl">1 · roots guard — <strong>passes</strong> (stale PID is a descendant)</div>
+      <div class="ctl">2 · live-tree recheck — <strong>${mode === "after" ? "refused" : "absent"}</strong></div>
+      <div class="arrow">target PID → live process → name</div>
+      <div class="process agent ${mode === "before" ? "dead" : ""}"><span class="pid">9142</span><span class="name">claude (target)</span><span class="cap">${mode === "after" ? "protected" : "killed"}</span></div>
+      <div class="process ${mode === "after" ? "gone" : ""}"><span class="pid">—</span><span class="name">killFn call</span><span class="cap">${mode === "after" ? "not reached" : "executed"}</span></div>`;
+    },
+    verdict(mode) { return mode === "after"
+      ? ["good", "FIXED — live-tree recheck rejects the stale kill.", "Red test: refuses an agent-owned listener."]
+      : ["bad", "BUG — stale entry bypasses the guard.", "Agent tree-killed from a stale UI entry."]; }
+  },
+  {
+    id: "S4", title: "Child dev server", sub: "must still be killable",
+    setup: "The user selects the agent's Vite dev server. Protection must not cover the whole chat tree.",
+    render(mode) {
+      return `<h2>Protection boundary</h2>
+      <p class="setup">${this.setup}</p>
+      <div class="process agent"><span class="pid">9142</span><span class="name">claude (agent)</span><span class="cap">protected</span></div>
+      <div class="arrow">└─ descendant, name = vite</div>
+      <div class="process server ${mode === "after" ? "dead" : "dead"}"><span class="pid">9188</span><span class="name">vite dev server</span><span class="cap">kill target</span></div>
+      <div class="ctl">Result · <strong>${mode === "after" ? "killed in both builds" : "killed in both builds"}</strong></div>`;
+    },
+    verdict() { return ["good", "PASS — child dev server killed in both builds.", "Both red tests assert the child still dies. No over-protection."]; }
+  }
+];
+let current = 0, mode = "before";
+const $ = id => document.getElementById(id);
+$("scenarios").innerHTML = scenarios.map((s, i) =>
+  `<button class="scen" data-i="${i}" aria-pressed="${i === 0}">${s.id} · ${s.title}<small>${s.sub}</small></button>`).join("");
+function render() {
+  const s = scenarios[current];
+  $("stage").innerHTML = s.render(mode);
+  const [cls, text, detail] = s.verdict(mode);
+  $("verdict").className = "verdict " + cls;
+  $("verdict").innerHTML = `<b>${cls === "good" ? "Pass" : "Fail"}</b>${text}<div style="color:var(--muted);font-size:11px;margin-top:4px">${detail}</div>`;
+  $("before").setAttribute("aria-pressed", mode === "before");
+  $("after").setAttribute("aria-pressed", mode === "after");
+  document.querySelectorAll(".scen").forEach((b, i) => b.setAttribute("aria-pressed", i === current));
+}
+$("scenarios").onclick = e => { const b = e.target.closest(".scen"); if (!b) return; current = +b.dataset.i; render(); };
+$("before").onclick = () => { mode = "before"; render(); };
+$("after").onclick = () => { mode = "after"; render(); };
+render();
+</script>
+</body>
+</html>

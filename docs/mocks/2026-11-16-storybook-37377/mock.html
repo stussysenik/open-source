@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storybook issue #37377 — false TypeScript 7 warning</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--panel:#141416;--stage:#111113;--line:#26262a;--text:#d4d4d8;--muted:#71717a;--accent:#f59e0b;--good:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:12px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{height:48px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+h1{font-size:14px;font-weight:600;margin:0}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:2px 6px}
+.sub{color:var(--muted);font-size:11px;flex:1}
+.shell{display:grid;grid-template-columns:256px minmax(0,1fr) 248px;min-height:calc(100vh - 48px)}
+.col{padding:12px;border-right:1px solid var(--line);min-width:0}
+.col:last-child{border-right:0;border-left:1px solid var(--line)}
+.label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+.scen{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:1px solid transparent;border-radius:4px;padding:6px 8px;margin-bottom:4px;cursor:pointer;font:12px/1.3 inherit}
+.scen:hover{background:#1c1c20}
+.scen[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:#1a1712}
+.scen small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.seg button{flex:1;background:transparent;color:var(--muted);border:0;border-right:1px solid var(--line);padding:6px 0;cursor:pointer;font:12px inherit}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:#27272a;color:var(--text)}
+.note{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.stage{background:var(--stage);border:1px solid var(--line);border-radius:4px;padding:12px;min-height:280px}
+.stage h2{font-size:13px;margin:0 0 4px}
+.stage .setup{color:var(--muted);font-size:11px;margin:0 0 12px}
+.process{display:flex;align-items:center;gap:8px;height:24px;padding:0 8px;border:1px solid var(--line);border-radius:4px;margin:4px 0;background:var(--panel)}
+.process .pid{color:var(--muted);font-variant-numeric:tabular-nums;width:52px}
+.process .name{flex:1}
+.process .cap{font-size:11px;color:var(--muted)}
+.process.root{border-left:3px solid var(--accent)}
+.process.agent{border-left:3px solid #60a5fa}
+.process.server{border-left:3px solid #a78bfa}
+.process.dead{opacity:.45;text-decoration:line-through;border-left-color:var(--bad)}
+.process.gone{opacity:.35}
+.arrow{color:var(--muted);padding-left:16px;font-size:11px}
+.ctl{height:24px;background:var(--panel);border:1px solid var(--line);border-radius:4px;display:flex;align-items:center;padding:0 8px;margin:8px 0;color:var(--muted)}
+.ctl strong{color:var(--text);font-weight:500}
+.verdict{border:1px solid var(--line);border-left:3px solid var(--muted);border-radius:4px;padding:8px 10px;background:var(--panel);font-size:12px}
+.verdict.bad{border-left-color:var(--bad)}
+.verdict.good{border-left-color:var(--good)}
+.verdict b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+.kv{display:grid;grid-template-columns:88px 1fr;gap:4px 8px;font-size:11px;margin-top:12px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+code{background:#27272a;padding:1px 4px;border-radius:3px;font-size:11px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Storybook issue #37377</h1>
+  <span class="tag">False TypeScript 7 warning</span>
+  <span class="sub">Declared range vs first installed copy — pnpm catalogs</span>
+  <span class="tag">mock.html · 2026-11-16</span>
+</header>
+<div class="shell">
+  <div class="col">
+    <p class="label">Scenarios</p>
+    <div id="scenarios"></div>
+    <div class="seg" role="group" aria-label="Build version">
+      <button id="before" aria-pressed="true">Before fix</button>
+      <button id="after" aria-pressed="false">After fix</button>
+    </div>
+    <p class="note">Before = branch root <code>5aea8b6</code>. After = commit <code>36200fa</code>. Logic replay, not the real CLI. Full steps in <code>scenarios.md</code>.</p>
+  </div>
+  <div class="col">
+    <p class="label">Process tree / stage</p>
+    <div class="stage" id="stage"></div>
+  </div>
+  <div class="col state">
+    <p class="label">State</p>
+    <div class="verdict" id="verdict"></div>
+    <dl class="kv">
+      <dt>Commit</dt><dd><code>36200fa</code></dd>
+      <dt>Files</dt><dd>4 · +46/−7</dd>
+      <dt>Gates</dt><dd>70 + 1046 pass</dd>
+      <dt>Record</dt><dd><code>issues/storybook-37377.md</code></dd>
+    </dl>
+    <p class="note">Named gap: core tsc reports 16 errors in untouched files; Danger JS, agentscan and Greptile pending.</p>
+  </div>
+</div>
+<script>
+const scenarios = [
+  {
+    id: "S1", title: "Version lookup", sub: "declared range vs installed copy",
+    setup: "Root declares typescript 6.0.2. Storybook package declares catalog:; a second named catalog installs 7.0.2 elsewhere.",
+    render(mode) {
+      const after = mode === "after";
+      return `<h2>getDeclaredVersionSpecifier('typescript')</h2>
+      <p class="setup">${this.setup}</p>
+      <div class="ctl">docgen-typescript.ts:17 · <strong>call site</strong></div>
+      <div class="process ${after ? "gone" : "root"}"><span class="pid">337</span><span class="name">getInstalledVersion — first copy</span><span class="cap">${after ? "skipped" : "7.0.2"}</span></div>
+      <div class="process ${after ? "gone" : "root"}"><span class="pid">904</span><span class="name">findInstallations — first entry</span><span class="cap">${after ? "skipped" : "named catalog"}</span></div>
+      <div class="arrow">${after ? "preferDeclared → declared 'catalog:'" : "no preferDeclared → first installed copy"}</div>
+      <div class="process ${after ? "agent" : "dead"}"><span class="pid">→</span><span class="name">${after ? "default catalog" : "named catalog copy"}</span><span class="cap">${after ? "6.0.2" : "7.0.2"}</span></div>`;
+    },
+    verdict(mode) { return mode === "after"
+      ? ["good", "FIXED — declared range resolves to 6.0.2.", "docgen-typescript.ts passes preferDeclared: true."]
+      : ["bad", "BUG — first installed copy wins at 7.0.2.", "JsPackageManager.ts:337 and :904 skip the declared range."]; }
+  },
+  {
+    id: "S2", title: "Pinned upgrade log", sub: "TS7 warning for a 6.0.2 project",
+    setup: "Upgrade prints the pinned side-by-side instruction beside the declared 6.0.2 root.",
+    render(mode) {
+      const bad = mode === "before";
+      return `<h2>Upgrade output · typescript-dependency.ts:63</h2>
+      <p class="setup">${this.setup}</p>
+      <div class="ctl">root package.json · <strong>typescript 6.0.2</strong></div>
+      <div class="ctl">storybook package · <strong>typescript "catalog:"</strong></div>
+      <div class="arrow">default catalog → typescript 6.0.2</div>
+      <div class="ctl">unusable.version · <strong>${bad ? "7.0.2" : "6.0.2"}</strong></div>
+      <div class="process ${bad ? "dead" : "gone"}"><span class="pid">—</span><span class="name">TypeScript 7 warning</span><span class="cap">${bad ? "printed" : "absent"}</span></div>
+      <div class="process ${bad ? "root" : "gone"}"><span class="pid">^7.0.2</span><span class="name">"@typescript/native": "npm:typescript@^7.0.2"</span><span class="cap">${bad ? "shown" : "absent"}</span></div>`;
+    },
+    verdict(mode) { return mode === "after"
+      ? ["good", "FIXED — no warning for a declared 6.0.2.", "Red automigration test: 37 pass/1 fail → 70 pass."]
+      : ["bad", "BUG — warning from unusable.version 7.0.2.", "Red automigration test returned { version: '7.0.2' }."]; }
+  },
+  {
+    id: "S3", title: "Second named catalog", sub: "monorepo workspace copy",
+    setup: "A named catalog installs typescript 7.0.2 in another workspace of the same monorepo.",
+    render(mode) {
+      const bad = mode === "before";
+      return `<h2>pnpm catalog resolution</h2>
+      <p class="setup">${this.setup}</p>
+      <div class="process server"><span class="pid">pnpm</span><span class="name">default catalog</span><span class="cap">typescript 6.0.2</span></div>
+      <div class="process root"><span class="pid">pnpm</span><span class="name">named catalog</span><span class="cap">typescript 7.0.2</span></div>
+      <div class="arrow">find installations → first entry</div>
+      <div class="process ${bad ? "dead" : "agent"}"><span class="pid">→</span><span class="name">${bad ? "named catalog copy" : "declared 'catalog:'"}</span><span class="cap">${bad ? "7.0.2" : "6.0.2"}</span></div>
+      <div class="ctl">docgen check · <strong>${bad ? "false TS7 warning" : "no warning"}</strong></div>`;
+    },
+    verdict(mode) { return mode === "after"
+      ? ["good", "FIXED — default catalog supplies 6.0.2.", "Red catalog test: 31 pass/1 fail → 70 pass."]
+      : ["bad", "BUG — named catalog copy supplies 7.0.2.", "Red catalog test returned '7.0.2'."]; }
+  },
+  {
+    id: "S4", title: "Other callers", sub: "default path unchanged",
+    setup: "Callers that omit preferDeclared keep the original installed-copy behavior.",
+    render(mode) {
+      return `<h2>getDeclaredVersionSpecifier(name) — default</h2>
+      <p class="setup">${this.setup}</p>
+      <div class="ctl">option · <strong>preferDeclared not set</strong></div>
+      <div class="process root"><span class="pid">337</span><span class="name">getInstalledVersion — first copy</span><span class="cap">unchanged</span></div>
+      <div class="process root"><span class="pid">904</span><span class="name">findInstallations — first entry</span><span class="cap">unchanged</span></div>
+      <div class="arrow">opt-in flag only; no other caller modified</div>
+      <div class="ctl">Result · <strong>identical in both builds</strong></div>`;
+    },
+    verdict(mode) { return ["good", "PASS — default lookup unchanged in both builds.", "Opt-in flag; targeted 38 pass. Source revert: 2 fail, 70/70 restored."]; }
+  }
+];
+let current = 0, mode = "before";
+const $ = id => document.getElementById(id);
+$("scenarios").innerHTML = scenarios.map((s, i) =>
+  `<button class="scen" data-i="${i}" aria-pressed="${i === 0}">${s.id} · ${s.title}<small>${s.sub}</small></button>`).join("");
+function render() {
+  const s = scenarios[current];
+  $("stage").innerHTML = s.render(mode);
+  const [cls, text, detail] = s.verdict(mode);
+  $("verdict").className = "verdict " + cls;
+  $("verdict").innerHTML = `<b>${cls === "good" ? "Pass" : "Fail"}</b>${text}<div style="color:var(--muted);font-size:11px;margin-top:4px">${detail}</div>`;
+  $("before").setAttribute("aria-pressed", mode === "before");
+  $("after").setAttribute("aria-pressed", mode === "after");
+  document.querySelectorAll(".scen").forEach((b, i) => b.setAttribute("aria-pressed", i === current));
+}
+$("scenarios").onclick = e => { const b = e.target.closest(".scen"); if (!b) return; current = +b.dataset.i; render(); };
+$("before").onclick = () => { mode = "before"; render(); };
+$("after").onclick = () => { mode = "after"; render(); };
+render();
+</script>
+</body>
+</html>

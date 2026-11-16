@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Design #9481 — Design Files tab</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--panel:#141416;--stage:#111113;--line:#26262a;--text:#d4d4d8;--muted:#71717a;--accent:#f59e0b;--good:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:12px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{height:48px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+h1{font-size:14px;font-weight:600;margin:0}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:2px 6px}
+.sub{color:var(--muted);font-size:11px;flex:1}
+.shell{display:grid;grid-template-columns:256px minmax(0,1fr) 248px;min-height:calc(100vh - 48px)}
+.col{padding:12px;border-right:1px solid var(--line);min-width:0}
+.col:last-child{border-right:0;border-left:1px solid var(--line)}
+.label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+.scen{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:1px solid transparent;border-radius:4px;padding:6px 8px;margin-bottom:4px;cursor:pointer;font:12px/1.3 inherit}
+.scen:hover{background:#1c1c20}
+.scen[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:#1a1712}
+.scen small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.seg button{flex:1;background:transparent;color:var(--muted);border:0;border-right:1px solid var(--line);padding:6px 0;cursor:pointer;font:12px inherit}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:#27272a;color:var(--text)}
+.note{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.stage{background:var(--stage);border:1px solid var(--line);border-radius:4px;padding:12px;min-height:280px}
+.stage h2{font-size:13px;margin:0 0 4px}
+.stage .setup{color:var(--muted);font-size:11px;margin:0 0 12px}
+.ctl{height:24px;background:var(--panel);border:1px solid var(--line);border-radius:4px;display:flex;align-items:center;padding:0 8px;margin:8px 0;color:var(--muted)}
+.ctl strong{color:var(--text);font-weight:500}
+.verdict{border:1px solid var(--line);border-left:3px solid var(--muted);border-radius:4px;padding:8px 10px;background:var(--panel);font-size:12px}
+.verdict.bad{border-left-color:var(--bad)}
+.verdict.good{border-left-color:var(--good)}
+.verdict b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+.kv{display:grid;grid-template-columns:88px 1fr;gap:4px 8px;font-size:11px;margin-top:12px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+code{background:#27272a;padding:1px 4px;border-radius:3px;font-size:11px}
+a{color:var(--accent)}
+/* simulated web tab strip and file panel, added on the shared shell classes */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px}
+.tab{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:4px 4px 0 0;padding:6px 8px;background:var(--panel);color:var(--muted)}
+.tab.active{color:var(--text);border-bottom-color:var(--stage)}
+.tab .x{color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:0 4px;font-size:11px}
+.tab .x.fake{opacity:.35}
+.panel{border:1px solid var(--line);border-top:0;border-radius:0 0 4px 4px;padding:4px;background:var(--panel);min-height:96px}
+.frow{display:flex;align-items:center;gap:8px;height:22px;padding:0 8px;border-bottom:1px solid var(--line)}
+.frow .name{flex:1}
+.frow.dim{opacity:.45}
+.badge{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 5px;white-space:nowrap}
+.more{color:var(--muted);font-size:11px;padding:4px 8px}
+.sentinel{height:1px;background:transparent;margin:2px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Open Design #9481</h1>
+  <span class="tag">Design Files tab</span>
+  <span class="sub">closable · row cap · deferred load · folder exclusion</span>
+  <span class="tag">mock.html · 2026-11-16</span>
+</header>
+<div class="shell">
+  <div class="col">
+    <p class="label">Scenarios</p>
+    <div id="scenarios"></div>
+    <div class="seg" role="group" aria-label="Build version">
+      <button id="before" aria-pressed="true">Before fix</button>
+      <button id="after" aria-pressed="false">After fix</button>
+    </div>
+    <p class="note">Before = unfixed baseline <code>0701042</code>. After = commits <code>fdc80b8</code>, <code>cbc073f</code>, <code>ecd30e5</code>. Logic replay, not the real app. Full steps in <code>scenarios.md</code>.</p>
+  </div>
+  <div class="col">
+    <p class="label">File panel / stage</p>
+    <div class="stage" id="stage"></div>
+  </div>
+  <div class="col state">
+    <p class="label">State</p>
+    <div class="verdict" id="verdict"></div>
+    <dl class="kv">
+      <dt>Commits</dt><dd><code>fdc80b8</code> · <code>cbc073f</code> · <code>ecd30e5</code></dd>
+      <dt>DOM</dt><dd>rows 48 · sentinel true</dd>
+      <dt>Requests</dt><dd>0 hidden · 1 reopen</dd>
+      <dt>Record</dt><dd><code>issues/open-design-9481.md</code></dd>
+    </dl>
+    <p class="note">Named gaps: ask 2 is a deferred read, not a UI setting; 500 seeded files, not the reporter's 16,200. Screenshots: <code>real-*.png</code>.</p>
+  </div>
+</div>
+<script>
+const scenarios = [
+  {
+    id: "S1", title: "Close and reopen tab", sub: "fdc80b8 — persisted per project",
+    setup: "Project local-visual-check. Design Files tab auto-opens on the project route with a Close control.",
+    render(mode) {
+      const after = mode === "after";
+      return `<h2>Tab strip · Design Files</h2>
+      <p class="setup">${this.setup}</p>
+      <div class="tabs">
+        <div class="tab active">Design Files${after ? '<span class="x">×</span>' : '<span class="x fake">no close</span>'}</div>
+        <div class="tab">Chat</div>
+      </div>
+      <div class="panel">
+        <div class="frow"><span class="name">${after ? "Open a file from Design Files" : "file panel — no close control"}</span></div>
+      </div>
+      <div class="ctl">Close control · <strong>${after ? "present (Tab onClose)" : "absent (bare button)"}</strong></div>
+      <div class="ctl">Hidden flag · <strong>${after ? "designFilesTabHidden persisted" : "not stored"}</strong></div>
+      <div class="ctl">Reload while hidden · <strong>${after ? "stays hidden" : "no hidden state"}</strong></div>`;
+    },
+    verdict(mode) { return mode === "after"
+      ? ["good", "FIXED — close, reopen and reload persistence.", "fdc80b8; real-before.png, real-after-close.png"]
+      : ["bad", "BUG — no close control; hidden choice not stored.", "FileWorkspace.tsx bare <button> with onClick"]; }
+  },
+  {
+    id: "S2", title: "500-row cap", sub: "cbc073f — 48 rows + sentinel",
+    setup: "500 .txt files seeded into local-visual-check. Text tab open; tab count stays 500.",
+    render(mode) {
+      const after = mode === "after";
+      const rows = Array.from({ length: 6 }, (_, i) =>
+        `<div class="frow"><span class="name">notes-${String(i + 1).padStart(3, "0")}.txt</span><span class="badge">txt</span></div>`).join("");
+      return `<h2>Text tab · 500 files</h2>
+      <p class="setup">${this.setup}</p>
+      <div class="tabs"><div class="tab active">Text <span class="badge">500</span></div></div>
+      <div class="panel">
+        ${rows}
+        <div class="more">… ${after ? "48 rows mounted" : "all 500 rows rendered"}</div>
+        ${after ? '<div class="sentinel"></div><div class="more">invisible end-of-grid sentinel</div>' : ""}
+      </div>
+      <div class="ctl">Rendered rows · <strong>${after ? "48" : "500"}</strong></div>
+      <div class="ctl">Sentinel · <strong>${after ? "true" : "absent"}</strong></div>`;
+    },
+    verdict(mode) { return mode === "after"
+      ? ["good", "FIXED — 48 rows + sentinel; count stays 500.", "cbc073f; real-500-rows.png"]
+      : ["bad", "BUG — all 500 plain rows render.", "DesignFilesPanel.tsx:1900; red expected 500 to be 48"]; }
+  },
+  {
+    id: "S3", title: "Deferred file load", sub: "ecd30e5 — 0 hidden, 1 reopen",
+    setup: "Design Files tab closed. Fresh page load at http://127.0.0.1:52027/projects/local-visual-check/...",
+    render(mode) {
+      const after = mode === "after";
+      return `<h2>File load gate</h2>
+      <p class="setup">${this.setup}</p>
+      <div class="tabs"><div class="tab active">Design Files <span class="badge">reopen form</span></div></div>
+      <div class="panel"><div class="frow"><span class="name">no file panel while hidden</span></div></div>
+      <div class="ctl">Page load, hidden · <strong>GET /files = ${after ? "0" : "1"}</strong></div>
+      <div class="ctl">Click reopen · <strong>GET /files = ${after ? "1 (48 rows)" : "unchanged"}</strong></div>`;
+    },
+    verdict(mode) { return mode === "after"
+      ? ["good", "FIXED — zero reads while hidden, one on reopen.", "ecd30e5; real-deferred-load.png"]
+      : ["bad", "BUG — hidden tab still issues a /files request.", "fetchProjectFiles callers not gated"]; }
+  },
+  {
+    id: "S4", title: "Folder exclusion", sub: "ecd30e5 — excludedFolders: [\"assets\"]",
+    setup: "Per-project excludedFolders persisted through the daemon; filtered before the panel and chat prompt builders.",
+    render(mode) {
+      const after = mode === "after";
+      return `<h2>Design Files panel · folders</h2>
+      <p class="setup">${this.setup}</p>
+      <div class="tabs"><div class="tab active">Design Files <span class="badge">${after ? "20" : "21"}</span></div></div>
+      <div class="panel">
+        <div class="frow"><span class="name">/docs</span></div>
+        <div class="frow${after ? " dim" : ""}"><span class="name">/assets</span><span class="badge">${after ? "excluded" : "included"}</span></div>
+        <div class="frow"><span class="name">index.html</span></div>
+      </div>
+      <div class="ctl">GET /tabs · <strong>excludedFolders: ${after ? '["assets"]' : "[]"}</strong></div>`;
+    },
+    verdict(mode) { return mode === "after"
+      ? ["good", "FIXED — assets folder hidden; count 20; persisted.", "ecd30e5; real-excluded-folder.png"]
+      : ["bad", "BUG — assets folder shown and counted.", "no excludedFolders on ProjectTabsState"]; }
+  }
+];
+let current = 0, mode = "before";
+const $ = id => document.getElementById(id);
+$("scenarios").innerHTML = scenarios.map((s, i) =>
+  `<button class="scen" data-i="${i}" aria-pressed="${i === 0}">${s.id} · ${s.title}<small>${s.sub}</small></button>`).join("");
+function render() {
+  const s = scenarios[current];
+  $("stage").innerHTML = s.render(mode);
+  const [cls, text, detail] = s.verdict(mode);
+  $("verdict").className = "verdict " + cls;
+  $("verdict").innerHTML = `<b>${cls === "good" ? "Pass" : "Fail"}</b>${text}<div style="color:var(--muted);font-size:11px;margin-top:4px">${detail}</div>`;
+  $("before").setAttribute("aria-pressed", mode === "before");
+  $("after").setAttribute("aria-pressed", mode === "after");
+  document.querySelectorAll(".scen").forEach((b, i) => b.setAttribute("aria-pressed", i === current));
+}
+$("scenarios").onclick = e => { const b = e.target.closest(".scen"); if (!b) return; current = +b.dataset.i; render(); };
+$("before").onclick = () => { mode = "before"; render(); };
+$("after").onclick = () => { mode = "after"; render(); };
+render();
+</script>
+</body>
+</html>

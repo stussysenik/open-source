@@ -66,6 +66,16 @@ project's declared range (catalog-aware), used by the docgen version helper.
 Branch `fix/storybook-37377-ts-declared-version` at `36200fa`; gates and evidence in
 `issues/storybook-37377.md`.
 
+## Outcome for #37355 (implemented 2026-11-16)
+
+`findEslintFile` walks up to the project root and returns the root ESLint config,
+but `eslintPlugin.run` called `addDependencies` without `packageJsonInfo`, so the
+plugin landed in the nested package the upgrade started from. The root config
+then imported a package it could not resolve. Fix: pass the nearest `package.json`
+to the config file as `packageJsonInfo`; branch
+`fix/storybook-37355-eslint-plugin-package` at `67eeb1c`, gates and evidence in
+`issues/storybook-37355.md`.
+
 ## Candidates checked and rejected this pass
 
 - #37310 — open PR already.
@@ -74,8 +84,9 @@ Branch `fix/storybook-37377-ts-declared-version` at `36200fa`; gates and evidenc
   "no migrations applicable" output is correct for the pinned commit. Contested.
 - #37457 — duplicate `StoryContext.userEvent` declaration needs a maintainer design
   call on Storybook's own type versus project augmentations.
-- #37355, #37364, #37369 — broader monorepo/install behaviors; larger diff and more
-  review surface than #37377.
+- #37364, #37369 — broader monorepo/install behaviors; larger diff and more
+  review surface than the two selected fixes. #37355 was reconsidered for the
+  fifth branch because its code path is narrow and its expected result is explicit.
 
 ## Gates before work
 

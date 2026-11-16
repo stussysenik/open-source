@@ -25,6 +25,10 @@
   auto-closes. Owner acts: respond on the PR, get the two labels applied, reply
   to human review. Records: `issues/storybook-37381*.md`.
 - Code-ready local PRs, none pushed or submitted:
+  - `Paradev #9288` → branch `fix/daemon-identity-replies` @ `3896a3a51`.
+    Late tmux identification replies typed into the pane. Daemon answers at
+    the PTY source and strips them from replay. Draft body and the #6698
+    relationship in `issues/paradev-9288.md`.
   - `Paradev #6698` → branch `fix/replay-query-sanitize` @ `5dc64843e`.
     Best merge odds of the new work: no open PR, severe replayed-query bug,
     pure length-preserving sanitizer. Draft body in `issues/paradev-6698.md`.
@@ -139,6 +143,7 @@
 - 2026-11-16 — Paradev #8930: Markdown scroll restore at fa620737e; gates green. [ ]
 - 2026-11-16 — Paradev #9039: Changes open target at eca8284c0; gates green. [ ]
 - 2026-11-16 — Paradev #6698: replayed-query sanitizer at 5dc64843e; gates green. [ ]
+- 2026-11-16 — Paradev #9288: daemon identity replies at 3896a3a51; gates green. [ ]
 - 2026-11-16 — Recheck every candidate against all open PRs before targeting; issue-timeline cross-refs miss body-only links (#9489). [x]
 - 2026-11-16 — Pick first target issue. [superseded by the five steps below]
 - 2026-11-16 — Ship first PR with before/after screenshot. [superseded by the five steps below]

@@ -16,6 +16,7 @@ open-source/
     structure.md         this file
     decisions/           ADR-001, one decision per file
     reviews/             dated problem briefs before code
+    mocks/               full issue treatments, one folder per open issue
   issues/                one record per issue, Linear-style
     README.md            index and status legend
     paradev-9271.md      code ready, PR awaits owner
@@ -47,8 +48,33 @@ record under `issues/`.
 - `issues/` is the per-ticket record. Each file carries links, context, a dated
   activity log, and the outcome. It is the file to reopen later.
 - `docs/` holds long-lived process and reasoning, not task progress.
+- `docs/mocks/` holds the full treatment of each open issue. One folder per
+  issue; see "Mock treatments" below.
 - `targets/` holds measured research data. Never copy a target's code here.
 - `notes/` belongs to the owner. The agent never edits it without asking.
+
+## Mock treatments
+
+Each open issue gets one folder under `docs/mocks/`, named
+`<YYYY-MM-DD>-<repo>-<issue>`. The folder is the whole treatment: an engineer
+reads it top to bottom without opening the upstream issue.
+
+```
+2026-11-16-paradev-9683/
+  README.md      problem → root cause → solution → scenario table → verification → gaps → links
+  scenarios.md   full numbered scenarios: setup, steps, before, after, evidence
+  mock.html      self-contained zero-setup browser replay of those scenarios
+  shot.png       captured render of the mock (real-*.png where a real app was used)
+```
+
+Order inside a file is fixed across all folders. `README.md` is the index and
+the verdict; `scenarios.md` is the detail; `mock.html` is the interactive
+replay. The before/after control in the mock is the same commit pair named in
+the README. Colour marks state only; the chrome is monochrome.
+
+The exemplar is `docs/mocks/2026-11-16-paradev-9683/` — match it before adding
+a new folder. Mocks are throwaway: they are never imported by product code, and
+undo is deleting the folder.
 
 ## If a second project appears
 
