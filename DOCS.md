@@ -4,9 +4,11 @@
 
 - Paradev #9271 is complete (fix, gates, screenshots) and awaits the owner's
   PR authorization and message. No PR open.
-- Next issue: Paradev #8814 — CI check summary shows fail while runs are still
-  pending. No open PR; three rollup sites plus two named test files. Risk:
-  cancelled-as-failure is locked in by tests, so the fix is a product choice.
+- Next issue: open-design #9481 — Design Files tab cannot be closed and freezes
+  the app on large projects. Owner directed a return to open-design, with a
+  maintainer-prioritized or core-experience issue. No claim, no open PR. Scope:
+  closable/hideable tab with a persisted choice; lazy loading deferred. See
+  `docs/decisions/ADR-002.md`. Supersedes the #8814 choice.
 - Onlook dropped: dormant since 2026-07-22, retired docs. See `ADR-001`.
 - Fork `stussysenik/paradev` cloned to `~/Desktop/paradev`, clean `main` at
   `db5c02dd6`; `origin` = fork, `upstream` = ParadevAI/Paradev. No worktree.

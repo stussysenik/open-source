@@ -124,6 +124,18 @@ command behind it.
 - On merge, record the commit SHA and the review outcome in `JOURNAL.md`, then
   tick the task in `DOCS.md`.
 
+## Merge authority
+
+- Auto-merge is a maintainer-only setting. A fork contributor cannot enable it,
+  and when enabled it only queues the merge until required checks and approvals
+  pass — it bypasses nothing.
+- #9821 could not merge: CLA Assistant failed (CLA unsigned), CodeRabbit failed,
+  no maintainer approval, and the PR was closed at the owner's request.
+- The contributor never merges their own PR here. A maintainer squash-merges it
+  using the PR title as the commit subject.
+- The fix commit now lives on local branch `fix/sidebar-pinned`; fork `main`
+  still holds it too, which is a deviation from the one-branch-per-PR model.
+
 ## Definition of done
 
 All four: CI green observed, PR merged, journal entry with SHA, ledger task

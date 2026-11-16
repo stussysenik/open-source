@@ -111,6 +111,17 @@ marking the old one superseded.
   no open PR referencing it, a three-site rollup change plus two named test
   files. Risk: cancelled-as-failure is locked in by tests, so the fix is a
   product choice; pick pending-outranks-cancelled and let the owner veto.
+- Owner redirected the next PR to open-design, choosing an issue that
+  maintainers prioritize or that sits at the heart of the product experience.
+  Live PR searches cleared the field: #2866 has PR #7345, #2649 is confirmed
+  resolved, #9086 is /claimed, #9305 has three PRs, and #9416/#9359/#2625/#2652
+  are PR-covered. Open-design also carries ~100 open PRs. Picked #9481:
+  the Design Files tab cannot be closed and freezes the app on large projects.
+  Opened 2026-11-16, no claim, no open PR. Scoped to the smallest core fix:
+  closable/hideable tab with a persisted choice; lazy loading and folder
+  exclusion deferred. Risks: broad report with unfilled template fields, no
+  maintainer confirmation, Windows Electron ramp. Supersedes the #8814 choice;
+  rationale in `docs/decisions/ADR-002.md`.
 - Rechecked the owner's hypothesis with the fix temporarily de-applied. With a
   real project and workspace present: collapsing the Projects **section** header
   unmounts Pinned (bug), but collapsing only the Demo Project row leaves Pinned
