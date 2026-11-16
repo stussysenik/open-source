@@ -631,3 +631,8 @@ marking the old one superseded.
   exit 0. Corrected the red-proof command to `git show main:` because
   `git checkout --` restores HEAD after the fix commit. Amended to `9875810`,
   4 files +336/−119. No remote action.
+- 2026-11-16 — Added a scope note to the #3251 body explaining the 67-line logic
+  change versus the pure 142-line extraction needed to break the import cycle.
+  Recorded in the standard that size is not the gate: #3307 merged at +239/−9,
+  #3323 passed CI at +370/−119; both closed attempts failed on decision and
+  review. Docs only; no remote action.

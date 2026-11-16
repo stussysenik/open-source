@@ -23,6 +23,16 @@ element by element.
 - Follows the approach in #3323, adapted to current `main` so #3307's
   `abstract-cast` behavior is preserved.
 
+## Scope
+
+The behavior change is 67 lines in `conversion.ts`. The 142-line
+`schemasEqualCore.ts` is a pure extraction of the existing comparison, with
+texture guards inlined; `schemasEqual.ts` now re-exports it and behaves exactly
+as before. The leaf is required: importing `schemasEqualNominally` from
+`conversion.ts` closes a module cycle through `comptime.ts` and `texture.ts`
+that fails `test:circular-deps`. Both earlier attempts at this issue hit that
+cycle.
+
 ## Tests
 
 - Red first: on unmodified `main` with only the new tests, the 7 mismatch cases

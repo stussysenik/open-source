@@ -169,6 +169,11 @@ Accepted unchanged:
 3. Every bot finding answered with a fix commit in-thread (#3323); circular-deps
    fixed before merge (#3302 `ab3466e`, #3323 `5835125`).
 4. House title shape and an explicit human review request (#3252, #3317).
+5. Size is not the gate: #3307 merged at +239/−9, #3323 reached "No new issues
+   found" at +370/−119. Both closed #3251 attempts failed on the decision and
+   on missing human review, not on line count. Explain a large move in a scope
+   note instead of shrinking it (#3371 reports size deltas; #3322 has a side
+   note).
 
 Churn-prone / fatal:
 
