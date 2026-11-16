@@ -91,6 +91,34 @@ Structural facts:
 7. Ask for review explicitly. `CONTRIBUTING.md` also asks contributors to enable
    "Allow edits from maintainers".
 
+## AI contribution policy
+
+No formal rule exists. `CONTRIBUTING.md` says nothing about AI and `.github/`
+has no policy file, PR template or CLA check. Primary source: grep over
+`CONTRIBUTING.md`, `README.md` and `.github/` in the clone at `4faaec9`.
+
+What the repo does instead:
+
+1. AI use is disclosed in the body, with no fixed wording. Merged examples:
+   #3252 "Note: I used Claude Code while working on this."; #2304 "This
+   contribution was developed with AI assistance (Claude Code)."; #2996 a
+   Claude Code badge; #3200 "Code, tests and prose are AI-assisted (GPT-6.1
+   Sol, openai-codex/gpt-6.1-sol)."; #3204 "Claude is a coauthor because I
+   asked it to split my changes into a stack of 3". Each was approved by
+   iwoplaza, cieplypolar or aleksanderkatan.
+2. Disclosure is not mandatory: #3302 and #3323 used no AI line and reached
+   bot-clean reviews. Their problem was review, not prose.
+3. The repo runs AI in its own CI: `.github/workflows/pullfrog.yml` runs
+   `pullfrog/pullfrog@v0` with Anthropic, OpenAI, Google, xAI, DeepSeek and
+   OpenCode keys, including `CLAUDE_CODE_OAUTH_TOKEN`. Copilot also reviews.
+   pullfrog posted an "Implement a fix" link on issue #3251, so AI fixes are
+   actively solicited.
+4. Bots COMMENT; they do not approve. Every PR above still needed a human
+   APPROVED review (`gh api repos/software-mansion/TypeGPU/pulls/<n>/reviews`).
+
+Our line "Note: I used an AI coding assistant (OpenCode) while working on
+this." matches #3252. Keep it.
+
 ## Verification / evidence expectations
 
 1. Name the exact tests and pass counts: `33 tests` (#3317), `32 tests` (#3275),

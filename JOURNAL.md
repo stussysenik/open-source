@@ -636,3 +636,10 @@ marking the old one superseded.
   Recorded in the standard that size is not the gate: #3307 merged at +239/−9,
   #3323 passed CI at +370/−119; both closed attempts failed on decision and
   review. Docs only; no remote action.
+- 2026-11-17 — Answered the AI-policy question from primary sources. TypeGPU has
+  no formal AI rule: no CONTRIBUTING clause, no policy file, no PR template,
+  no CLA check. Disclosure is a custom with varied wording across five merged
+  PRs (#3252, #3200, #2996, #2304, #3204), all human-approved. The repo runs
+  pullfrog with `CLAUDE_CODE_OAUTH_TOKEN` and Copilot in CI, and pullfrog
+  invited a fix on #3251. Bots comment, humans approve. Recorded in
+  `docs/typegpu-pr-conventions.md`. Read-only on GitHub; no remote action.
