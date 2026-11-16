@@ -711,6 +711,11 @@ marking the old one superseded.
   files / 2658 tests. Review commit `f878d81` pushed to the PR branch. No
   in-thread replies posted yet — replying to reviewers needs an explicit owner
   yes this turn.
+- 2026-11-17 — Rated the #3251 fix 8/10 (self-assessment) and recorded the
+  rubric plus revisit triggers in `issues/typegpu-3251.md`. Weakest axes:
+  outcome certainty (no human review yet, CI pending) and the deliberate
+  permissive same-length carve-out; strongest: correctness, verification
+  discipline. No remote action.
 - 2026-11-17 — Aligned the #9481 PR1 draft with upstream precedent: checked
   Default behavior change and added the required Adjacent issues section so the
   three remaining asks stay tracked in the parent. Record:

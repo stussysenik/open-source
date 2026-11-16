@@ -188,3 +188,33 @@ each is a gate for our version:
   longer suggests invalid TypeScript. Tests 13–15 added. Red 9 fail / 6 pass
   on main; green 15/15; source 211 / 3157; built 170 / 2658; style/types/
   circular-deps exit 0. Body no longer lists a gap.
+
+## Score — 8 / 10, self-assessment (2026-11-17)
+
+| Axis | Score | Evidence |
+|---|---|---|
+| Correctness & regression coverage | 9 | Red 9/6 on main; 15/15 targeted; built-package run caught a shipped-bug; all gates re-run on every edit |
+| Fitting the repo's design | 8 | Maintainer decision honored (throw, not convert); two new modules were forced by the circular dep; iwoplaza's snapshot/naming/type-only patterns matched |
+| Evidence & verification discipline | 9 | Red/green on `main`, source + built suites, `dpdm`, built-dist staleness caught and fixed |
+| Outcome certainty | 3 | No human approval yet; CI pending; duplicate risk with #2521 |
+| Debt left behind | 7 | Same-length element-type unification stays permissive (a comptime test pins it); enforcement is not at the WGSL-emission boundary |
+
+Strongest contrary case: a reviewer could call this "a leaky invariant."
+Answer: lengths are strict; element-type strictness lives behind an existing
+passing comptime test and would be a separate PR against the same issue.
+Rejecting that PR was not on the table and neither was shipping nothing.
+
+Revisit when:
+
+1. `build-and-test` reports on f878d81 — write the numbers down; any red there
+   is a new defect to fix, not a note.
+2. A human reviews — outcome axis goes 3 → 10 on merge/approval and the
+   overall lands at ~9. Record the real wording of any requested changes.
+3. The `#2521` duplicate question gets triaged — if #3251 is closed as a
+   duplicate, the fix still ships; score the process, not the merge.
+4. If anyone pushes back on the permissive same-length carve-out, scope the
+   emission-level enforcement as a second PR against the same issue before
+   defending the current line.
+5. Browser/`test:gpu` remains unverified — if a WebGPU runtime becomes
+   available, run `pnpm test:browser` once and close that axis, not just
+   trust the reasoning.
