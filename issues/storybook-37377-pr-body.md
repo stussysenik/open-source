@@ -11,11 +11,10 @@ and CLI tsc exit 0.
 
 AI assistance: OpenCode (Hy4 Flash Free). The author reviewed the diff and CI.
 
-## Open questions
+## Greptile follow-up
 
-- Greptile P1 (`JsPackageManager.ts:344`): root declarations can override the app's declaration.
-- Greptile P1 (`docgen-typescript.ts:21`): `>=6` reads as `6.0.0`, hiding an installed 7.
-- Both tests mock `getAllDependencies()`; real-manifest cases untested.
+Both P1 findings are addressed in `a4102a2`: the nearest declaration wins over the root, and
+the installed TypeScript is read before a declared range. Regression tests use real manifests.
 
 ## Checklist for Contributors
 

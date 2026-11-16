@@ -85,5 +85,29 @@ disclosure to name the actual assistant. Cross-reference confirmed on issue
 get-branch and get-parameters pass; CircleCI skips fork PRs.
 
 PR body: `issues/storybook-37377-pr-body.md`, polished to the Storybook template
-in `docs/storybook-pr-conventions.md`. Local draft only; live body unchanged.
+in `docs/storybook-pr-conventions.md`.
+
+## P1 remediation plan (2026-11-16)
+
+```mermaid
+flowchart TD
+    A[Greptile P1: root overrides app] --> B[Red test: nearest declaration wins]
+    C[Greptile P1: range hides installed 7] --> D[Red test: installed version wins]
+    B --> E[Fix: nearest-first declaration lookup]
+    D --> F[Fix: read installed TS before declared fallback]
+    E --> G[Green targeted + full suites]
+    F --> G
+    G --> H[Commit and push for fresh Greptile review]
+```
+
+Gates: both new tests fail before the fix, then pass; all previous targeted and
+broad suites stay green. Owner note: push to the fork branch is needed for a new
+Greptile review.
+
+Outcome 2026-11-16: both P1s reproduced red (2 fail / 70 pass), then green after
+the fix. `a4102a2 CLI: Use app TypeScript before root declarations` on
+`fix/storybook-37377-ts-declared-version`, pushed to fork. Targeted 72/72, broad
+1048/1048, fmt/lint/CLI tsc exit 0; core tsc still has the same 16 pre-existing
+errors in untouched files. PR body updated to say both findings are addressed.
+Greptile retrigger accepted with HTTP 200, review still pending at check time.
 Review map: `issues/storybook-branches.md`.

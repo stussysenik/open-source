@@ -599,3 +599,5 @@ marking the old one superseded.
 - 2026-11-16 — Posted the minimal bodies to PRs #37488 and #37487; live bodies
   match the local drafts apart from a GitHub trailing newline. Gate:
   `docs/storybook-pr-conventions.md`.
+- 2026-11-16 — Fixed both Greptile P1s in #37488, pushed `a4102a2`, retriggered
+  review. Evidence: `issues/storybook-37377.md`.
