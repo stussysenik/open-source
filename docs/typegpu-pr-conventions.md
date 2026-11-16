@@ -1,0 +1,231 @@
+# TypeGPU fix-PR conventions
+
+What `software-mansion/TypeGPU` expects for a small fix PR. Derived from primary
+sources only: `CONTRIBUTING.md` @ `main`, `.github/workflows/*.yml`, root
+`package.json` scripts, and the PRs/issues cited below. Read before editing our
+issue #3251 fix PR. Our own rules live in `docs/process.md`.
+
+Shape and depth mirror `docs/storybook-pr-conventions.md`; every fact here is
+TypeGPU evidence.
+
+Structural facts:
+
+1. No PR template. `.github/` holds only `FUNDING.yml`, `dependabot.yml`,
+   `workflows/` (`gh api repos/software-mansion/TypeGPU/contents/.github`).
+   `.github/PULL_REQUEST_TEMPLATE.md` and lowercase variant return empty.
+2. No CLA gate found. No CLA workflow in `.github/workflows`, no CLA check in
+   `gh pr checks 3378 --repo software-mansion/TypeGPU` or `gh pr checks 3252`.
+3. No required headings. Bodies are free-form prose; headings are optional.
+
+## Hard gates (checked by the repo, not by taste)
+
+1. `pnpm test` must pass — `CONTRIBUTING.md` § Development, step 5. The script is
+   types + style + unit-and-attest + built-unit-and-attest + circular-deps
+   (root `package.json:25`, `gh api repos/software-mansion/TypeGPU/contents/package.json`).
+2. `test:style` = `oxlint -c oxlint.config.ts --max-warnings=0 --type-aware` +
+   prettier (`.astro`) + `oxfmt --check` (`package.json:28`). `test:types` runs
+   recursive tsc (`package.json:27`).
+3. `test:circular-deps` = `pnpm dpdm -T --exit-code circular:1 packages/**/src/index.ts …`
+   (`package.json:26`). Workflow `Test style, types and circular deps` job
+   `build-and-test` runs `pnpm test:style && pnpm test:types && pnpm run test:circular-deps`
+   (`.github/workflows/test-misc.yml:1,37`). Both failed #3251 attempts tripped
+   this gate and fixed it in later commits: #3302 (pullfrog finding 2026-10-31,
+   fix `ab3466e`), #3323 (pullfrog finding 2026-11-06, fix `5835125`).
+4. Unit tests run as `pnpm vitest run --project='!browser' packages/typegpu`
+   (`package.json:30`; used verbatim in #3323 body). Browser/GPU are separate
+   workflows: `test-gpu.yml`, `test-docs.yml`, `test-built-unit.yml`,
+   `resolution-time.yml`, `treeshake-test.yml`, `pkg-pr.yml`, `pullfrog.yml`.
+5. CI checks observed on merged [#3378](https://github.com/software-mansion/TypeGPU/pull/3378):
+   `Continuous Releases`, `build-and-publish`, `build-and-test` (5 jobs),
+   `pullfrog`, `resolution-time`, `treeshake-test` (`gh pr checks 3378`).
+6. A human approval is needed. Bots only COMMENT: `copilot-pull-request-reviewer[bot]`
+   and `pullfrog[bot]`. Human APPROVED on [#3252](https://github.com/software-mansion/TypeGPU/pull/3252)
+   (cieplypolar, iwoplaza), [#3317](https://github.com/software-mansion/TypeGPU/pull/3317)
+   (cieplypolar, iwoplaza), [#3378](https://github.com/software-mansion/TypeGPU/pull/3378)
+   (iwoplaza), [#3307](https://github.com/software-mansion/TypeGPU/pull/3307)
+   (iwoplaza, aleksanderkatan, reczkok). Source: `gh api repos/software-mansion/TypeGPU/pulls/<n>/reviews`.
+
+## Title convention
+
+1. Conventional-commit prefix + colon + space + **Capitalized** sentence-case
+   summary. Prefixes observed in merged titles: `fix`, `feat`, `chore`, `docs`,
+   `refactor`, `test`, `perf`, `impr`, `bump` (merged-PR list via `gh api
+   repos/software-mansion/TypeGPU/pulls?state=closed&sort=updated`). `impr` is
+   TypeGPU's own "improvement" prefix.
+2. Scope in parentheses between prefix and colon, no space after prefix:
+   `fix(@typegpu/react): Always call \`use\` …` (#3378),
+   `fix(tgpu-gen): Sort structs …` (#3317), `chore(@typegpu/prune): Add a build`
+   (#3355), `feat(unplugin-typegpu): …` (#3009). Scoped packages use `@typegpu/x`,
+   tools use a bare name (`tgpu-gen`, `unplugin-typegpu`).
+3. No issue number in the title. No merged title in the 100-PR sample carries one.
+   Both failed #3251 attempts deviated: [#3302](https://github.com/software-mansion/TypeGPU/pull/3302)
+   used a lowercase summary, [#3323](https://github.com/software-mansion/TypeGPU/pull/3323)
+   appended ` (#3251)`.
+4. Issue titles follow the same shape: [#3251](https://github.com/software-mansion/TypeGPU/issues/3251)
+   `fix: Array to array conversion`, [#2521](https://github.com/software-mansion/TypeGPU/issues/2521)
+   `fix: Array casts`.
+5. Commit messages: Conventional Commit recommended, not required
+   (`CONTRIBUTING.md` § Development, step 4).
+
+## Body convention
+
+1. First line is usually the issue closer: `Fixes #3353 ` (#3378),
+   `Closes #2708  ` (#3307), `Closes #3250` (#3252). Both `Fixes` and `Closes`
+   appear; `Closes` dominates community fix PRs.
+2. Inline-at-end is also accepted: `… Closes #3304.` (#3309), `… Closes #3308.`
+   (#3310), `Fixes #3316` as last line (#3317). Placement is not enforced.
+3. Small-fix shape (community): closer → root cause in prose (what the code does
+   wrong, with a concrete snippet) → what changed → `## Changes` bullets →
+   `## Testing` with counts and red-first proof → scope note → AI line.
+   Examples: [#3252](https://github.com/software-mansion/TypeGPU/pull/3252),
+   [#3317](https://github.com/software-mansion/TypeGPU/pull/3317),
+   [#3275](https://github.com/software-mansion/TypeGPU/pull/3275).
+4. Maintainer PRs use evidence headings: `## Empirical check` + results table,
+   `## Test`, `## Side note (not changed here)` (#3322); `Changes:` bullet list
+   plus a size deltas paragraph (#3371). Copy the headings, not the length.
+5. Length: 1 sentence (#3297) to ~38 lines (#3252, #3322). Typical fix body is
+   10–25 lines. No fixed length, no checklist block.
+6. AI disclosure is customary but not gated: `Note: I used Claude Code while
+   working on this.` (#3252, merged). #3323 and #3302 used no AI line and still
+   passed bots; their problem was review, not prose.
+7. Ask for review explicitly. `CONTRIBUTING.md` also asks contributors to enable
+   "Allow edits from maintainers".
+
+## Verification / evidence expectations
+
+1. Name the exact tests and pass counts: `33 tests` (#3317), `32 tests` (#3275),
+   `3704 passed and 2 skipped (310 files)` (#3252), `206 files, 3087 tests
+   passed` (#3323).
+2. Red-first proof is the strongest pattern. `Without the gen.mjs change, the
+   new test fails with Error: Unknown data type: Cell` (#3317); `On main the
+   WGSL assertion fails … With the change, vitest run --project=!browser gives
+   3704 passed` (#3252).
+3. Name commands: `vitest run --project=!browser`, `tsc -p
+   packages/typegpu/tsconfig.json`, `pnpm --filter typegpu run test:types`,
+   `oxlint`, `oxfmt --check`, `pnpm test:circular-deps` (#3252, #3317, #3323).
+4. State what was NOT run: `I didn't run the browser project or the built-package
+   tests.` (#3252); the Windows 20-preexisting-failures note in #3302.
+5. Bots review within minutes of opening (Copilot at +9s, pullfrog at +3m53s on
+   #3317; reviews API). Answer each finding in-thread with a fix SHA — the
+   author of #3323 did this repeatedly (`4f0a1c7`, `e2274bd`, `36d7714`,
+   `5835125`) and got a clean CI each time.
+
+## Review dynamics — why #3251 stayed open (key finding)
+
+1. 2026-05-20: [#2521](https://github.com/software-mansion/TypeGPU/issues/2521)
+   opened by aleksanderkatan (duplicate root cause). Still open, 0 comments.
+2. 2026-10-21 11:36: #3251 opened by aleksanderkatan; pullfrog bot at 11:38
+   calls it a possible duplicate of #2521.
+3. 2026-10-31 21:02: #3302 opened by DevShoaib78 — **convert** arrays. Reviews
+   are bots only (pullfrog cycle finding, two Copilot findings).
+4. 2026-11-05 11:05:40: iwoplaza on #3251: **"We want to throw in this case"**
+   (`gh api repos/software-mansion/TypeGPU/issues/3251/comments`).
+5. 2026-11-05 11:06:50: iwoplaza closes #3302 — closing actor confirmed by
+   timeline `closed` event. His comment: "Hi! Thanks for the contribution.
+   However, the issue wasn't complete, we didn't decide what to do in the case
+   brought up in the example. We decided we'd like to throw an error when
+   encountering a case where converting an array into another array type would
+   be necessary."
+6. 2026-11-05 12:06:16: #3323 opened by Emreceyhnn — **throw** on incompatible
+   array types, explicitly citing iwoplaza's decision. iwoplaza was
+   auto-mentioned/subscribed at 12:06:18 but never submitted a review.
+7. 2026-11-05 → 11-07: bots only on #3323 — Copilot (3 findings: implicit-pointer
+   alias, fixed-target assignment, `@location` elements) and pullfrog (cycle via
+   `texture.ts`). Author fixed all and replied with pass counts.
+   `gh api repos/software-mansion/TypeGPU/pulls/3323/reviews` shows **no human
+   reviews**; the timeline has no human `reviewed` event.
+8. 2026-11-13 00:53:59: #3323 **closed by its own author** (Emreceyhnn), ~8 days
+   after opening, with zero human maintainer review and no merge. Timeline
+   `closed` actor = Emreceyhnn (`gh api repos/software-mansion/TypeGPU/issues/3323/timeline`).
+9. As of this research both #3251 and #2521 remain open. The right approach
+   existed, passed CI and was documented in #3323; it died from lack of human
+   review plus self-close, not from a technical defect.
+
+## Merged-PR sample
+
+| PR | author → approver | created → merged | shape | closer |
+|---|---|---|---|---|
+| [#3378](https://github.com/software-mansion/TypeGPU/pull/3378) | mishablablabla → iwoplaza | 11-13 → 11-13 | 3 prose paragraphs | `Fixes #3353` first |
+| [#3317](https://github.com/software-mansion/TypeGPU/pull/3317) | RaphaelFakhri → cieplypolar, iwoplaza | 11-03 → 11-04 | `## Changes`, `## Testing` | `Fixes #3316` last |
+| [#3275](https://github.com/software-mansion/TypeGPU/pull/3275) | RaphaelFakhri → (bots + merge) | 10-25 → 10-26 | `## Changes`, `## Testing` | `Fixes #3274` last |
+| [#3252](https://github.com/software-mansion/TypeGPU/pull/3252) | bercedev → cieplypolar, iwoplaza | 10-21 → 10-26 | prose, bullets, `Tests:`, AI line | `Closes #3250` first |
+| [#3307](https://github.com/software-mansion/TypeGPU/pull/3307) | Aquel32 → iwoplaza, aleksanderkatan, reczkok | 11-02 → 11-16 | 3 bullets | `Closes #2708` first |
+| [#3309](https://github.com/software-mansion/TypeGPU/pull/3309) | reczkok → maintainer | 11-03 → 11-05 | 1 paragraph | `Closes #3304` inline |
+| [#3310](https://github.com/software-mansion/TypeGPU/pull/3310) | reczkok → maintainer | 11-03 → 11-06 | 1 paragraph | `Closes #3308` inline |
+| [#3322](https://github.com/software-mansion/TypeGPU/pull/3322) | iwoplaza → self | 11-05 → 11-05 | `## Empirical check` table, `## Test` | none |
+| [#3356](https://github.com/software-mansion/TypeGPU/pull/3356) | reczkok → self | 11-10 → 11-10 | 2 paragraphs | none |
+| [#3297](https://github.com/software-mansion/TypeGPU/pull/3297) | iwoplaza → self | 10-30 → 11-05 | 1 sentence | none |
+
+Community fixes get a human approval; the closest analogue to our PR is #3252
+(same repo area, same author-outsider pattern, AI disclosure, red-first proof).
+
+## What separates accepted from churn-prone
+
+Accepted unchanged:
+
+1. Root cause first, with the bad generated WGSL or the failing assertion named
+   (#3317, #3252, #3323).
+2. Red-first test plus exact pass counts and commands (#3317, #3252).
+3. Every bot finding answered with a fix commit in-thread (#3323); circular-deps
+   fixed before merge (#3302 `ab3466e`, #3323 `5835125`).
+4. House title shape and an explicit human review request (#3252, #3317).
+
+Churn-prone / fatal:
+
+1. Wrong decision: #3302 converted arrays; maintainer wanted a throw (#3251
+   comment, #3302 close comment). This killed the first attempt regardless of
+   its 8 tests and real-WebGPU verification.
+2. Right decision but no human review: #3323 followed the stated decision and
+   passed CI, yet closed itself after 8 days of bot-only review.
+3. Title deviations (#3302 lowercase; #3323 appended `#3251`).
+4. No red-first proof or no scope note — both present in the accepted #3252.
+
+## Checklist for OUR #3251 PR
+
+Concrete body skeleton (adjust counts after running):
+
+```md
+fix: Throw on incompatible array types instead of emitting invalid WGSL
+
+Fixes #3251
+
+Same root cause as #2521: getAutoConversionRank treats any two array schemas as
+the same type, so d.arrayOf(d.u32, 3)(arr) on an f32 array emits invalid WGSL
+silently. Per iwoplaza's decision on #3251, a value of one array type used where
+another is expected must throw, not convert.
+
+## Changes
+
+- getAutoConversionRank raises WgslTypeError for structurally different arrays
+  (element type or element count) in single-source conversions.
+- Unification of several values stays permissive so nested array literals work.
+- Equal array schemas still resolve exactly as before.
+
+## Tests
+
+- Red first: <the #3251 snippet> fails on main with <assertion>.
+- <command> — <pass count>.
+- Cases: both #3251 snippets, #2521 struct-array case, alias/pointer path,
+  fixed-target assignment, @location elements, nested literals, matching types.
+```
+
+Checklist:
+
+1. Title: `fix: <Capitalized summary>`, no scope needed, no `(#3251)`.
+2. First line: `Fixes #3251`; mention `#2521` as duplicate in the body only.
+3. Behavior: throw, never convert — cite iwoplaza's 2026-11-05 comment on #3251
+   and the #3302 close comment. Reuse the #3323 approach, not the #3302 one.
+4. Tests: mirror #3323's four cases plus the three bot-found regressions it
+   fixed (alias via implicit pointer, assignment with fixed target,
+   `@location`-decorated elements); keep nested-array literals permissive.
+5. Evidence: red-first on base commit; run and report `pnpm vitest run
+   --project='!browser' packages/typegpu`, `pnpm --filter typegpu run test:types`,
+   `pnpm test:style`, `pnpm test:circular-deps` — in that order, with counts.
+6. Checks: `gh pr checks <n>` green, especially `build-and-test` (circular deps
+   tripped both prior attempts) plus `treeshake-test`, `resolution-time`,
+   `pullfrog`. No CLA gate.
+7. Review: request iwoplaza explicitly at opening (cieplypolar/reczkok as
+   alternates); bots do not approve. Answer each Copilot/pullfrog finding with a
+   fix SHA in-thread. **Do not self-close** — wait for a human approval/merge;
+   that is the exact failure mode that killed #3323.
+8. Add the #3252-style AI line and enable "Allow edits from maintainers".

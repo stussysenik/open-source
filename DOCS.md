@@ -2,6 +2,19 @@
 
 ## Active
 
+- TypeGPU #3251 (`fix: Array to array conversion`) fixed locally 2026-11-16,
+  PR unpublished. Open since 2026-10-21, `bug` + `good first issue`. The
+  maintainer decision is throw, not convert: iwoplaza closed #3302 (convert)
+  on 11-05 and said "We want to throw in this case" on the issue. The PR that
+  matched that decision, #3323 (`Fixes #3251`, +370/−119), got eight days of
+  bot-only review, no human maintainer, and was closed by its own author on
+  11-13 — abandoned, not rejected. #3307 landed 11-16 in the same file but
+  closes #2708; our fix preserves its `abstract-cast` behavior.
+  Clone `~/Desktop/typegpu`, branch `fix/array-type-mismatch`, commit `bbb70ba`,
+  4 files +319/−119. Red 5 fail / 3 pass, green 9/9, full suite 3150 pass,
+  types/style/circular-deps exit 0. Body and packet in `issues/typegpu-3251*`.
+  Standard: `docs/typegpu-pr-conventions.md`. No fork, push, PR or issue
+  comment; publishing stays an owner gate.
 - Mock treatments complete: 13 folders under `docs/mocks/`, one per open issue.
   Each has README (problem/cause/solution/verification/gaps), four full
   scenarios, a self-contained before/after `mock.html`, and a captured
@@ -188,5 +201,10 @@
 - 2026-11-16 — Argent #1971: re-check no competing PR on current main. [x]
 - 2026-11-16 — Argent #1971: rebase onto #1299, re-run RED/GREEN and all gates. [x]
 - 2026-11-16 — Argent #1971: push fork branch, open PR #2002, verify cross-ref. [x]
+- 2026-11-16 — TypeGPU #3251: map why #3302 and #3323 failed and the throw-not-convert decision. [x]
+- 2026-11-16 — TypeGPU #3251: derive the PR standard from closed upstream PRs. [x]
+- 2026-11-16 — TypeGPU #3251: clone clean main, write the two repros red, smallest throw fix, six-case gates. [x]
+- 2026-11-16 — TypeGPU #3251: draft PR body to the new standard; PR and issue comment behind owner yes. [x]
+- 2026-11-16 — TypeGPU #3251: publish with explicit owner yes, request iwoplaza, never self-close. [ ]
 - 2026-11-16 — Watch PR #2002 CI and maintainer review; reply only with owner yes. [ ]
 - 2026-11-16 — Fork-PR CI runs need maintainer approval (6 `action_required`); report, cannot self-approve. [ ]

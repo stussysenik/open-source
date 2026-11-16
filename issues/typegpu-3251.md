@@ -1,0 +1,110 @@
+# TypeGPU #3251 — Array to array conversion silently emits invalid WGSL
+
+Status: fix local, gates green, PR unpublished. 2026-11-16.
+Issue: https://github.com/software-mansion/TypeGPU/issues/3251
+Related: https://github.com/software-mansion/TypeGPU/issues/2521 (`fix: Array casts`, still open)
+Repo: `software-mansion/TypeGPU`. Base branch: `main` `4faaec9`. Clone
+`~/Desktop/typegpu`, branch `fix/array-type-mismatch`, commit `bbb70ba`.
+No fork, push, PR or issue comment yet. Publishing stays an owner gate.
+Draft body: `issues/typegpu-3251-pr-body.md`. Packet: `issues/typegpu-3251-pr.md`.
+
+## Why this issue is still open
+
+Two prior attempts. Neither failed on the fix; both failed on process.
+
+| PR | Author | Approach | State | Why it died |
+|---|---|---|---|---|
+| [#3302](https://github.com/software-mansion/TypeGPU/pull/3302) | DevShoaib78 | convert array elements element-wise | closed 2026-11-05T11:06:50Z, unmerged | Wrong approach. Maintainer iwoplaza closed it and stated the decision: throw instead of convert. |
+| [#3323](https://github.com/software-mansion/TypeGPU/pull/3323) | Emreceyhnn | throw on incompatible array types — exactly what the maintainer asked for | closed 2026-11-13T00:53:59Z by its **own author**, unmerged | No human maintainer ever reviewed or commented. Eight days of bot-only review; author closed it with no closing comment. It was `MERGEABLE` at close. |
+
+The decision is unambiguous. iwoplaza on #3302: "the issue wasn't complete, we
+didn't decide what to do in the case brought up in the example. We decided we'd
+like to throw an error when encountering a case where converting an array into
+another array type would be necessary." One minute earlier, on #3251: "We want
+to throw in this case" (2026-11-05T11:05:40Z).
+
+So the reason people couldn't close it: the correct PR (#3323, `Fixes #3251`,
+5 files +370/−119) was abandoned, not rejected. Its review thread is entirely
+`pullfrog[bot]` and `copilot-pull-request-reviewer[bot]`, converging on "No new
+issues found" after the author addressed every finding. No maintainer engaged.
+
+A third PR, [#3307](https://github.com/software-mansion/TypeGPU/pull/3307)
+"fix: Better handling of abstract numeric casts", merged 2026-11-16 and touched
+`packages/typegpu/src/tgsl/conversion.ts` (+20/−7) — the same file — but closes
+#2708, not #3251. Current `main` still has no array strictness in that file, and
+#3251 is still open. The bug is treated as unfixed here until a local repro
+proves otherwise.
+
+## The bug
+
+`getAutoConversionRank` treats any two array schemas as rank 0 ("no conversion
+needed") because both have `type: 'array'`. Element type and element count are
+not compared, so mismatches pass silently into WGSL codegen.
+
+Two repros from the issue (both silently generate invalid WGSL):
+
+```ts
+const arr = [1.5, 2.5, 3.5];
+const b = d.arrayOf(d.u32, 3)(arr);
+// emits `let b = arr;` where arr is array<f32, 3>
+```
+
+```ts
+const helper = tgpu.fn([d.arrayOf(d.i32, 5)])(() => {});
+const arr = [1, 2, 3];
+return helper(arr);
+// emits `return helper(arr);` with array<i32, 3> vs array<i32, 5>
+```
+
+Expected per maintainer: a `WgslTypeError` naming the source and target array
+types, plus guidance to construct the value with the expected schema. #2521 is
+the same root cause with array-of-struct element type mismatch; keep both issues
+linked in any PR so neither is orphaned.
+
+## What a good fix must cover
+
+Lessons from the bot reviews on #3302 and #3323 — each was a real finding, and
+each is a gate for our version:
+
+1. Implicit pointer aliases: `const alias = arr; d.arrayOf(d.u32, 3)(alias)`
+   must throw, not emit `(*alias)` with a mismatched type. Thread strictness
+   through `getImplicitConversionRank`.
+2. Fixed-target assignments: `let arr = [1, 2, 3]; arr = [4, 5];` must be
+   reported. Enable strict checking when there is one target as well as one
+   source; keep array-literal unification permissive so nested comptime array
+   literals still work (`tests/tgsl/comptime.test.ts`).
+3. Decorations: compare array element count and undecorated element type, so
+   `d.arrayOf(d.location(0, d.u32), 3)` is accepted where `d.arrayOf(d.u32, 3)`
+   is expected.
+4. Separate-but-equal element schemas: base case must use
+   `schemasEqualNominally` on undecorated element types so two independently
+   created `d.atomic(d.u32)` schemas match, while struct elements stay nominal.
+5. No dependency cycle: `conversion.ts → schemasEqualCore.ts → texture.ts →
+   numeric.ts → createCallableSchema → conversion.ts` fails
+   `test:circular-deps`. Inline texture guards in the core module.
+6. Reproduce and gate on current `main`, after #3307 landed.
+
+## Plan
+
+1. Clone `software-mansion/TypeGPU` to `~/Desktop/typegpu`, clean `main`.
+2. Write the two issue snippets as failing tests first; capture red.
+3. Smallest fix in `conversion.ts` (+ a leaf helper only if needed to avoid a
+   cycle), with the six cases above covered by tests.
+4. Gates: targeted tests, full `@typegpu` suite, `test:types`, `oxlint`,
+   `oxfmt --check`, `test:circular-deps`. All binary, captured.
+5. Draft the PR to `docs/typegpu-pr-conventions.md` — first line `Fixes #3251`,
+   title `fix: ...`, and a body that states the throw decision and link #2521.
+6. Publishing (issue comment, fork, push, PR) only after an explicit owner yes;
+   the owner writes the PR message.
+
+## Activity
+
+- 2026-11-16 — Opened this record. Mapped the two failed attempts and the
+  maintainer's throw-not-convert decision from primary GitHub data. Standard
+  source: `docs/typegpu-pr-conventions.md`. No remote state changed.
+- 2026-11-16 — Cloned `main` at `4faaec9`, installed deps, added nine tests.
+  Red on pristine source: 5 mismatch cases fail, 4 controls pass. Adapted the
+  #3323 approach to current main so #3307's `abstract-cast` stays intact.
+  Green: 9/9 targeted, 211 files / 3150 tests, types/style/circular-deps exit 0.
+  Commit `bbb70ba` on `fix/array-type-mismatch`. Body and packet drafted.
+  No fork, push, PR or issue comment.

@@ -602,3 +602,21 @@ marking the old one superseded.
 - 2026-11-16 — Fixed both Greptile P1s in #37488, pushed `a4102a2`, retriggered
   review. Evidence: `issues/storybook-37377.md`.
 - 2026-11-16 — Recorded Storybook's merge-commit convention in `LEARNING.md`.
+- 2026-11-16 — Opened the TypeGPU #3251 record and mapped why it stayed open.
+  #3302 used the wrong approach (convert) and was closed by iwoplaza, who set
+  the decision on the issue: throw. #3323 matched that decision, `Fixes #3251`,
+  and was closed by its own author on 11-13 after eight days of bot-only review
+  with no human maintainer. #3307 merged 11-16 in the same file but closes
+  #2708. Record `issues/typegpu-3251.md`, indexed in `issues/README.md`;
+  convention source `docs/typegpu-pr-conventions.md`. No clone, fork, push, PR
+  or issue comment.
+- 2026-11-16 — Derived the TypeGPU PR standard in `docs/typegpu-pr-conventions.md`
+  from merged and closed upstream PRs: `fix: Capitalized summary`, no issue
+  number in the title, `Fixes #n` first line, no template or CLA gate, and a
+  human approval required. Recorded that #3323 died from review starvation.
+  Then cloned `main` `4faaec9`, added nine tests, and proved red on pristine
+  source (5 mismatch cases fail) before adapting #3323's throw logic to current
+  main so #3307's `abstract-cast` survives. Green: 9/9 targeted, 211 files /
+  3150 tests, types/style/circular-deps exit 0. Committed `bbb70ba` on
+  `fix/array-type-mismatch`; body and packet drafted. No fork, push, PR or
+  issue comment.
