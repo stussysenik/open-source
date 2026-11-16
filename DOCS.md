@@ -16,8 +16,19 @@
   (3) close again. If closed, log the reason; no reopen without new evidence.
 - Follow-up commits must land on fork `main`, not `fix/sidebar-pinned`.
   `docs/paradev-conventions.md` holds the full follow-up loop.
-- Still pending: the quoted ULTIMATE.md priority-stack diff awaits `yes
-  ultimate`. Open Design #9481 is untouched and unpublished.
+- ULTIMATE.md priority stack applied and committed locally at `73e6de3`
+  (`docs(rules): add priority stack`); tree clean, no push.
+- PR #9821: CLA Assistant PASS, owner's CLA comment posted, zero review
+  comments. CodeRabbit `fail` is stale ("The pull request is closed") from
+  before reopen. Waiting on human maintainer review.
+- Two owner-only body edits still pending: "Fix for #9271" → "Fixes #9271";
+  "One concern, three files" → upstream CLA item, unticked.
+- Time-box: park #9821. Check point 2026-11-23 (five business days). If no
+  human activity by then, the owner posts one short ping. No polling before.
+- Forecast from history: most likely a silent wait then maintainer squash-merge
+  (#9815, #9822 merged recently); possible one small change request; possible
+  no human review at all. No SLA. Do not babysit it.
+- Open Design #9481 is untouched and unpublished.
 - Open Design #9481 fix is committed as `fdc80b8` on
   `fix/design-files-tab-close` in `~/Desktop/open-design`. Red tests, full
   suites, both typechecks, production build and real-app screenshots all pass.

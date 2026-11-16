@@ -148,6 +148,13 @@ marking the old one superseded.
   Concurrent working-tree edits describing PR #9821's reopen and the pending
   ULTIMATE.md diff were preserved unchanged in `DOCS.md`; they did not come
   from this verification pass.
+- Traced the #9481 load path to answer "did we fix it?". The hidden flag does
+  unmount `DesignFilesPanel` (`FileWorkspace.tsx:3488`, `:4494`), but
+  `ProjectView.tsx:5455-5463` fetches the full file list on first mount via
+  `fetchProjectFiles` (`providers/registry.ts:2228-2272`, unpaginated GET). No
+  fetch consults the flag. Verdict: dismissability fixed, freeze not fixed.
+  Findings in `docs/research/2026-11-16-9481-technical-trace.md`. The PR body
+  must state the reduced scope plainly or a maintainer can reject it.
 - Rechecked the owner's hypothesis with the fix temporarily de-applied. With a
   real project and workspace present: collapsing the Projects **section** header
   unmounts Pinned (bug), but collapsing only the Demo Project row leaves Pinned
@@ -195,3 +202,15 @@ marking the old one superseded.
   CLA Assistant failure; the owner's signature comment triggers the recheck.
   Wrote the full resume state and three options into `DOCS.md` Active. No
   reviewer reply, no push, no merge.
+- Verified #9821 after the owner's acts: CLA Assistant PASS, owner's signature
+  comment posted, zero review comments, zero requested reviewers. CodeRabbit's
+  `fail` is stale — its note says "The pull request is closed" from before the
+  reopen. Two body edits remain owner-only and were still undone at check time.
+- Applied the approved 7-item priority stack under §10 of `ULTIMATE.md` and
+  committed locally as `73e6de3 docs(rules): add priority stack`. Provenance
+  grep still resolves 18 tagged headings. No push.
+- Set a five-business-day time-box on #9821 from the observed history:
+  maintainer-authored #6871 merged same day, outside-contributor #9317 closed
+  after five days with bot-only reviews, #9271 sat 14 days with a bot comment.
+  Check point 2026-11-23; one owner ping then, no polling before. Forecast and
+  rule recorded in `DOCS.md` Active.
