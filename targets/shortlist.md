@@ -1,0 +1,22 @@
+# Target shortlist
+
+Merge latency = median `createdAt` to `mergedAt` on recent community PRs,
+excluding bots, dependency bumps, and org members. Measured 2026-11-16.
+
+| Repo | Stars | Median | <=24h | Community PRs | Starter issues |
+|---|---|---|---|---|---|
+| `onlook-dev/onlook` | 27k | 0.3h | 91% | 43 | 2 GFI, 15 help wanted |
+| `fuma-nama/fumadocs` | 14k | 0.6h | 100% | 19 | none open |
+| `thesysdev/openui` | 15k | 1.6h | 77% | 60 | 7 GFI, 11 help wanted |
+| `reduxjs/redux-devtools` | 14k | 2.0h | 83% | 23 | none labeled |
+| `nexu-io/open-design` | 107k | 2.4h | 65% | 49 | 12 GFI, 12 help wanted |
+| `penpot/penpot` | 62k | — | — | many | `contribution welcome` |
+| `anomalyco/opencode` | 227k | — | same day | many | none labeled |
+
+## Rejected
+
+- `immich-app/immich` — bans LLM-written PRs.
+- `PostHog/posthog` — fork PRs cannot merge directly.
+- `mistralai/mistral-vibe` — no community PRs.
+- `shadcn-ui/ui` 1477h, `radix-ui/primitives` 828h, `nuxt/nuxt` 472h,
+  `mui/material-ui` 139h — too slow to be worth the ramp.
