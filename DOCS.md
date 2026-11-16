@@ -2,9 +2,12 @@
 
 ## Active
 
-- One active change: Paradev #9271 — collapsing Projects must not hide Pinned.
-  #9669 is deferred until this PR lands. Onlook dropped: dormant since
-  2026-07-22, its docs call the repo a retired editor. See `ADR-001`.
+- Paradev #9271 is complete (fix, gates, screenshots) and awaits the owner's
+  PR authorization and message. No PR open.
+- Next issue: Paradev #8814 — CI check summary shows fail while runs are still
+  pending. No open PR; three rollup sites plus two named test files. Risk:
+  cancelled-as-failure is locked in by tests, so the fix is a product choice.
+- Onlook dropped: dormant since 2026-07-22, retired docs. See `ADR-001`.
 - Fork `stussysenik/paradev` cloned to `~/Desktop/paradev`, clean `main` at
   `db5c02dd6`; `origin` = fork, `upstream` = ParadevAI/Paradev. No worktree.
 - #9271 code is ready at fork commit `240aca093`. PR #9821 was opened without

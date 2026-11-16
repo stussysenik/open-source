@@ -101,8 +101,25 @@ marking the old one superseded.
   `cf8267f` and `79762e1`. None exist in `git log --all` (five commits, head
   `16a1e28`). Those SHAs are fiction in this clone; this commit is the
   authoritative snapshot. Future entries must verify a SHA before citing it.
+- Searched for a live replacement target with current checks. Shortlisted repos
+  are active (open-design, penpot, opencode merged 2026-11-16; fumadocs
+  2026-11-15), but every labeled starter issue is claimed or has an open PR:
+  open-design #9305/#9056/#8891/#8890/#8095, openui #728/#554/#549, penpot
+  #12992/#12618/#12500/#12812/#13070, Paradev #9039/#9417/#9683/#9753.
+  open-design also carries ~100 open PRs; fumadocs has one open issue, already
+  PR'd (#3867). Chose Paradev #8814 as the next issue: last updated 2026-10-29,
+  no open PR referencing it, a three-site rollup change plus two named test
+  files. Risk: cancelled-as-failure is locked in by tests, so the fix is a
+  product choice; pick pending-outranks-cancelled and let the owner veto.
 - Rechecked the owner's hypothesis with the fix temporarily de-applied. With a
   real project and workspace present: collapsing the Projects **section** header
   unmounts Pinned (bug), but collapsing only the Demo Project row leaves Pinned
   visible. The guard reads `collapsed.workspaces` (the section flag), so a
   per-project collapse is not a trigger. Fix restored; targeted test 12 pass.
+- Audited target validity from GitHub. #9271 is a real reproducible bug, but its
+  only comment is a bot and its author is not a public org member; no documented
+  founder-priority rule exists. Maintainer signal comes from #6871 (same fix for
+  Sessions), authored and merged by Kitenite. PR #9821 failed CLA Assistant —
+  no CLA was signed — so the next PR needs the owner's CLA comment. PR #9317 was
+  closed by its own author with bot-only reviews. Recorded in
+  `issues/paradev-9271.md`.
