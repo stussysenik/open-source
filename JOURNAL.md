@@ -424,3 +424,39 @@ marking the old one superseded.
   the working tree (`issues/argent-1969*`, `issues/paradev-8930.md`,
   `issues/paradev-9039.md`). They were committed untouched, not written by this
   PR-lead pass.
+
+- 2026-11-16 — Led a fourth Storybook PR branch for #37377 and corrected the
+  branch map to match published state. Re-checked candidate: open, zero comments,
+  zero open PRs, zero human claims. Cause proven from the QA log and the pinned
+  repro: the project declares TypeScript 6.0.2 through a pnpm catalog while a
+  second catalog installs 7.0.2, and `getDeclaredVersionSpecifier` returned the
+  first installed copy. Branch `fix/storybook-37377-ts-declared-version` from
+  `next` at `5aea8b6`, commit `36200fa` `CLI: Use the declared TypeScript version
+  for docgen checks` (4 files, +46/-7). New `preferDeclared` option resolves the
+  project's declared range without changing any existing caller; the docgen
+  helper opts in. Red proofs: automigration returned `{ version: '7.0.2' }`
+  instead of null (37 pass/1 fail); catalog resolver returned `7.0.2` instead of
+  `6.0.2` (31 pass/1 fail). Green: both 70/70; automigrate + js-package-manager
+  1046/1046; fmt, lint and CLI tsc exit 0. Core tsc's six errors reproduce on
+  `next` with the change stashed, so they are pre-existing. Four branches each
+  one commit off `next` with disjoint file sets. State correction: fork and
+  `fork` remote now exist and PR #37487 is open for `fix/story-sort-error-file`
+  (published outside this pass); the other three remain local. Review map,
+  cause, gates and PR body in `issues/storybook-branches.md`,
+  `issues/storybook-37377.md`, `issues/storybook-37377-pr-body.md`; ledger and
+  shortlist updated. This pass made no fork, push, PR or issue comment.
+- Led another unsubmitted Paradev PR, this time filtered for merge odds. First
+  built a reliable open-PR reference map from all open PRs and discovered that
+  #4987 is already covered by open PR #9489 (green checks, broader fix), so the
+  local branch `fix/wrapper-self-symlink-recursion` @ `c2e6a7a20` is marked
+  do-not-publish in `issues/paradev-4987-blocked.md`. The earlier timeline-based
+  check had missed it; the body/title reference map is now the rule.
+  Picked #6698 instead: no open PR, severe replayed-query bug. Replayed PTY
+  queries make the attaching xterm answer into the PTY as shell input. Added a
+  pure length-preserving sanitizer that NUL-pads query bytes on the two catch-up
+  paths, committed as `5dc64843e fix(terminal): silence replayed queries` on
+  local branch `fix/replay-query-sanitize` off pristine `db5c02dd6`, 3 files.
+  Red/green proved in headless xterm; 6/6 new tests, host-service 2925/2925,
+  lint 0, typecheck 42/42. `test:e2e` is 26/27 with one pre-existing flake —
+  the same test fails identically on the pristine base. No push, no PR; draft
+  body and named gaps in `issues/paradev-6698.md`.

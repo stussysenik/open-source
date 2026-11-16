@@ -23,7 +23,7 @@ human reviewed the diff and gates.
 `yarn test code/lib/cli-storybook/src/automigrate` — 753 passed / 38 files.
 `yarn fmt:check`, `yarn lint`, `tsc --noEmit -p code/lib/cli-storybook/tsconfig.json` — exit 0.
 
-### Manual testing
+#### Manual testing
 
 1. On an Angular 10.x project on `@storybook/angular`, run the upgrade with this
    PR's build and leave the angular-vite migration unselected.

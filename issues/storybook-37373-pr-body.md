@@ -22,7 +22,7 @@ reviewed the diff and gates.
 `yarn test code/lib/cli-storybook/src/automigrate` — 756 passed / 39 files.
 `yarn fmt:check`, `yarn lint`, `tsc --noEmit -p code/lib/cli-storybook/tsconfig.json` — exit 0.
 
-### Manual testing
+#### Manual testing
 
 1. In a project with `parameters.viewport.defaultViewport` in `.storybook/preview.ts`
    and in a story file, run `npx storybook upgrade` with this PR's build.

@@ -7,10 +7,9 @@
   projects. Active choice; see `docs/decisions/ADR-002.md`.
 - OpenCode #64100 — desktop status badge clips and wraps.
 - open-design #9377 — plugin gallery ignores shipped i18n titles.
-- storybook #37381 — implemented on `fix/story-sort-error-file` at `5afe1b7`,
-  all gates green, PR draft in `issues/storybook-37381-pr.md`. Cause, fix and
-  gates in `issues/storybook-37381.md`. Shortlist:
-  `docs/research/2026-11-16-storybook-close-candidates.md`.
+- storybook #37381 — PR #37487 open on `next` from `fix/story-sort-error-file`
+  at `5afe1b7`. Cause, fix and gates in `issues/storybook-37381.md`.
+  Shortlist: `docs/research/2026-11-16-storybook-close-candidates.md`.
 
 - storybook #37373 — defaultViewport removed with no automigration. Implemented
   on `fix/storybook-37373-default-viewport` at `30e910d`; see
@@ -18,5 +17,8 @@
 - storybook #37382 — skills Angular requirement undocumented. Implemented on
   `docs/storybook-37382-skills-requirement` at `68a8842`; see
   `issues/storybook-branches.md`.
+- storybook #37377 — false TypeScript 7 warning from an installed copy in a
+  monorepo. Implemented on `fix/storybook-37377-ts-declared-version` at `36200fa`;
+  cause and gates in `issues/storybook-37377.md`.
 
 Check open PRs before claiming. Never build on a green you did not watch print.

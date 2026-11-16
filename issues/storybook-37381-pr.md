@@ -16,7 +16,9 @@ files:   2 changed, +24/-6
 ```
 
 Local remote `origin` still points at `storybookjs/storybook` (upstream).
-No fork exists on `stussysenik` yet.
+Status update 2026-11-16: fork `stussysenik/storybook` and the `fork` remote now
+exist, and this branch was published as PR #37487. The commands below are kept as
+the record of that flow; the PR is already open.
 
 ## Title
 

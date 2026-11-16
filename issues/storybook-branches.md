@@ -1,14 +1,16 @@
 # Storybook branch review map
 
-2026-11-16. Three independent PR-ready branches in `~/Desktop/storybook`.
+2026-11-16. Four independent branches in `~/Desktop/storybook`.
 All branch directly from `next` at `5aea8b6`; each is exactly one commit ahead.
-No file is touched by two branches. Nothing was pushed and no PR was opened.
+No file is touched by two branches. PR #37487 is open for branch 1 (published
+outside this pass); branches 2–4 are local and PR-ready. No other PR was opened.
 
-| Branch | Commit | Issue | Files | Diff |
-|---|---|---|---|---|
-| `fix/story-sort-error-file` | `5afe1b7` | #37381 | 2 | +24/−6 |
-| `fix/storybook-37373-default-viewport` | `30e910d` | #37373 | 3 | +120/−0 |
-| `docs/storybook-37382-skills-requirement` | `68a8842` | #37382 | 3 | +11/−1 |
+| Branch | Commit | Issue | Files | Diff | State |
+|---|---|---|---|---|---|
+| `fix/story-sort-error-file` | `5afe1b7` | #37381 | 2 | +24/−6 | PR #37487 open |
+| `fix/storybook-37373-default-viewport` | `30e910d` | #37373 | 3 | +120/−0 | local |
+| `docs/storybook-37382-skills-requirement` | `68a8842` | #37382 | 3 | +11/−1 | local |
+| `fix/storybook-37377-ts-declared-version` | `36200fa` | #37377 | 4 | +46/−7 | local |
 
 ## Review one branch
 
@@ -59,9 +61,28 @@ to it. Red: 1/21 test failure before the link; green 21/21 after. Automigrate
 PR title: `Docs: Document the Angular requirement for skills`
 PR body: `issues/storybook-37382-pr-body.md`
 
+## 4. `fix/storybook-37377-ts-declared-version` — #37377
+
+A project declaring TypeScript 6.0.2 was told it had TypeScript 7 because
+`getDeclaredVersionSpecifier` returned the first installed copy, which in the repro's
+monorepo belonged to another catalog.
+
+Fix: `getDeclaredVersionSpecifier(name, { preferDeclared: true })` resolves the
+project's declared range (including pnpm catalogs) instead of an installed copy; the
+docgen version helper opts in. Default behavior for other callers is unchanged.
+Full record: `issues/storybook-37377.md`.
+
+Gates: automigration test red `{ version: '7.0.2' }` → green `null`; catalog test red
+`7.0.2` → green `6.0.2`; both 70/70 after. Automigrate + js-package-manager 1046/1046;
+fmt, lint, CLI tsc exit 0. Core tsc has six pre-existing errors, identical on `next`.
+
+PR title: `CLI: Use the declared TypeScript version for docgen checks`
+PR body: `issues/storybook-37377-pr-body.md`
+
 ## Publishing (owner gate)
 
-No fork exists on `stussysenik`; `origin` still points upstream. Per branch:
+Fork `stussysenik/storybook` and the `fork` remote now exist (added outside this
+pass). Publishing each remaining branch still needs an explicit owner yes:
 
 ```bash
 git checkout <branch>
@@ -71,4 +92,9 @@ gh pr create --repo storybookjs/storybook --base next \
   --body-file /Users/s3nik/Desktop/open-source/issues/<body-file>
 ```
 
-The agent made no fork, push, PR, or issue comment.
+PR #37487's Danger check currently fails only on the `bug` and `qa:skip` labels,
+which contributors cannot apply; Danger JS, agentscan, Greptile, get-branch and
+get-parameters pass. All drafted bodies use the `#### Manual testing` heading the
+template requires.
+
+This pass made no fork, push, PR, or issue comment. It did not touch PR #37487.

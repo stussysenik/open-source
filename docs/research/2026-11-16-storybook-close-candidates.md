@@ -55,6 +55,28 @@ PR message. No PR or push without an explicit yes in that turn.
   bringing that back"). Old and risky despite GFI + help wanted.
 - #29697, #28563 — clean of PRs but no maintainer signal and no precise repro.
 
+## Outcome for #37377 (implemented 2026-11-16)
+
+Repro log printed `@typescript/native: npm:typescript@^7.0.2` while the project's
+Storybook package declares `typescript: catalog:`, resolved to 6.0.2 in the default
+catalog. A second catalog installs TypeScript 7.0.2 elsewhere in the monorepo.
+`getDeclaredVersionSpecifier` returned the first installed copy, so the automigration
+warned about TypeScript 7. Fix: an opt-in `preferDeclared` mode that resolves the
+project's declared range (catalog-aware), used by the docgen version helper.
+Branch `fix/storybook-37377-ts-declared-version` at `36200fa`; gates and evidence in
+`issues/storybook-37377.md`.
+
+## Candidates checked and rejected this pass
+
+- #37310 — open PR already.
+- #37350 — open PR already.
+- #37351 — repro state has no `setProjectAnnotations` call or setup file; the
+  "no migrations applicable" output is correct for the pinned commit. Contested.
+- #37457 — duplicate `StoryContext.userEvent` declaration needs a maintainer design
+  call on Storybook's own type versus project augmentations.
+- #37355, #37364, #37369 — broader monorepo/install behaviors; larger diff and more
+  review surface than #37377.
+
 ## Gates before work
 
 - Re-check open PRs and claim comments immediately before starting.

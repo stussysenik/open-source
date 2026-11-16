@@ -14,13 +14,19 @@
   auto-closes. Owner acts: respond on the PR, get the two labels applied, reply
   to human review. Records: `issues/storybook-37381*.md`.
 - Code-ready local PRs, none pushed or submitted:
+  - `Paradev #6698` → branch `fix/replay-query-sanitize` @ `5dc64843e`.
+    Best merge odds of the new work: no open PR, severe replayed-query bug,
+    pure length-preserving sanitizer. Draft body in `issues/paradev-6698.md`.
   - `Paradev #9683` → branch `fix/chat-port-agent-guard` @ `b47c70fbc`.
   - `Paradev #8930` → branch `fix/markdown-scroll-restore` @ `fa620737e`.
   - `Paradev #9039` → branch `fix/changes-open-target` @ `eca8284c0`.
   - `Paradev #9271` → PR #9821, submitted and waiting.
-  All three local branches are off pristine `db5c02dd6`. Records in
+  All local branches are off pristine `db5c02dd6`. Records in
   `issues/paradev-9683.md`, `issues/paradev-8930.md`,
-  `issues/paradev-9039.md`.
+  `issues/paradev-9039.md`, `issues/paradev-6698.md`.
+- Do not publish: `fix/wrapper-self-symlink-recursion` @ `c2e6a7a20` for
+  #4987. Open PR #9489 already fixes it more broadly, with green checks.
+  Record and the reliable open-PR check: `issues/paradev-4987-blocked.md`.
 - LIVE: Argent PR #2001 (issue #1969), published 2026-11-16, open, MERGEABLE.
   Fork `stussysenik/argent`, branch `fix/cache-artifact-size-cap` at `4469c6c`;
   maintainer edits on, issue cross-referenced. Cache-path artifact reads now use
@@ -116,6 +122,8 @@
 - 2026-11-16 — Paradev #9683: red test, smallest fix, gates, owner-gated PR. [ ]
 - 2026-11-16 — Paradev #8930: Markdown scroll restore at fa620737e; gates green. [ ]
 - 2026-11-16 — Paradev #9039: Changes open target at eca8284c0; gates green. [ ]
+- 2026-11-16 — Paradev #6698: replayed-query sanitizer at 5dc64843e; gates green. [ ]
+- 2026-11-16 — Recheck every candidate against all open PRs before targeting; issue-timeline cross-refs miss body-only links (#9489). [x]
 - 2026-11-16 — Pick first target issue. [superseded by the five steps below]
 - 2026-11-16 — Ship first PR with before/after screenshot. [superseded by the five steps below]
 - 2026-11-16 — Record merged commit and review outcome. [superseded by the five steps below]
