@@ -41,6 +41,21 @@ Two accepted shapes, both seen in merged PRs:
 2. Maintainer shape (#9822, #9807, #9815, #6871): `## Summary`,
    `## Why / Context`, `## Testing`, `## Risks / Rollout`.
 
+The upstream checklist has exactly four items, copied from
+`.github/pull_request_template.md`:
+
+```
+- [ ] PR title follows conventional commits (`type(scope): subject`)
+- [ ] `bun run lint` and `bun run typecheck` pass (CI fails on lint warnings too)
+- [ ] "Allow edits from maintainers" is checked on fork PRs
+- [ ] I have signed the CLA (the bot asks on your first PR)
+```
+
+`CONTRIBUTING.md` states the real upstream rule: "One change per PR." There is
+no upstream "three files" rule. `one concern, three files` is our house ceiling
+for #9271, defined in `issues/paradev-9271.md`; never present it as upstream
+format.
+
 Hard rules:
 
 1. Link the issue in line one: `Fixes #9271`.

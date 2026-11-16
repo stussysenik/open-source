@@ -6,3 +6,8 @@ Read at session start. Owner corrections land here, one dated line each.
   post to reviewers until the owner says so explicitly; the owner writes the
   PR message. Paradev `AGENTS.md:266` requires user authorization for exactly
   these actions.
+- 2026-11-16 — Do not present our house rules as upstream convention. I put
+  "one concern, three files" into a checklist I called the upstream template;
+  the real upstream checklist has four fixed items from
+  `.github/pull_request_template.md`, and upstream only says "one change per PR".
+  Corrected in `docs/paradev-conventions.md`.

@@ -133,6 +133,9 @@ marking the old one superseded.
   persistence across reload; screenshots and verdict in
   `docs/mocks/2026-11-16-open-design-9481/`. Added the issue record and a
   clone/branch map so Paradev and open-design work never mix. No publishing.
+  The commit also picked up `docs/paradev-conventions.md`, an untracked upstream
+  conventions note that appeared in the working tree during this session; it
+  was left intact and committed as-is, not authored by this change.
 - Rechecked the owner's hypothesis with the fix temporarily de-applied. With a
   real project and workspace present: collapsing the Projects **section** header
   unmounts Pinned (bug), but collapsing only the Demo Project row leaves Pinned
@@ -158,3 +161,8 @@ marking the old one superseded.
   issue shape, PR title/body shapes, CLA phrase, checks, CDP screenshots, and
   merge/reopen authority. Moved the duplicated sections out of `docs/process.md`,
   linked it from `README.md`, and pointed the issue record at it.
+- Corrected a checklist mix-up after owner challenge. The upstream checklist is
+  the four items in `.github/pull_request_template.md`; "one concern, three
+  files" is our house ceiling for #9271, not upstream format. Exact upstream
+  items added to `docs/paradev-conventions.md` and the correction recorded in
+  `tasks/lessons.md`.
