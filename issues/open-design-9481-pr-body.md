@@ -34,7 +34,7 @@ tab. Incremental rendering and deferred loading are not in this PR.
 - [ ] **Extension point** — none
 - [ ] **i18n keys** — none; the close control reuses the existing tab close label
 - [ ] **New top-level dependency** — none
-- [ ] **Default behavior change** — nothing is hidden until the user clicks close
+- [x] **Default behavior change** — the Design Files tab gains a close control where none existed
 - [ ] **None** — does not apply; this changes UI and the contract
 
 ## Screenshots
@@ -56,6 +56,16 @@ There is no true pre-fix screenshot.
 - Daemon persistence: `apps/daemon/tests/project-tabs-state.test.ts` —
   `restores a closed Design Files tab from the daemon tabs state`.
 - Real app: close, reopen and reload were observed on a local project.
+
+## Adjacent issues
+
+The remaining asks in #9481 stay tracked there and are not in this PR:
+
+- Setting to disable automatic file-list and preview loading.
+- Lazy rendering for large lists; the earlier fix in #6513 capped grids only.
+- Excluding folders from Design Files and the chat file context.
+
+#9481 stays open until those land in separate PRs.
 
 ## Validation
 

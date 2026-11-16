@@ -690,3 +690,7 @@ marking the old one superseded.
   `tests/internal/getBestConversion.test.ts`. Built suite 170 files / 2655
   passed, source 211 / 3154, style/types/circular exit 0. Amended to `2a6d0e4`,
   force-pushed, updated PR #3389. Browser project still not run; it needs WebGPU.
+- 2026-11-17 — Aligned the #9481 PR1 draft with upstream precedent: checked
+  Default behavior change and added the required Adjacent issues section so the
+  three remaining asks stay tracked in the parent. Record:
+  `issues/open-design-9481.md`.
