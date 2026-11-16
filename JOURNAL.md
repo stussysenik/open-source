@@ -720,3 +720,8 @@ marking the old one superseded.
   Default behavior change and added the required Adjacent issues section so the
   three remaining asks stay tracked in the parent. Record:
   `issues/open-design-9481.md`.
+- 2026-11-17 — Verified PR1 for open-design #9481 with fresh runs on `fdc80b8`:
+  web 221 pass/3 skip, daemon 3 pass, contracts 919 pass, and
+  guard/typecheck/i18n/web-build exit 0. Proved red on base `0701042`
+  (web 2 fail, daemon 1 fail on `designFilesTabHidden: true`), restored clean.
+  Draft body updated with the evidence. Record: `issues/open-design-9481.md`.

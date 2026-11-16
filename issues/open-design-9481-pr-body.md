@@ -3,8 +3,7 @@
 <!-- No Fixes/Closes line: this is one slice of #9481 and the issue stays open. -->
 <!-- Attach real-before.png and real-after-close.png from
      docs/mocks/2026-11-16-open-design-9481/ when posting. -->
-<!-- Gate numbers and red-first result come from the issue record; re-check
-     before posting, they were not re-run for this draft. -->
+<!-- Gate numbers and red-first result were re-run on fdc80b8 on 2026-11-17. -->
 
 ## Why
 
@@ -50,7 +49,10 @@ There is no true pre-fix screenshot.
 
 - Reproducing test: `apps/web/tests/components/FileWorkspace.test.tsx` —
   `hides closed Design Files and reopens it from the tab strip`.
-- Red on base `0701042`, green on this branch: yes.
+- Red on base `0701042`, green on this branch: yes. On base: web 2 failed /
+  219 passed / 3 skipped, daemon 1 failed / 2 passed. On this branch: web
+  221 passed / 3 skipped, daemon 3 passed. The base failure is
+  `expected { tabs: [], …(3) } to match object { designFilesTabHidden: true }`.
 - State coverage: `apps/web/tests/state/projects.test.ts` —
   `round-trips a closed Design Files tab`.
 - Daemon persistence: `apps/daemon/tests/project-tabs-state.test.ts` —
@@ -69,8 +71,14 @@ The remaining asks in #9481 stay tracked there and are not in this PR:
 
 ## Validation
 
-- Web: 221 passed, 3 skipped.
-- Daemon: 3 passed.
-- Web typecheck, daemon typecheck, web production build: exit 0.
+Fresh run on this branch (commit `fdc80b8`, base `0701042`):
 
-AI assistance: OpenCode (Hy4 Flash Free). The diff was reviewed before this draft.
+- Web affected suites: 221 passed, 3 skipped (2 files).
+- Daemon affected suite: 3 passed (1 file).
+- Contracts suite: 919 passed (87 files).
+- `pnpm guard`: exit 0.
+- `pnpm typecheck` (whole workspace): exit 0.
+- `pnpm i18n:check`: exit 0.
+- Web production build: exit 0.
+
+AI assistance: OpenCode (Hy4 Flash Free). The diff and gates were verified before posting.
