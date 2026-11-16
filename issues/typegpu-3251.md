@@ -167,3 +167,6 @@ each is a gate for our version:
   `stussysenik/TypeGPU`, pushed `fix/array-type-mismatch`, opened PR #3389 with a
   short body, enabled maintainer edits, requested zero reviewers. Verified title,
   head/base, first line and body on GitHub. No issue comment; watch CI and bots.
+- 2026-11-17 — Owner corrected the body shape: added `## Problem`, `## Fix`,
+  `## Changes`, `## Tests`, `## Still open` headings. Edited the live PR and
+  verified them on GitHub; body stays short and keeps the AI line.

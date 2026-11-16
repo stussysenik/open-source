@@ -679,3 +679,7 @@ marking the old one superseded.
   `issues/open-design-9481-pr-body.md`. Perf and exclusion commits stay local;
   `ecd30e5` still needs the exclude-button CSS and a read-suppression note.
   No fork, push, PR or issue comment. Record: `issues/open-design-9481.md`.
+- 2026-11-17 — Owner corrected the #3389 body shape: proper `##` headings
+  (`Problem`, `Fix`, `Changes`, `Tests`, `Still open`) instead of bare labels,
+  matching the dominant merged shape in #3317/#3275/#3322. Edited the live PR
+  body and verified the headings on GitHub. Still short, AI line kept.
