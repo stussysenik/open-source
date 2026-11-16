@@ -420,3 +420,7 @@ marking the old one superseded.
   is auto-closed, and says low-value AI comments may be hidden. Therefore no AI
   comment was posted and the owner owns three acts: respond within 3 days,
   prompt a maintainer for the two labels, reply to human review.
+  This commit also picked up concurrent owner-authored files that appeared in
+  the working tree (`issues/argent-1969*`, `issues/paradev-8930.md`,
+  `issues/paradev-9039.md`). They were committed untouched, not written by this
+  PR-lead pass.
