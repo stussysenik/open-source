@@ -15,6 +15,7 @@ carries deltas only.
 - `docs/process.md` — how work is verified and reviewed
 - `docs/paradev-conventions.md` — upstream Paradev issue/PR/CLA/check format
 - `docs/storybook-pr-conventions.md` — upstream Storybook PR body/template/check format
+- `docs/storybook-playbook.md` — one-page runbook from issue pick to maintainer reply
 - `docs/typegpu-pr-conventions.md` — upstream TypeGPU title/body/check/review standard
 - `docs/decisions/` — numbered ADRs, one decision per file
 - `docs/reviews/` — dated, reviewable problem briefs before code
