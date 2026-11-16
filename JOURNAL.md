@@ -177,6 +177,10 @@ marking the old one superseded.
   removed its row and persisted the flag. Final gates: 391 web tests pass / 3
   skipped, 5 daemon tests, three typechecks, guard, i18n and web build all exit
   0. All four asks now have code and evidence; no fork, push or PR.
+  The campaign commit also picked up owner-authored Storybook and argent files
+  that appeared in the working tree during this pass (`issues/storybook-*`,
+  `issues/argent-1971*`, `docs/research/2026-11-16-storybook-close-candidates.md`).
+  They were committed untouched, not written by this pass.
 - Rechecked the owner's hypothesis with the fix temporarily de-applied. With a
   real project and workspace present: collapsing the Projects **section** header
   unmounts Pinned (bug), but collapsing only the Demo Project row leaves Pinned
