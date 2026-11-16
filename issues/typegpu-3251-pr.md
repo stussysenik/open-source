@@ -1,12 +1,15 @@
-# TypeGPU #3251 — PR packet (unpublished)
+# TypeGPU #3251 — PR packet (published)
 
-State: local commit only. 2026-11-16. Publishing needs the owner's explicit
-yes and the owner writes the final PR message. Draft body:
-`issues/typegpu-3251-pr-body.md`. Standard: `docs/typegpu-pr-conventions.md`.
+State: PR #3389 OPEN, 2026-11-17. Owner approved publishing without a reviewer
+request. Body: `issues/typegpu-3251-pr-body.md`. Standard:
+`docs/typegpu-pr-conventions.md`.
+PR: https://github.com/software-mansion/TypeGPU/pull/3389
 
 Clone: `~/Desktop/typegpu`. Branch: `fix/array-type-mismatch` off clean `main`
 `4faaec9`. Commit: `5286e6a fix: throw on incompatible array types`.
-Four files, +430/−119. No fork, remote change, push, PR or issue comment.
+Four files, +430/−119. Fork `stussysenik/TypeGPU` created, branch pushed, PR
+#3389 opened, maintainer edits enabled, zero reviewers requested. Verified on
+GitHub: title, head/base, first line `Fixes #3251`, body. No issue comment.
 
 Title: `fix: Throw on incompatible array types`
 
@@ -126,19 +129,18 @@ git push fork fix/array-type-mismatch
 gh pr create --repo software-mansion/TypeGPU \
   --base main --head stussysenik:fix/array-type-mismatch \
   --title "fix: Throw on incompatible array types" \
-  --body-file ../open-source/issues/typegpu-3251-pr-body.md \
-  --reviewer iwoplaza
+  --body-file ../open-source/issues/typegpu-3251-pr-body.md
 ```
 
 Enable "Allow edits from maintainers" at creation. Verify the first line is
-`Fixes #3251` and the cross-reference appears on the issue. The reviewer request
-goes through GitHub's reviewer field, not the body; cieplypolar and reczkok are
-alternates.
+`Fixes #3251` and the cross-reference appears on the issue. No reviewer is
+requested at opening, by owner decision; bots do not approve.
 
 ## Follow-up loop
 
-1. Request iwoplaza through the reviewer field at opening — bots do not
-   approve; #3323 died from eight days of bot-only review and a self-close.
+1. No reviewer requested at opening, by owner decision. Bots do not approve;
+   #3323 died from eight days of bot-only review and a self-close. Ask the owner
+   before requesting iwoplaza, cieplypolar or reczkok later.
 2. Answer every Copilot and pullfrog finding in-thread with the fixing SHA.
 3. Keep `build-and-test` green; `test:circular-deps` is inside it and killed
    both prior attempts.

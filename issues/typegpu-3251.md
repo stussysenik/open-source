@@ -1,12 +1,14 @@
 # TypeGPU #3251 — Array to array conversion silently emits invalid WGSL
 
-Status: fix local, gates green, PR unpublished. 2026-11-16.
+Status: PR open as #3389. 2026-11-17.
+PR: https://github.com/software-mansion/TypeGPU/pull/3389
 Issue: https://github.com/software-mansion/TypeGPU/issues/3251
 Related: https://github.com/software-mansion/TypeGPU/issues/2521 (`fix: Array casts`, still open)
 Repo: `software-mansion/TypeGPU`. Base branch: `main` `4faaec9`. Clone
 `~/Desktop/typegpu`, branch `fix/array-type-mismatch`, commit `5286e6a`.
-No fork, push, PR or issue comment yet. Publishing stays an owner gate.
-Draft body: `issues/typegpu-3251-pr-body.md`. Packet: `issues/typegpu-3251-pr.md`.
+Fork `stussysenik/TypeGPU`, branch pushed, PR #3389 open. No reviewer requested,
+by owner decision. "Allow edits from maintainers" enabled. No issue comment.
+Body: `issues/typegpu-3251-pr-body.md`. Packet: `issues/typegpu-3251-pr.md`.
 
 ## Why this issue is still open
 
@@ -161,3 +163,7 @@ each is a gate for our version:
   reverted: it failed `comptime.test.ts:135`. Named as a gap in the PR body.
   Diagnostics are now pinned with inline snapshots, matching iwoplaza's test
   style. Final gates: 12/12, 3154 tests, types/style/circular-deps exit 0.
+- 2026-11-17 — Owner approved publishing without a reviewer request. Created fork
+  `stussysenik/TypeGPU`, pushed `fix/array-type-mismatch`, opened PR #3389 with a
+  short body, enabled maintainer edits, requested zero reviewers. Verified title,
+  head/base, first line and body on GitHub. No issue comment; watch CI and bots.

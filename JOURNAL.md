@@ -636,6 +636,21 @@ marking the old one superseded.
   Recorded in the standard that size is not the gate: #3307 merged at +239/−9,
   #3323 passed CI at +370/−119; both closed attempts failed on decision and
   review. Docs only; no remote action.
+
+## 2026-11-17
+
+- Audited both live Argent PRs for merge readiness. Found the real blocker:
+  both are drafts (`isDraft: true`, `mergeStateStatus: BLOCKED`) and no CI has
+  run (CodeRabbit `skipped`, fork workflows `action_required`). Records claimed
+  "not a draft" — corrected in both issue files and the board. Re-ran every gate
+  on each exact branch: #2001 52/52 targeted + 321 pass/1 skip with RED re-proved
+  on the current tree; #2002 26/26 targeted + 326 pass/1 skip; build, knip,
+  typecheck:tests and 8 GB lint exit 0 on both. Both diffs are 2 files, one
+  commit, one concern; #2001 merges cleanly with upstream #1299 by merge-tree.
+  Fixed the recorded `-w` watch-mode command and the branch-coupled dist rebuild
+  trap. Maintainer read: hubgan (9 approvals) and latekvo (4) approve most merges;
+  outside fixes do merge; the two recent closed outside PRs were superseded by
+  other PRs, not rejected. Docs only; no PR state change, push or reviewer reply.
 - 2026-11-17 — Answered the AI-policy question from primary sources. TypeGPU has
   no formal AI rule: no CONTRIBUTING clause, no policy file, no PR template,
   no CLA check. Disclosure is a custom with varied wording across five merged
@@ -652,3 +667,9 @@ marking the old one superseded.
   same path, so the gap needs a generator-level change and is named in the body.
   Final commit `5286e6a`, 4 files +430/−119, gates 12/12 and 3154 pass plus
   types/style/circular-deps exit 0. No remote action.
+- 2026-11-17 — Owner approved publishing without a reviewer request. Answered the
+  AI-policy question: no formal rule, disclosure customary across five merged
+  PRs, so the body keeps its AI line. Shortened the body and confirmed the
+  `schemasEqual` helper was moved verbatim, not deleted. Created fork
+  `stussysenik/TypeGPU`, pushed the branch, opened PR #3389, enabled maintainer
+  edits, requested zero reviewers, verified state on GitHub. No issue comment.

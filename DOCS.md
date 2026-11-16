@@ -16,8 +16,9 @@
   multi-candidate search. One named gap: untyped nested literals with mismatched
   inner lengths still emit invalid WGSL; always-throw breaks a comptime test.
   Body and packet in `issues/typegpu-3251*`.
-  Standard: `docs/typegpu-pr-conventions.md`. No fork, push, PR or issue
-  comment; publishing stays an owner gate.
+  Standard: `docs/typegpu-pr-conventions.md`. Published 11-17: PR #3389 open
+  on software-mansion/TypeGPU, no reviewer requested by owner decision,
+  maintainer edits on, no issue comment. Watch `build-and-test` and bots.
 - Mock treatments complete: 13 folders under `docs/mocks/`, one per open issue.
   Each has README (problem/cause/solution/verification/gaps), four full
   scenarios, a self-contained before/after `mock.html`, and a captured
@@ -81,6 +82,18 @@
   `issues/argent-1971.md`. No reviewer replies without a fresh owner yes.
   Six fork-PR CI runs are `action_required` — maintainer must approve them;
   same state on PR #2001. All PR-controlled gates are green locally.
+- BLOCKED on both Argent PRs (re-check 2026-11-17): live API says `isDraft: true`,
+  `mergeStateStatus: BLOCKED`, CodeRabbit `skipped`, fork workflows still
+  `action_required`, zero human reviews. The "not a draft" claim in both records
+  was wrong. Only a person with write access can mark them ready; no publishing
+  or state change without a fresh owner yes. Records: `issues/argent-1969-pr.md`,
+  `issues/argent-1971-pr.md`.
+- Argent gates re-run 2026-11-17 on their exact branches: #2001 52/52 targeted,
+  321 pass + 1 skip, RED re-proved; #2002 26/26 targeted, 326 pass + 1 skip;
+  build/knip/typecheck:tests/lint exit 0 on both. Corrected the `-w` watch-mode
+  command and the branch-coupled dist rebuild note in `issues/argent-1971.md`.
+  Both diffs are 2 files, one commit, one concern; #2001 still merges cleanly
+  with upstream #1299. No code change.
 - LIVE: Paradev PR #9821 reopened 2026-11-16 on the owner's `let's reopen it`.
   State only; body untouched. Fix is `240aca093` on local `fix/sidebar-pinned`;
   PR head is fork `main`. Gates re-verified: targeted 12 pass, lint 0,

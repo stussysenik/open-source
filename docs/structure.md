@@ -38,7 +38,7 @@ open-source/
 | Open Design #9481 | `~/Desktop/open-design` | `fix/design-files-tab-close` | all four asks, commits `fdc80b8`/`cbc073f`/`ecd30e5`, no fork or PR |
 | Storybook #37381 | `~/Desktop/storybook` | `fix/story-sort-error-file` | PR #37487 open on `next`, fork `stussysenik/storybook` |
 | Storybook #37377 | `~/Desktop/storybook` | `fix/storybook-37377-ts-declared-version` | PR #37488 open on `next`, same fork |
-| TypeGPU #3251 | `~/Desktop/typegpu` | `fix/array-type-mismatch` @ `5286e6a` | all gates green, one named gap, no fork or PR |
+| TypeGPU #3251 | `~/Desktop/typegpu` | `fix/array-type-mismatch` @ `5286e6a` | PR #3389 open, no reviewer requested, one named gap |
 
 A fork is created only when the owner authorizes a PR. No worktree is open:
 there is one in-flight change per clone. Never edit one repo's source from
