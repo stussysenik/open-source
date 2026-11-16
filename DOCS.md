@@ -3,6 +3,7 @@
 ## Active
 
 - Targets selected: Penpot, Onlook, OpenCode, open-design.
+- Matrix seeded in `targets/matrix.md`. Fill scores, then pick the first issue.
 - First PR: pending. Pick one issue, ship it, log it here.
 
 ## Tasks
