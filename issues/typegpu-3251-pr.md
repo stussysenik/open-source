@@ -5,8 +5,8 @@ yes and the owner writes the final PR message. Draft body:
 `issues/typegpu-3251-pr-body.md`. Standard: `docs/typegpu-pr-conventions.md`.
 
 Clone: `~/Desktop/typegpu`. Branch: `fix/array-type-mismatch` off clean `main`
-`4faaec9`. Commit: `9875810 fix: throw on incompatible array types`.
-Four files, +336/−119. No fork, remote change, push, PR or issue comment.
+`4faaec9`. Commit: `5286e6a fix: throw on incompatible array types`.
+Four files, +430/−119. No fork, remote change, push, PR or issue comment.
 
 Title: `fix: Throw on incompatible array types`
 
@@ -14,9 +14,9 @@ Title: `fix: Throw on incompatible array types`
 
 | Gate | Result |
 |---|---|
-| new tests on pristine main | 7 fail / 4 pass (exit 1) |
-| new tests with fix | 11/11 pass (exit 0) |
-| full typegpu unit suite | 211 files, 3153 passed |
+| new tests on pristine main | 7 fail / 5 pass (exit 1) |
+| new tests with fix | 12/12 pass (exit 0) |
+| full typegpu unit suite | 211 files, 3154 passed |
 | `pnpm --filter typegpu run test:types` | exit 0 |
 | `pnpm test:style` | exit 0 |
 | `pnpm test:circular-deps` | exit 0 |
@@ -31,7 +31,7 @@ covered by a test. Browser and built-package projects were not run.
 ```bash
 cd ~/Desktop/typegpu
 pnpm install --frozen-lockfile     # already done; deps are installed
-git switch fix/array-type-mismatch # commit 9875810, off main 4faaec9
+git switch fix/array-type-mismatch # commit 5286e6a, off main 4faaec9
 ```
 
 ### Reproduce the bug on pristine source (red proof)
@@ -49,7 +49,7 @@ git show main:packages/typegpu/src/data/schemasEqual.ts \
   > packages/typegpu/src/data/schemasEqual.ts
 rm packages/typegpu/src/data/schemasEqualCore.ts
 pnpm vitest run --project='!browser' packages/typegpu/tests/arrayTypeMismatch.test.ts
-# expected: exit 1 — "Failed Tests 7", "7 failed | 4 passed (11)"
+# expected: exit 1 — "Failed Tests 7", "7 failed | 5 passed (12)"
 cp /tmp/fix-conversion.ts packages/typegpu/src/tgsl/conversion.ts
 cp /tmp/fix-schemasEqual.ts packages/typegpu/src/data/schemasEqual.ts
 cp /tmp/fix-schemasEqualCore.ts packages/typegpu/src/data/schemasEqualCore.ts
@@ -59,7 +59,7 @@ Use `git show main:`, not `git checkout --`: HEAD is the fix commit, so checkout
 restores the fixed file and the suite cannot even load. The seven failures are
 the mismatch cases; the four passes are controls that must pass on both sides.
 
-### The eleven-case matrix
+### The twelve-case matrix
 
 | Case | Input | Expected | Guards |
 |---|---|---|---|
@@ -74,6 +74,7 @@ the mismatch cases; the four passes are controls that must pass on both sides.
 | 9 | nested array literals with matching element schemas | accepted | comptime unification stays permissive |
 | 10 | direct `getBestConversion` on two separate `arrayOf(atomic(u32), 4)` | no throw, target is dest | separately created equal element schemas compare equal — final bot finding on #3323 |
 | 11 | direct `getBestConversion` from `arrayOf(u32, 3)` to `arrayOf(u32, 5)` | throw | conversion layer, independent of shader resolution |
+| 12 | `getBestConversion([match], [match, mismatch])` in both orders | no throw | one bad candidate must not abort a search with a valid match |
 
 ### Every gate and what it proves
 
@@ -87,8 +88,8 @@ pnpm test:circular-deps
 
 | Gate | Expected | Proves |
 |---|---|---|
-| targeted | 11 passed | all eleven cases, including the four bot-found regressions |
-| full typegpu unit | 211 files, 3153 passed | no regression in `abstractCast`, `comptime`, `getBestConversion` or other resolution paths |
+| targeted | 12 passed | all twelve cases, diagnostics pinned by inline snapshots |
+| full typegpu unit | 211 files, 3154 passed | no regression in `abstractCast`, `comptime`, `getBestConversion` or other resolution paths |
 | `test:types` | exit 0 | public TypeScript surface unchanged |
 | `test:style` | exit 0 | oxlint `--max-warnings=0`, Prettier, oxfmt |
 | `test:circular-deps` | exit 0 | the module-cycle trap that both prior attempts hit; this check is inside CI's `build-and-test` |
@@ -111,7 +112,7 @@ from iwoplaza, cieplypolar or reczkok. There is no CLA check in this repo.
 
 ### If a maintainer asks for a change
 
-Diagnostic wording lives only in `arrayConversionError` in
+Diagnostic wording lives only in `ArrayConversionError` in
 `packages/typegpu/src/tgsl/conversion.ts`. Behavior changes go through
 `arraysHaveSameType` and the `strictArrays` flag. After any source edit, redo
 the red proof, the targeted run and `test:circular-deps` before replying.
@@ -125,17 +126,19 @@ git push fork fix/array-type-mismatch
 gh pr create --repo software-mansion/TypeGPU \
   --base main --head stussysenik:fix/array-type-mismatch \
   --title "fix: Throw on incompatible array types" \
-  --body-file ../open-source/issues/typegpu-3251-pr-body.md
+  --body-file ../open-source/issues/typegpu-3251-pr-body.md \
+  --reviewer iwoplaza
 ```
 
 Enable "Allow edits from maintainers" at creation. Verify the first line is
-`Fixes #3251` and the cross-reference appears on the issue.
+`Fixes #3251` and the cross-reference appears on the issue. The reviewer request
+goes through GitHub's reviewer field, not the body; cieplypolar and reczkok are
+alternates.
 
 ## Follow-up loop
 
-1. Request iwoplaza explicitly at opening — bots do not approve; #3323 died
-   from eight days of bot-only review and a self-close. cieplypolar and reczkok
-   are alternates.
+1. Request iwoplaza through the reviewer field at opening — bots do not
+   approve; #3323 died from eight days of bot-only review and a self-close.
 2. Answer every Copilot and pullfrog finding in-thread with the fixing SHA.
 3. Keep `build-and-test` green; `test:circular-deps` is inside it and killed
    both prior attempts.
@@ -147,8 +150,13 @@ Enable "Allow edits from maintainers" at creation. Verify the first line is
 - No live WebGPU/runtime verification — resolution-time evidence only.
 - #2521 stays open unless the owner decides to close it in the same PR; the
   draft body links it for triage and does not claim to close it.
+- An untyped nested literal with mismatched inner lengths (`[[1,2],[3,4,5]]`)
+  still emits invalid WGSL. Always-throw was tried and failed
+  `comptime.test.ts:135`, where same-length arrays of different element types
+  must unify for a comptime consumer. Closing this needs a generator-level
+  change and is named in the PR body as "Still open, not in this PR".
 - If a maintainer prefers a different diagnostic wording, change only
-  `arrayConversionError` in `packages/typegpu/src/tgsl/conversion.ts`.
+  `ArrayConversionError` in `packages/typegpu/src/tgsl/conversion.ts`.
 
 ## Activity
 
@@ -160,3 +168,9 @@ Enable "Allow edits from maintainers" at creation. Verify the first line is
 - 2026-11-16 — Closed the last hole: two direct conversion tests, counts updated
   to 11 targeted / 3153 full, and red-proof switched to `git show main:` so it
   stays valid after the fix commit. Commit amended to `9875810`.
+- 2026-11-17 — Correctness audit found a false throw in multi-candidate search;
+  fixed by ruling out only the bad candidate. Always-throw was tried for the
+  nested-literal gap and reverted because it broke comptime; the gap is named.
+  Diagnostics pinned with inline snapshots, scope note reframed to effects,
+  reviewer request moved to the GitHub reviewer field. Final: 12/12, 3154,
+  types/style/circular-deps exit 0, commit `5286e6a`, 4 files +430/−119.

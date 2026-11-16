@@ -10,10 +10,12 @@
   bot-only review, no human maintainer, and was closed by its own author on
   11-13 — abandoned, not rejected. #3307 landed 11-16 in the same file but
   closes #2708; our fix preserves its `abstract-cast` behavior.
-  Clone `~/Desktop/typegpu`, branch `fix/array-type-mismatch`, commit `9875810`,
-  4 files +336/−119. Red 7 fail / 4 pass, green 11/11, full suite 3153 pass,
-  types/style/circular-deps exit 0. All review-found holes covered, including
-  separately created atomic element schemas. Body and packet in `issues/typegpu-3251*`.
+  Clone `~/Desktop/typegpu`, branch `fix/array-type-mismatch`, commit `5286e6a`,
+  4 files +430/−119. Red 7 fail / 5 pass, green 12/12, full suite 3154 pass,
+  types/style/circular-deps exit 0. Correctness audit fixed the false throw in
+  multi-candidate search. One named gap: untyped nested literals with mismatched
+  inner lengths still emit invalid WGSL; always-throw breaks a comptime test.
+  Body and packet in `issues/typegpu-3251*`.
   Standard: `docs/typegpu-pr-conventions.md`. No fork, push, PR or issue
   comment; publishing stays an owner gate.
 - Mock treatments complete: 13 folders under `docs/mocks/`, one per open issue.

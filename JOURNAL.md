@@ -643,3 +643,12 @@ marking the old one superseded.
   pullfrog with `CLAUDE_CODE_OAUTH_TOKEN` and Copilot in CI, and pullfrog
   invited a fix on #3251. Bots comment, humans approve. Recorded in
   `docs/typegpu-pr-conventions.md`. Read-only on GitHub; no remote action.
+- 2026-11-17 — Audited the #3251 fix from two angles. iwoplaza's style: pinned
+  inline snapshots, terse helpers, effects not LOC counts, reviewer request
+  through GitHub. Correctness audit: fixed a false throw where one bad array
+  candidate aborted a search that had a valid match (test 12). Tried always-throw
+  for the nested-literal gap and reverted it — `comptime.test.ts:135`
+  legitimately unifies same-length arrays of different element types through the
+  same path, so the gap needs a generator-level change and is named in the body.
+  Final commit `5286e6a`, 4 files +430/−119, gates 12/12 and 3154 pass plus
+  types/style/circular-deps exit 0. No remote action.

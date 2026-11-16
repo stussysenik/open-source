@@ -18,6 +18,9 @@ element by element.
 - Strictness is enabled only for single-source or single-target conversions.
   Unifying several values stays permissive so nested array literals keep
   working. Strict and permissive ranks use separate caches.
+- A mismatch rules out one target candidate, not the whole search: another
+  candidate may still accept every value, and the diagnostic is reported only
+  when none does.
 - The comparison lives in a comptime-free `schemasEqualCore.ts` leaf; texture
   guards are inlined there to keep `test:circular-deps` green.
 - Follows the approach in #3323, adapted to current `main` so #3307's
@@ -25,21 +28,21 @@ element by element.
 
 ## Scope
 
-The behavior change is 67 lines in `conversion.ts`. The 142-line
-`schemasEqualCore.ts` is a pure extraction of the existing comparison, with
-texture guards inlined; `schemasEqual.ts` now re-exports it and behaves exactly
-as before. The leaf is required: importing `schemasEqualNominally` from
-`conversion.ts` closes a module cycle through `comptime.ts` and `texture.ts`
-that fails `test:circular-deps`. Both earlier attempts at this issue hit that
-cycle.
+The behavior change is confined to `conversion.ts`. `schemasEqualCore.ts` is a
+verbatim extraction of the existing comparison with the two texture guards
+copied from `texture.ts`; `schemasEqual.ts` now re-exports it. WGSL output for
+valid inputs is unchanged. The leaf is required: importing
+`schemasEqualNominally` from `conversion.ts` closes a module cycle through
+`comptime.ts` and `texture.ts` that fails `test:circular-deps`. Both earlier
+attempts at this issue hit that cycle.
 
 ## Tests
 
 - Red first: on unmodified `main` with only the new tests, the 7 mismatch cases
-  fail with "expected [Function] to throw an error"; the 4 control cases pass.
+  fail with "expected [Function] to throw an error"; the 5 control cases pass.
 - `pnpm vitest run --project='!browser' packages/typegpu/tests/arrayTypeMismatch.test.ts`
-  — 11 passed.
-- `pnpm vitest run --project='!browser' packages/typegpu` — 211 files, 3153
+  — 12 passed, with inline snapshots pinning every diagnostic.
+- `pnpm vitest run --project='!browser' packages/typegpu` — 211 files, 3154
   passed.
 - `pnpm --filter typegpu run test:types` — exit 0.
 - `pnpm test:style` — exit 0 (oxlint, Prettier, oxfmt).
@@ -47,12 +50,14 @@ cycle.
 - Cases covered: both #3251 snippets, #2521 struct-array mismatch, element type
   and length mismatch, aliased array through an implicit pointer, fixed-target
   assignment, `@location`-decorated elements, nested literals, matching types,
-  and direct conversion checks for separately created atomic element schemas
-  and different lengths.
+  separately created atomic element schemas, different lengths, and a
+  multi-candidate search where one candidate matches.
 
 Not run: browser and built-package test projects.
 
-Note: I used an AI coding assistant (OpenCode) while working on this.
+Still open, not in this PR: an untyped nested literal with mismatched inner
+array lengths (`[[1, 2], [3, 4, 5]]`) still emits invalid WGSL. Permissive
+unification is required there for comptime array consumers, which resolve
+through the same path, so closing it needs a separate generator-level change.
 
-@iwoplaza — requesting review. This follows your stated throw-not-convert
-decision; #2521 is linked here for triage as the same root cause.
+Note: I used an AI coding assistant (OpenCode) while working on this.

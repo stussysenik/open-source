@@ -4,7 +4,7 @@ Status: fix local, gates green, PR unpublished. 2026-11-16.
 Issue: https://github.com/software-mansion/TypeGPU/issues/3251
 Related: https://github.com/software-mansion/TypeGPU/issues/2521 (`fix: Array casts`, still open)
 Repo: `software-mansion/TypeGPU`. Base branch: `main` `4faaec9`. Clone
-`~/Desktop/typegpu`, branch `fix/array-type-mismatch`, commit `9875810`.
+`~/Desktop/typegpu`, branch `fix/array-type-mismatch`, commit `5286e6a`.
 No fork, push, PR or issue comment yet. Publishing stays an owner gate.
 Draft body: `issues/typegpu-3251-pr-body.md`. Packet: `issues/typegpu-3251-pr.md`.
 
@@ -138,11 +138,11 @@ each is a gate for our version:
 - 2026-11-16 — Opened this record. Mapped the two failed attempts and the
   maintainer's throw-not-convert decision from primary GitHub data. Standard
   source: `docs/typegpu-pr-conventions.md`. No remote state changed.
-- 2026-11-16 — Cloned `main` at `4faaec9`, installed deps, added eleven tests.
-  Red on pristine source: 7 mismatch cases fail, 4 controls pass. Adapted the
+- 2026-11-16 — Cloned `main` at `4faaec9`, installed deps, added twelve tests.
+  Red on pristine source: 7 mismatch cases fail, 5 controls pass. Adapted the
   #3323 approach to current main so #3307's `abstract-cast` stays intact.
-  Green: 11/11 targeted, 211 files / 3153 tests, types/style/circular-deps exit 0.
-  Commit `9875810` on `fix/array-type-mismatch`. Body and packet drafted.
+  Green: 12/12 targeted, 211 files / 3154 tests, types/style/circular-deps exit 0.
+  Commit `5286e6a` on `fix/array-type-mismatch`. Body and packet drafted.
   No fork, push, PR or issue comment.
 - 2026-11-16 — Deepened the failure analysis into the six-link chain: undecided
   behavior at filing, five-round bot review churn, the hidden module-cycle trap,
@@ -152,3 +152,12 @@ each is a gate for our version:
   checks for separately created atomic element schemas and for length mismatch.
   Also corrected the red-proof command to use `git show main:` so it works after
   the fix commit exists; `git checkout --` restores HEAD, not main.
+- 2026-11-17 — Independent correctness audit found two real gaps. Fixed the
+  false throw: a mismatched array candidate now rules out only that candidate,
+  so a multi-candidate search with one valid match no longer throws (test 12).
+  The nested-literal gap (`[[1,2],[3,4,5]]` emits invalid WGSL) could not be
+  closed without breaking a comptime test that unifies same-length arrays of
+  different element types through the same path. Always-throw was tried and
+  reverted: it failed `comptime.test.ts:135`. Named as a gap in the PR body.
+  Diagnostics are now pinned with inline snapshots, matching iwoplaza's test
+  style. Final gates: 12/12, 3154 tests, types/style/circular-deps exit 0.
