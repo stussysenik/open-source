@@ -1,6 +1,9 @@
 # PR draft — Storybook #37381
 
-Status: ready for owner to fork, push and open. Nothing pushed, no PR opened.
+Status: PUBLISHED 2026-11-16 as PR
+https://github.com/storybookjs/storybook/pull/37487. Fork created, branch
+pushed, PR open on `next`, maintainer edits enabled, issue cross-reference
+confirmed. Manual test steps in the body are intentionally unchecked.
 
 ## Local state
 

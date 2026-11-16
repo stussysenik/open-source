@@ -2,6 +2,33 @@
 
 ## Active
 
+- LIVE: Storybook PR #37487 `CLI: Name the preview file in storySort migration
+  error` opened 2026-11-16 on `stussysenik:fix/story-sort-error-file` → `next`.
+  Closes Storybook #37381. Two files +24/−6, all gates re-verified green before
+  push (targeted 75/75, automigrate 754/754, fmt/lint/tsc 0). Maintainer edits
+  on, AI tool disclosed, issue cross-reference confirmed. All gates and bot
+  checks pass: agentscan, Danger JS, Greptile 5/5 "safe to merge". Aggregate
+  Danger still fails on two maintainer-only labels (`bug` via bot, `qa:skip` via
+  human); I fixed the `#### Manual testing` heading fail. Bot tagged the PR
+  `agent-scan:automated`, so a real person must respond within 3 days or it
+  auto-closes. Owner acts: respond on the PR, get the two labels applied, reply
+  to human review. Records: `issues/storybook-37381*.md`.
+- Code-ready local PRs, none pushed or submitted:
+  - `Paradev #9683` → branch `fix/chat-port-agent-guard` @ `b47c70fbc`.
+  - `Paradev #8930` → branch `fix/markdown-scroll-restore` @ `fa620737e`.
+  - `Paradev #9039` → branch `fix/changes-open-target` @ `eca8284c0`.
+  - `Paradev #9271` → PR #9821, submitted and waiting.
+  All three local branches are off pristine `db5c02dd6`. Records in
+  `issues/paradev-9683.md`, `issues/paradev-8930.md`,
+  `issues/paradev-9039.md`.
+- LIVE: Argent PR #2001 (issue #1969), published 2026-11-16, open, MERGEABLE.
+  Fork `stussysenik/argent`, branch `fix/cache-artifact-size-cap` at `4469c6c`;
+  maintainer edits on, issue cross-referenced. Cache-path artifact reads now use
+  `readCapped` with a declared-size cap (2 GiB ceiling for size-0 bundles).
+  Gates green: 52/52 targeted, 321 pass + 1 skip, build/knip/typecheck/lint
+  PASS; 300 MB repro now streams 2 MB. Body and follow-up loop:
+  `issues/argent-1969-pr.md`. Record: `issues/argent-1969.md`. No reviewer
+  replies without a fresh owner yes.
 - Argent #1971: review-ready, unsubmitted PR packet at
   `issues/argent-1971-pr.md`; patch at `issues/argent-1971.patch`. Local fix at
   `e3f87c3` on `fix/upload-stream-fd-leak` in `~/Desktop/argent`; all gates
@@ -87,6 +114,8 @@
 - 2026-11-16 — Created repo and seeded docs. [x]
 - 2026-11-16 — Paradev #9683: confirm root cause before any fix. [ ]
 - 2026-11-16 — Paradev #9683: red test, smallest fix, gates, owner-gated PR. [ ]
+- 2026-11-16 — Paradev #8930: Markdown scroll restore at fa620737e; gates green. [ ]
+- 2026-11-16 — Paradev #9039: Changes open target at eca8284c0; gates green. [ ]
 - 2026-11-16 — Pick first target issue. [superseded by the five steps below]
 - 2026-11-16 — Ship first PR with before/after screenshot. [superseded by the five steps below]
 - 2026-11-16 — Record merged commit and review outcome. [superseded by the five steps below]
@@ -116,3 +145,6 @@
 - 2026-11-16 — Verify close, reopen and reload persistence in the real app. [x]
 - 2026-11-16 — Document the clone/branch map so Paradev and open-design stay separate. [x]
 - 2026-11-16 — Fork open-design and open the PR. [blocked: owner authorization and PR message]
+- 2026-11-16 — Argent #1969: choose over #1968/#1970 on merge odds and value. [x]
+- 2026-11-16 — Argent #1969: RED test, bounded readCapped fix, all gates green. [x]
+- 2026-11-16 — Argent #1969: fork, push, open PR #2001, verify cross-ref. [x]

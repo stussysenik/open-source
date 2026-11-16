@@ -1,8 +1,11 @@
 # Storybook #37381 — story-sort-to-main error names the wrong file
 
-Status: implemented and verified, waiting on owner to publish. 2026-11-16.
+Status: PR #37487 open on `next`, waiting on review. 2026-11-16.
 Issue: https://github.com/storybookjs/storybook/issues/37381
-Repo: `storybookjs/storybook`. Base branch for any PR: `next`.
+PR: https://github.com/storybookjs/storybook/pull/37487
+Repo: `storybookjs/storybook`. Base branch: `next`. Head:
+`stussysenik:fix/story-sort-error-file`. Maintainer edits enabled. `Closes #37381`
+in body; AI tool disclosed.
 
 ## Implementation status
 
@@ -10,9 +13,42 @@ Clone `~/Desktop/storybook`, branch `fix/story-sort-error-file`, commit
 `5afe1b7 CLI: Name the preview file in storySort migration error`.
 Two files, +24/-6. Red at 74 pass / 1 fail before the source fix; green at
 75/75 after. Full automigrate suite 754/754, `fmt:check`, `lint` and
-`tsc --noEmit` all exit 0. PR draft and owner commands:
-`issues/storybook-37381-pr.md`, body at `issues/storybook-37381-pr-body.md`.
-No fork, push or PR.
+`tsc --noEmit` all exit 0. Re-verified green immediately before push on
+2026-11-16: targeted 75/75, automigrate 754/754, fmt/lint/tsc exit 0.
+Fork `stussysenik/storybook` created, branch pushed, PR #37487 opened against
+`next`. PR draft and owner commands: `issues/storybook-37381-pr.md`, body at
+`issues/storybook-37381-pr-body.md`.
+
+## Live PR status — 2026-11-16 (after creation)
+
+| Check | Result |
+|---|---|
+| targeted test | 75/75 pass |
+| full automigrate suite | 754/754 pass |
+| fmt / lint / tsc | exit 0 |
+| get-branch / get-parameters | pass |
+| agentscan | pass |
+| Danger JS | pass |
+| Greptile Review | pass — confidence 5/5, "safe to merge", low impact |
+| Danger (aggregate) | fail — 2 failures only, both labels (see below) |
+| trigger-circle-ci-workflow | skipping — CircleCI does not run fork PRs |
+
+Danger initially had three failures. I fixed the one I control: the PR body now
+uses the required `#### Manual testing` heading. The two remaining failures are
+label checks — `bug` and `qa:skip` — and `gh pr edit --add-label` returned
+"stussysenik does not have the correct permissions" because contributors cannot
+label PRs. On the merged precedent #37443, `bug` was applied by
+`storybook-contribution-review[bot]` and `qa:skip` by a human maintainer. These
+resolve during maintainer review, not before.
+
+The bot classified this PR `agent-scan:automated`. CONTRIBUTING.md:29 says an
+AI-generated PR is auto-closed after 3 days unless a real person responds, and
+that low-value AI comments may be hidden. So the following are deliberately
+left to the owner, not done by the agent:
+
+1. A real person responds on the PR within 3 days (prevents auto-close).
+2. A maintainer applies `bug` and `qa:skip` (clears the last Danger failures).
+3. The owner replies to any human maintainer review feedback.
 
 ## Why this has a high close probability
 

@@ -14,8 +14,8 @@ one at a time, so moving the throw to the preview hook would leave main with
 `storySorts` while preview still holds `storySort`. Both files stay untouched
 on failure, as before.
 
-AI assistance: Claude (via OpenCode) wrote the fix and regression test; a human
-reviewed the diff and gates.
+AI assistance: an AI assistant (Hy4 Flash Free) running in OpenCode wrote the
+fix and regression test; a human reviewed the diff and gates.
 
 ## Checklist for Contributors
 
@@ -27,7 +27,7 @@ reviewed the diff and gates.
 `yarn test code/lib/cli-storybook/src/automigrate` — 754 passed / 38 files.
 `yarn fmt:check`, `yarn lint`, `tsc --noEmit -p code/lib/cli-storybook/tsconfig.json` — exit 0.
 
-### Manual testing
+#### Manual testing
 
 1. In a project whose preview config has `options.storySort` next to a computed key,
    run the upgrade with this PR's CLI build.
