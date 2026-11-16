@@ -591,3 +591,6 @@ marking the old one superseded.
 - 2026-11-16 — Supersedes the two long entries above. Mock detail:
   `docs/mocks/README.md`. Paradev #9271 binding detail:
   `issues/paradev-9271.md`.
+- 2026-11-16 — Added the sourced Storybook PR guide and polished both local
+  body drafts; live PRs and labels need owner action. See
+  `docs/storybook-pr-conventions.md`.

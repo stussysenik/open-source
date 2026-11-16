@@ -84,5 +84,6 @@ disclosure to name the actual assistant. Cross-reference confirmed on issue
 #37377. Checks at creation: Danger JS, agentscan, Greptile pending;
 get-branch and get-parameters pass; CircleCI skips fork PRs.
 
-PR body: `issues/storybook-37377-pr-body.md`.
+PR body: `issues/storybook-37377-pr-body.md`, polished to the Storybook template
+in `docs/storybook-pr-conventions.md`. Local draft only; live body unchanged.
 Review map: `issues/storybook-branches.md`.

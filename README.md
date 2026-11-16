@@ -13,6 +13,7 @@ carries deltas only.
 - `AGENTS.md` — rules for this repo
 - `docs/process.md` — how work is verified and reviewed
 - `docs/paradev-conventions.md` — upstream Paradev issue/PR/CLA/check format
+- `docs/storybook-pr-conventions.md` — upstream Storybook PR body/template/check format
 - `docs/decisions/` — numbered ADRs, one decision per file
 - `docs/reviews/` — dated, reviewable problem briefs before code
 - `docs/mocks/` — one full treatment per open issue; `docs/mocks/README.md` indexes all 13

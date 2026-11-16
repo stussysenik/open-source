@@ -17,7 +17,8 @@ Two files, +24/-6. Red at 74 pass / 1 fail before the source fix; green at
 2026-11-16: targeted 75/75, automigrate 754/754, fmt/lint/tsc exit 0.
 Fork `stussysenik/storybook` created, branch pushed, PR #37487 opened against
 `next`. PR draft and owner commands: `issues/storybook-37381-pr.md`, body at
-`issues/storybook-37381-pr-body.md`.
+`issues/storybook-37381-pr-body.md`, polished to the Storybook template in
+`docs/storybook-pr-conventions.md`. Local draft only; live body unchanged.
 
 ## Live PR status — 2026-11-16 (after creation)
 
