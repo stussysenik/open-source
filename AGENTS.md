@@ -10,4 +10,5 @@ outranks harness defaults.
   the verdict.
 - Track OSS targets in `targets/`. Do not copy their code here.
 - One clone per fork. Worktree only for a second in-flight PR in the same fork.
+- `notes/` is owner-written markdown. Never edit, rewrite, or migrate it; ask first.
 - Commits: `type(scope): three lowercase words`.

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paradev #9271 — sidebar collapse demo</title>
+<style>
+  :root { color-scheme: dark; --bg:#0d0d0f; --side:#141416; --line:#26262a; --text:#d4d4d8; --muted:#71717a; --accent:#f59e0b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; display:flex; min-height:100vh; }
+  .bar { width:280px; background:var(--side); border-right:1px solid var(--line); padding:10px 8px; }
+  .row { display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:6px; }
+  .row.head { color:var(--muted); font-size:11px; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; user-select:none; }
+  .row.head:hover { background:#1c1c20; }
+  .row.item { padding-left:24px; }
+  .caret { width:10px; color:var(--muted); }
+  .dot { width:8px; height:8px; border-radius:2px; background:var(--accent); }
+  .empty { color:var(--muted); padding:6px 24px; font-style:italic; }
+  main { flex:1; padding:32px; }
+  h1 { font-size:18px; margin:0 0 8px; }
+  p { color:var(--muted); max-width:640px; }
+  .toggle { display:flex; gap:8px; margin:24px 0; }
+  button { background:#27272a; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:8px 12px; cursor:pointer; }
+  button.on { border-color:var(--accent); color:var(--accent); }
+  .verdict { margin-top:16px; padding:12px; border-left:3px solid var(--accent); background:#18181b; max-width:640px; }
+  code { background:#27272a; padding:2px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="row"><span class="dot"></span> New Workspace</div>
+  <div class="row"><span class="dot"></span> Search</div>
+  <div class="row head" id="projectsHead"><span class="caret" id="projectsCaret">▾</span> Projects</div>
+  <div id="pinnedBlock"></div>
+  <div class="row head"><span class="caret">▾</span> Sessions</div>
+  <div class="row item"><span class="dot"></span> dev-session</div>
+</div>
+<main>
+  <h1>Paradev #9271 — Pinned section</h1>
+  <p>Click <strong>Projects</strong> in the sidebar to collapse it. This demo replays the exact render guard from <code>DashboardSidebar.tsx:430</code>. It is a mock of the logic, not the real app.</p>
+  <div class="toggle">
+    <button id="before" class="on">Before fix (buggy)</button>
+    <button id="after">After fix (commit 240aca093)</button>
+  </div>
+  <div class="verdict" id="verdict"></div>
+</main>
+<script>
+  let projectsCollapsed = false;
+  let mode = "before";
+  function render() {
+    const caret = document.getElementById("projectsCaret");
+    caret.textContent = projectsCollapsed ? "▸" : "▾";
+    const pinnedVisible = mode === "after" || !projectsCollapsed;
+    document.getElementById("pinnedBlock").innerHTML = pinnedVisible
+      ? '<div class="row head"><span class="caret">▾</span> Pinned</div><div class="row item"><span class="dot"></span> my-pinned-project</div>'
+      : "";
+    document.getElementById("verdict").textContent = projectsCollapsed
+      ? (mode === "before"
+          ? "BUG: Pinned unmounted when Projects collapsed. Expected Pinned to stay."
+          : "FIXED: Projects collapsed, Pinned still visible.")
+      : "Projects expanded. Pinned visible in both versions.";
+  }
+  document.getElementById("projectsHead").onclick = () => { projectsCollapsed = !projectsCollapsed; render(); };
+  document.getElementById("before").onclick = () => { mode = "before"; document.getElementById("before").classList.add("on"); document.getElementById("after").classList.remove("on"); render(); };
+  document.getElementById("after").onclick = () => { mode = "after"; document.getElementById("after").classList.add("on"); document.getElementById("before").classList.remove("on"); render(); };
+  render();
+</script>
+</body>
+</html>

@@ -11,6 +11,13 @@ carries deltas only.
 - `DOCS.md` — Active board and Tasks ledger
 - `JOURNAL.md` — why decisions were made, append-only
 - `AGENTS.md` — rules for this repo
+- `docs/process.md` — how work is verified and reviewed
+- `docs/decisions/` — numbered ADRs, one decision per file
+- `docs/reviews/` — dated, reviewable problem briefs before code
+- `docs/problem-solution.md` — dated campaign context and progress
+- `docs/structure.md` — current layout and the multi-project shape
+- `issues/` — one record per issue, with links, context, and activity log
+- `notes/` — owner-written markdown, hands-off
 - `targets/shortlist.md` — selected and rejected repos
 - `targets/issues.md` — concrete first issues
 - `targets/merge-speed.csv` — 76 measured repos, raw data

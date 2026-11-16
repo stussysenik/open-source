@@ -23,6 +23,7 @@ Score each criterion 1–5, multiply by its weight, sum for the total.
 | `onlook-dev/onlook` | | | | | | | | | |
 | `anomalyco/opencode` | | | | | | | | | |
 | `nexu-io/open-design` | | | | | | | | | |
+| `ParadevAI/Paradev` | | | | | | | | | |
 
 ## Decision rule
 
