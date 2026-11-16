@@ -14,3 +14,7 @@ Read at session start. Owner corrections land here, one dated line each.
 - 2026-11-16 — Two repos reuse #9481. The owner linked Paradev PR #9481 and I
   read it as the open-design issue. Always qualify the repo and the kind
   (issue or PR) before acting on a bare number.
+- 2026-11-16 — `git add -A` in the shared open-source repo swept another agent's
+  TypeGPU files into my commit. Stage explicit paths only; if a shared file like
+  `JOURNAL.md` also holds their lines, stage a HEAD-plus-my-line version by path
+  and restore the live file afterward. I split the mixed commit.

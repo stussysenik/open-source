@@ -621,3 +621,4 @@ marking the old one superseded.
   `fix/array-type-mismatch`; body and packet drafted. No fork, push, PR or
   issue comment.
 - 2026-11-16 — Stage only by explicit path in this shared repo; other tracks stay unstaged. Rule in `AGENTS.md`.
+- 2026-11-16 — Recorded Storybook review learnings and the shared-staging correction; evidence in `LEARNING.md` and `tasks/lessons.md`.
