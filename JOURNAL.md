@@ -601,3 +601,4 @@ marking the old one superseded.
   `docs/storybook-pr-conventions.md`.
 - 2026-11-16 — Fixed both Greptile P1s in #37488, pushed `a4102a2`, retriggered
   review. Evidence: `issues/storybook-37377.md`.
+- 2026-11-16 — Recorded Storybook's merge-commit convention in `LEARNING.md`.
