@@ -35,6 +35,42 @@ A third PR, [#3307](https://github.com/software-mansion/TypeGPU/pull/3307)
 #3251 is still open. The bug is treated as unfixed here until a local repro
 proves otherwise.
 
+## Why nobody could close it — the full chain
+
+The short answer above is "the right PR was abandoned". The full answer has six
+links, and each one made the next more likely:
+
+1. **The decision arrived late.** #3251 was filed 2026-10-21 with two repros
+   but no stated outcome. #3302 opened 2026-10-31 and spent five days
+   implementing "convert" while the behavior was still undecided. iwoplaza only
+   settled it on 2026-11-05 — after closing #3302. A `good first issue` label
+   hid a product decision that had not been made.
+2. **The review loop was expensive.** Both PRs got Copilot and pullfrog reviews
+   with real findings: a module cycle, implicit-pointer aliases, fixed-target
+   assignments, `@location` elements, and a stale snapshot. #3323 needed at
+   least five fix rounds (`4f0a1c7`, `e2274bd`, `36d7714`, `227b8455`,
+   `5835125`). Each round made a new commit and re-ran the full suite.
+3. **A hidden architectural trap.** `conversion.ts` is loaded early. Importing
+   `schemasEqualNominally` closes a cycle through `comptime.ts`, leaving
+   `ComptimePrototype` in TDZ; importing `texture.ts` closes another through
+   `numeric.ts → createCallableSchema → conversion.ts`. The fix needs a new
+   comptime-free leaf with inlined texture guards. Nothing in the issue hints
+   at this, and `test:circular-deps` is the only way to find it.
+4. **Bots cannot merge.** On #3323 the entire review thread is
+   `pullfrog[bot]` and `copilot-pull-request-reviewer[bot]`, ending in "No new
+   issues found". iwoplaza was auto-mentioned but never submitted a review.
+   Green CI plus clean bot reviews still cannot produce an approval.
+5. **The author self-closed.** 2026-11-13, eight days after opening, with no
+   closing comment and state `MERGEABLE`. This is the exact failure mode to
+   avoid: do not self-close, request a named human reviewer at opening.
+6. **Two confounders.** #2521 (same root cause, filed 2026-05) and #3251 were
+   never consolidated, so attention split. Then #3307 merged 2026-11-16 — three
+   days after #3323 closed — touching the same `conversion.ts` but closing
+   #2708. A glance at the file looks like the area was just fixed.
+
+Underlying rule: a contributor cannot close an issue. Only a merged PR whose
+body says `Fixes #3251` does that. Every broken link above left the issue open.
+
 ## The bug
 
 `getAutoConversionRank` treats any two array schemas as rank 0 ("no conversion
@@ -108,3 +144,7 @@ each is a gate for our version:
   Green: 9/9 targeted, 211 files / 3150 tests, types/style/circular-deps exit 0.
   Commit `bbb70ba` on `fix/array-type-mismatch`. Body and packet drafted.
   No fork, push, PR or issue comment.
+- 2026-11-16 — Deepened the failure analysis into the six-link chain: undecided
+  behavior at filing, five-round bot review churn, the hidden module-cycle trap,
+  bots that cannot approve, the author's self-close, and the #2521/#3307
+  confounders. Full verification guide lives in `issues/typegpu-3251-pr.md`.

@@ -24,6 +24,93 @@ Title: `fix: Throw on incompatible array types`
 Abstract-cast handling from #3307 is intact. The #2521 struct-array case is
 covered by a test. Browser and built-package projects were not run.
 
+## How to verify this fix — full guide
+
+### Setup
+
+```bash
+cd ~/Desktop/typegpu
+pnpm install --frozen-lockfile     # already done; deps are installed
+git switch fix/array-type-mismatch # commit bbb70ba, off main 4faaec9
+```
+
+### Reproduce the bug on pristine source (red proof)
+
+Keep the new test file; revert only the three source files. This proves the
+tests fail because of the bug, not because the tests are wrong.
+
+```bash
+cp packages/typegpu/src/tgsl/conversion.ts /tmp/fix-conversion.ts
+cp packages/typegpu/src/data/schemasEqual.ts /tmp/fix-schemasEqual.ts
+cp packages/typegpu/src/data/schemasEqualCore.ts /tmp/fix-schemasEqualCore.ts
+git checkout -- packages/typegpu/src/tgsl/conversion.ts \
+  packages/typegpu/src/data/schemasEqual.ts
+rm packages/typegpu/src/data/schemasEqualCore.ts
+pnpm vitest run --project='!browser' packages/typegpu/tests/arrayTypeMismatch.test.ts
+# expected: exit 1 — "Failed Tests 5", "5 failed | 3 passed (8)"
+cp /tmp/fix-conversion.ts packages/typegpu/src/tgsl/conversion.ts
+cp /tmp/fix-schemasEqual.ts packages/typegpu/src/data/schemasEqual.ts
+cp /tmp/fix-schemasEqualCore.ts packages/typegpu/src/data/schemasEqualCore.ts
+```
+
+The five failures are the mismatch cases: `expected [Function] to throw an
+error`. The three passes are controls that must pass on both sides.
+
+### The nine-case matrix
+
+| Case | Input | Expected | Guards |
+|---|---|---|---|
+| 1 | `d.arrayOf(d.u32, 3)([1.5, 2.5, 3.5])` | throw `arrayOf(f32, 3)` → `arrayOf(u32, 3)` | issue snippet 1 |
+| 2 | helper takes `arrayOf(i32, 5)`, gets `[1,2,3]` | throw `arrayOf(i32, 3)` → `arrayOf(i32, 5)` | issue snippet 2 |
+| 3 | helper takes `arrayOf(u32, 3)`, gets `[1,2,3]` | throw `arrayOf(i32, 3)` → `arrayOf(u32, 3)` | element type |
+| 4 | #2521: helper takes array of struct `{p:f32}`, gets array of `{p:u32}` | throw | duplicate issue, nominal struct elements |
+| 5 | helper takes `arrayOf(i32, 3)`, gets `[1,2,3]` | WGSL contains `array<i32, 3>` | no false positive on equal types |
+| 6 | aliased f32 array passed to `d.arrayOf(d.u32, 3)` | throw | implicit-pointer path found by Copilot on #3323 |
+| 7 | `let arr=[1,2,3]; arr=[4,5]` | throw `arrayOf(i32, 2)` → `arrayOf(i32, 3)` | fixed-target assignment found by Copilot |
+| 8 | `d.arrayOf(d.location(0, d.u32), 3)` where `d.arrayOf(d.u32, 3)` expected | accepted | decoration-insensitive comparison |
+| 9 | nested array literals with matching element schemas | accepted | comptime unification stays permissive |
+
+### Every gate and what it proves
+
+```bash
+pnpm vitest run --project='!browser' packages/typegpu/tests/arrayTypeMismatch.test.ts
+pnpm vitest run --project='!browser' packages/typegpu
+pnpm --filter typegpu run test:types
+pnpm test:style
+pnpm test:circular-deps
+```
+
+| Gate | Expected | Proves |
+|---|---|---|
+| targeted | 9 passed | all nine cases, including the three bot-found regressions |
+| full typegpu unit | 211 files, 3150 passed | no regression in `abstractCast`, `comptime`, `getBestConversion` or other resolution paths |
+| `test:types` | exit 0 | public TypeScript surface unchanged |
+| `test:style` | exit 0 | oxlint `--max-warnings=0`, Prettier, oxfmt |
+| `test:circular-deps` | exit 0 | the module-cycle trap that both prior attempts hit; this check is inside CI's `build-and-test` |
+
+Run them in that order. Stop and repair on any non-zero exit; do not report a
+green verdict from an older run.
+
+### After publishing — CI checks to watch
+
+`build-and-test` is the must-pass job; `test:circular-deps` runs inside it.
+`treeshake-test`, `resolution-time` and `pullfrog` are also expected.
+Copilot and pullfrog only COMMENT — they cannot approve. Watch for a review
+from iwoplaza, cieplypolar or reczkok. There is no CLA check in this repo.
+
+### Deliberately not run
+
+- Browser and built-package test projects: separate workflows, and no WebGPU
+  runtime is available here. Resolution-time evidence only.
+- Live WebGPU shader execution: not needed to prove a type error is raised.
+
+### If a maintainer asks for a change
+
+Diagnostic wording lives only in `arrayConversionError` in
+`packages/typegpu/src/tgsl/conversion.ts`. Behavior changes go through
+`arraysHaveSameType` and the `strictArrays` flag. After any source edit, redo
+the red proof, the targeted run and `test:circular-deps` before replying.
+
 ## Owner publishing commands
 
 ```bash
@@ -62,3 +149,6 @@ Enable "Allow edits from maintainers" at creation. Verify the first line is
 
 - 2026-11-16 — Fix committed locally, gates green, body and packet drafted.
   No remote action.
+- 2026-11-16 — Added the full verification guide: red-proof commands, nine-case
+  matrix, five gates with what each proves, CI checks, named gaps, and the change
+  path for reviewer feedback.
