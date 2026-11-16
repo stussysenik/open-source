@@ -1,4 +1,4 @@
-From e3f87c3af9590aaae2d08d13cf2e987318271d30 Mon Sep 17 00:00:00 2001
+From 63858cbbda0885b45b237b3a7e830def60f06caf Mon Sep 17 00:00:00 2001
 From: senik <senik456@gmail.com>
 Date: Mon, 16 Nov 2026 20:03:31 +0100
 Subject: [PATCH] fix(tools-client): destroy upload stream
@@ -9,10 +9,10 @@ Subject: [PATCH] fix(tools-client): destroy upload stream
  2 files changed, 38 insertions(+), 2 deletions(-)
 
 diff --git a/packages/argent-tools-client/src/file-inputs.ts b/packages/argent-tools-client/src/file-inputs.ts
-index d782b8b..629aeb6 100644
+index 188501ef1..4072ca680 100644
 --- a/packages/argent-tools-client/src/file-inputs.ts
 +++ b/packages/argent-tools-client/src/file-inputs.ts
-@@ -302,6 +302,7 @@ async function uploadTar(
+@@ -309,6 +309,7 @@ async function uploadTar(
    signal?: AbortSignal
  ): Promise<string> {
    const { size } = await stat(tarPath);
@@ -20,8 +20,8 @@ index d782b8b..629aeb6 100644
    // `duplex: "half"` is required to stream a Node Readable request body via
    // undici's fetch, but it isn't in the DOM RequestInit type.
    const init: RequestInit & { duplex: "half" } = {
-@@ -310,11 +311,19 @@ async function uploadTar(
-       "content-type": "application/gzip",
+@@ -317,11 +318,19 @@ async function uploadTar(
+       "content-type": ARCHIVE_CONTENT_TYPES[format],
        ...(endpoint.token ? { Authorization: `Bearer ${endpoint.token}` } : {}),
      },
 -    body: createReadStream(tarPath) as unknown as BodyInit,
@@ -43,7 +43,7 @@ index d782b8b..629aeb6 100644
      let text = "";
      try {
 diff --git a/packages/argent-tools-client/test/file-inputs.test.ts b/packages/argent-tools-client/test/file-inputs.test.ts
-index fb3b609..f696404 100644
+index b3da74c54..8db5803b0 100644
 --- a/packages/argent-tools-client/test/file-inputs.test.ts
 +++ b/packages/argent-tools-client/test/file-inputs.test.ts
 @@ -1,4 +1,5 @@

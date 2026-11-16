@@ -46,11 +46,14 @@
   PASS; 300 MB repro now streams 2 MB. Body and follow-up loop:
   `issues/argent-1969-pr.md`. Record: `issues/argent-1969.md`. No reviewer
   replies without a fresh owner yes.
-- Argent #1971: review-ready, unsubmitted PR packet at
-  `issues/argent-1971-pr.md`; patch at `issues/argent-1971.patch`. Local fix at
-  `e3f87c3` on `fix/upload-stream-fd-leak` in `~/Desktop/argent`; all gates
-  green, fd repro +20 → +2. No fork, push or PR without an owner yes in that
-  turn. Record: `issues/argent-1971.md`.
+- LIVE: Argent PR #2002 (issue #1971), published 2026-11-16, open, MERGEABLE.
+  Fork `stussysenik/argent`, branch `fix/upload-stream-fd-leak` at `63858cbb`;
+  maintainer edits on, issue cross-referenced. Failed uploads now destroy the
+  archive's read stream when `fetch` rejects before reading it. Rebased onto
+  `main` `9256fe2` (#1299) before push; RED re-confirmed, 26/26 targeted,
+  326 pass + 1 skip, build/knip/typecheck/lint PASS, fd repro +3 not +20.
+  Body, live state and follow-up loop: `issues/argent-1971-pr.md`. Record:
+  `issues/argent-1971.md`. No reviewer replies without a fresh owner yes.
 - LIVE: Paradev PR #9821 reopened 2026-11-16 on the owner's `let's reopen it`.
   State only; body untouched. Fix is `240aca093` on local `fix/sidebar-pinned`;
   PR head is fork `main`. Gates re-verified: targeted 12 pass, lint 0,
@@ -167,3 +170,7 @@
 - 2026-11-16 — Argent #1969: choose over #1968/#1970 on merge odds and value. [x]
 - 2026-11-16 — Argent #1969: RED test, bounded readCapped fix, all gates green. [x]
 - 2026-11-16 — Argent #1969: fork, push, open PR #2001, verify cross-ref. [x]
+- 2026-11-16 — Argent #1971: re-check no competing PR on current main. [x]
+- 2026-11-16 — Argent #1971: rebase onto #1299, re-run RED/GREEN and all gates. [x]
+- 2026-11-16 — Argent #1971: push fork branch, open PR #2002, verify cross-ref. [x]
+- 2026-11-16 — Watch PR #2002 CI and maintainer review; reply only with owner yes. [ ]

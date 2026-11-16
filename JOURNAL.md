@@ -487,3 +487,46 @@ marking the old one superseded.
   (`issues/storybook-37355.md`, `issues/storybook-37355-pr-body.md` and an updated
   branch map adding `fix/storybook-37355-eslint-plugin-package`). Committed
   untouched; not written or acted on by this PR-lead pass.
+
+- 2026-11-16 — Led a fifth Storybook PR branch for #37355 and refreshed the
+  review map after two branches were published outside this pass. Re-checked
+  candidate before work: open, zero open PRs, zero maintainer comments. Cause
+  proven in source: `findEslintFile` walks up to the root ESLint config, but
+  `eslintPlugin.run` called `addDependencies` with no `packageJsonInfo`, so the
+  plugin was declared in the nested package the upgrade started from and the
+  root config failed with ERR_MODULE_NOT_FOUND. Branch
+  `fix/storybook-37355-eslint-plugin-package` from `next` at `5aea8b6`, commit
+  `67eeb1c` `CLI: Install the ESLint plugin beside its config` (2 files,
+  +66/-4). Fix resolves the nearest package.json to the config file and passes
+  it as `packageJsonInfo`, using the existing `util.ts:574` idiom, with a
+  `primaryPackageJson` fallback. Red proof: new run test expected the root
+  package.json path and received an options object with only `skipInstall` and
+  `type` (3 pass/1 fail). Green: 4/4; automigrate + core eslintPlugin 799/799;
+  fmt, lint and CLI tsc exit 0. Five branches now, each one commit off `next`
+  with disjoint file sets. State correction: PRs #37487 and #37488 are open
+  (published outside this pass); branches 2, 3 and 5 remain local. Review map,
+  cause, gates and PR body in `issues/storybook-branches.md`,
+  `issues/storybook-37355.md`, `issues/storybook-37355-pr-body.md`; ledger and
+  shortlist updated. This pass made no fork, push, PR or issue comment and did
+  not touch either open PR.
+
+- 2026-11-16 — Led and published a second Argent PR, #2002, for issue #1971
+  (failed upload leaks the archive's read stream fd). Re-check found no open
+  PR cross-referencing #1971; contributor cannot close the issue, so the PR
+  body starts `Fixes #1971`. The prepared fix had been cut against `main`
+  `a047edb`, but upstream #1299 rewrote the archive/upload path and touched
+  both target files; rebased cleanly onto `9256fe2`. The upload body is still
+  a `createReadStream` handed to `fetch`, so the leak and fix still apply to
+  both gzip and zstd. First test run failed with `pickArchiveFormat is not a
+  function` — stale `@argent/archive` dist, fixed by rebuilding, not a code
+  defect. Re-confirmed RED by swapping in pristine source (new test failed
+  `destroyed === false`), restored, then GREEN 26/26. Gates on the rebased
+  base: package suite 326 pass + 1 skip, build, knip, typecheck:tests and full
+  lint (8 GB heap) all exit 0. fd repro on rebuilt dist: 20 refused uploads
+  grew `/dev/fd` by 3, not the reported 20. Pushed `63858cbb` to the existing
+  fork on `fix/upload-stream-fd-leak`; opened PR #2002 with the corrected
+  drafted body. Verified OPEN, MERGEABLE, `maintainerCanModify: true`, one
+  commit, two files, issue cross-reference, zero reviews and comments. No
+  reviewer reply or issue comment without a fresh owner yes. Records:
+  `issues/argent-1971.md`, `issues/argent-1971-pr.md`,
+  `issues/argent-1971.patch`; ledger and board updated.

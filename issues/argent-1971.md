@@ -50,15 +50,21 @@ source. Green after the fix. Then the full package suite.
 
 ## Verdict (2026-11-16)
 
-- Local commit `e3f87c3` on branch `fix/upload-stream-fd-leak` in
-  `~/Desktop/argent`. Two files, +38/-2. No fork, push, PR or comment.
-- RED: new test failed with `destroyed === false` on unmodified source
-  (25 passed, 1 failed). GREEN after the fix: 26/26 targeted, package suite
-  321 passed + 1 skipped.
-- Fresh consolidated gate run: knip PASS, build PASS, tests PASS,
-  test-typecheck PASS, full lint PASS (needs
-  `NODE_OPTIONS=--max-old-space-size=8192`; default heap OOMs on this machine
-  at 4 GB — environmental, not from the diff).
-- Reporter's fd repro after fix: 20 refused uploads grew `/dev/fd` by 2,
-  versus the reported +20.
-- Not published. PR stays behind an explicit owner yes in that turn.
+- Local commit `63858cbb` (`fix(tools-client): destroy upload stream`) on branch
+  `fix/upload-stream-fd-leak` in `~/Desktop/argent`. Two files, +38/-2.
+  Rebased from `e3f87c3` onto upstream `main` at `9256fe2` (#1299, zstd archive
+  negotiation) before publishing; the rebase was conflict-free and the fix's
+  target lines were untouched by upstream.
+- RED re-confirmed on the rebased base: new test failed with
+  `destroyed === false` against pristine source (1 failed, 25 skipped). GREEN
+  after restore: 26/26 targeted.
+- Fresh consolidated gate run on the rebased base: package suite 326 passed +
+  1 skipped (22 files), build PASS, knip PASS, test-typecheck PASS, full lint
+  PASS (needs `NODE_OPTIONS=--max-old-space-size=8192`; default heap OOMs on
+  this machine at 4 GB — environmental, not from the diff).
+- Reporter's fd repro on rebuilt dist after the rebase: 20 refused uploads grew
+  `/dev/fd` by 3, versus the reported +20. Bounded, not linear.
+- Published: PR #2002, `https://github.com/software-mansion/argent/pull/2002`.
+  OPEN, MERGEABLE, maintainer edits on, head `63858cbb`, one commit, two files.
+  Cross-referenced on #1971. Zero reviews and zero comments at publication.
+  No reviewer reply or issue comment without a fresh owner yes.

@@ -1,9 +1,26 @@
-# Argent #1971 — review-ready PR packet
+# Argent #1971 — PR #2002 (live)
 
-- Prepared 2026-11-16. Status: **local only — not submitted**.
-- Repo: `~/Desktop/argent` (upstream clone, no remote fork configured).
-- Branch: `fix/upload-stream-fd-leak` → base `main`.
-- Single commit: `e3f87c3 fix(tools-client): destroy upload stream`.
+- Prepared 2026-11-16. Status: **published 2026-11-16 as PR #2002**.
+- URL: https://github.com/software-mansion/argent/pull/2002
+- Repo: `~/Desktop/argent`; fork remote `stussysenik/argent` (already existed
+  from PR #2001).
+- Branch: `fix/upload-stream-fd-leak` → base `main`, head `63858cbb`.
+- Single commit: `63858cbb fix(tools-client): destroy upload stream` (rebased
+  from `e3f87c3` onto `main` `9256fe2` before push).
+
+## Live PR state (verified at publication)
+
+- OPEN, MERGEABLE, `maintainerCanModify: true`, not a draft.
+- One commit, two files: `file-inputs.ts` +13/−2, `file-inputs.test.ts`
+  +27/+0. No CLA workflow or PR template in `.github/`.
+- Cross-referenced on issue #1971; zero reviews, zero comments.
+- Gates re-verified on the rebased base: 26/26 targeted (RED re-confirmed
+  `destroyed === false` on pristine source), 326 pass + 1 skip package suite,
+  build/knip/typecheck:tests/lint all exit 0 (lint with 8 GB heap).
+- fd repro on rebuilt dist: 20 refused uploads grew `/dev/fd` by 3, not 20.
+- No reviewer reply or issue comment without a fresh explicit owner yes.
+- Follow-up commits land on fork branch `fix/upload-stream-fd-leak`; the PR
+  tracks that branch.
 
 ## Paste-ready PR body
 
@@ -56,16 +73,15 @@ Machine-readable copy: `issues/argent-1971.patch`.
 - `packages/argent-tools-client/test/file-inputs.test.ts` — one regression
   test in the existing `tar-upload kind` describe.
 
-## Publishing checklist (not done)
+## Publishing checklist (done)
 
-1. Create the owner's fork `stussysenik/argent` — does not exist as of
-   2026-11-16. Needs owner yes.
-2. `git remote add fork git@github.com:stussysenik/argent.git` in
-   `~/Desktop/argent`.
-3. `git push -u fork fix/upload-stream-fd-leak` — needs owner yes.
-4. Open the PR against upstream `main` with the body above. Owner writes the
-   final message. Do not open without a fresh explicit yes.
-5. Enable "Allow edits from maintainers" if offered.
+1. Owner's fork `stussysenik/argent` already existed from PR #2001; no new fork
+   created.
+2. `fork` remote already configured in `~/Desktop/argent`.
+3. `git push -u fork fix/upload-stream-fd-leak` — pushed `63858cbb`.
+4. Opened PR #2002 against upstream `main` with the body above (corrected for
+   the rebase: 326 pass + 1 skip, fd growth 3). Owner may amend the message.
+5. "Allow edits from maintainers" verified `true` via the API.
 6. Issue #1971 closes only when the PR merges with `Fixes #1971`.
 
 No CLA workflow or PR template found in the repo's `.github/` or
