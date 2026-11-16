@@ -1,9 +1,10 @@
 # Storybook branch review map
 
-2026-11-16. Four independent branches in `~/Desktop/storybook`.
+2026-11-16. Five independent branches in `~/Desktop/storybook`.
 All branch directly from `next` at `5aea8b6`; each is exactly one commit ahead.
-No file is touched by two branches. PR #37487 is open for branch 1 (published
-outside this pass); branches 2–4 are local and PR-ready. No other PR was opened.
+No file is touched by two branches. PRs #37487 and #37488 are open for branches 1
+and 4 (published outside this pass); branches 2, 3 and 5 are local and PR-ready.
+No other PR was opened.
 
 | Branch | Commit | Issue | Files | Diff | State |
 |---|---|---|---|---|---|
@@ -11,6 +12,7 @@ outside this pass); branches 2–4 are local and PR-ready. No other PR was opene
 | `fix/storybook-37373-default-viewport` | `30e910d` | #37373 | 3 | +120/−0 | local |
 | `docs/storybook-37382-skills-requirement` | `68a8842` | #37382 | 3 | +11/−1 | local |
 | `fix/storybook-37377-ts-declared-version` | `36200fa` | #37377 | 4 | +46/−7 | PR #37488 open |
+| `fix/storybook-37355-eslint-plugin-package` | `67eeb1c` | #37355 | 2 | +66/−4 | local |
 
 ## Review one branch
 
@@ -79,10 +81,28 @@ fmt, lint, CLI tsc exit 0. Core tsc has six pre-existing errors, identical on `n
 PR title: `CLI: Use the declared TypeScript version for docgen checks`
 PR body: `issues/storybook-37377-pr-body.md`
 
+## 5. `fix/storybook-37355-eslint-plugin-package` — #37355
+
+The `eslintPlugin` automigration found an ESLint config above the current
+package but installed `eslint-plugin-storybook` into the current package's
+`package.json`. The root config then failed with `ERR_MODULE_NOT_FOUND`.
+
+Fix: resolve the nearest `package.json` to the discovered config file and pass
+it as `packageJsonInfo` to `addDependencies`, following the existing idiom at
+`util.ts:574`. Falls back to `primaryPackageJson` when none is found. No other
+fix or core helper changed. Full record: `issues/storybook-37355.md`.
+
+Gates: run test red (no `packageJsonInfo` in the call) → green; 4/4 after.
+Automigrate + core eslintPlugin 799/799; fmt, lint, CLI tsc exit 0.
+
+PR title: `CLI: Install the ESLint plugin beside its config`
+PR body: `issues/storybook-37355-pr-body.md`
+
 ## Publishing (owner gate)
 
 Fork `stussysenik/storybook` and the `fork` remote now exist (added outside this
-pass). Publishing each remaining branch still needs an explicit owner yes:
+pass). Branch 1 was pushed to the fork; branches 2, 3 and 5 remain local.
+Publishing each remaining branch still needs an explicit owner yes:
 
 ```bash
 git checkout <branch>
@@ -92,9 +112,11 @@ gh pr create --repo storybookjs/storybook --base next \
   --body-file /Users/s3nik/Desktop/open-source/issues/<body-file>
 ```
 
-PR #37487's Danger check currently fails only on the `bug` and `qa:skip` labels,
-which contributors cannot apply; Danger JS, agentscan, Greptile, get-branch and
-get-parameters pass. All drafted bodies use the `#### Manual testing` heading the
-template requires.
+PR #37487's Danger check fails only on the `bug` and `qa:skip` labels, which
+contributors cannot apply; Danger JS, agentscan, Greptile, get-branch and
+get-parameters pass. PR #37488's Danger check likewise fails on labels while
+Danger JS, agentscan, get-branch and get-parameters pass and Greptile is pending.
+All drafted bodies use the `#### Manual testing` heading the template requires.
 
-This pass made no fork, push, PR, or issue comment. It did not touch PR #37487.
+This pass made no fork, push, PR, or issue comment. It did not touch PRs #37487
+or #37488.

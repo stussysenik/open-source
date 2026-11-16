@@ -1,0 +1,53 @@
+Closes #37355
+
+## What I did
+
+The `eslintPlugin` automigration can discover an ESLint config above the
+package the upgrade started in: `findEslintFile` deliberately walks up to the
+project root. The config file was edited to import `eslint-plugin-storybook`,
+but the dependency was added with no `packageJsonInfo`, so it landed in the
+current package's `package.json`. In the repro, the root config imported a
+package declared only in `<root>/storybook/package.json`, and loading the root
+config failed with `ERR_MODULE_NOT_FOUND`.
+
+`run` now resolves the nearest `package.json` to the discovered config file and
+passes it as `packageJsonInfo` to `addDependencies`. This is the same idiom
+already used in the upgrade path at `util.ts:574`. When no `package.json` is
+found, it falls back to the primary one, so behavior is unchanged at the edge.
+No other automigration or core helper changed.
+
+AI assistance: Claude (via OpenCode) wrote the fix and regression test; a human
+reviewed the diff and gates.
+
+## Checklist for Contributors
+
+### Testing
+
+- [x] unit tests
+
+Red first: the new assertion expected `packageJsonInfo.packageJsonPath` to be
+the root `package.json` and received an options object with only `skipInstall`
+and `type` (3 pass / 1 fail).
+
+`yarn test code/lib/cli-storybook/src/automigrate code/core/src/cli/eslintPlugin.test.ts` —
+799 passed / 39 files.
+`yarn fmt:check`, `yarn lint`, `tsc --noEmit -p code/lib/cli-storybook/tsconfig.json` — exit 0.
+
+#### Manual testing
+
+1. In a monorepo, run the upgrade from a nested package whose nearest ESLint
+   config lives in the repository root, using this PR's CLI build.
+2. Confirm `eslint-plugin-storybook` is added to the root `package.json`, not
+   to the nested package's `package.json`.
+3. From the repository root, run `node -e "import('./eslint.config.mjs')"` and
+   confirm the config loads without `ERR_MODULE_NOT_FOUND`.
+4. In a single-package project, confirm the plugin is still added to the
+   project's own `package.json` and the config is still updated.
+
+### Documentation
+
+- [ ] Add or update documentation reflecting your changes
+- [ ] If you are deprecating/removing a feature, make sure to update MIGRATION.MD
+
+No documentation change: the automigration's behavior is unchanged except that
+the dependency is declared where the config can resolve it.

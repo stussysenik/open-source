@@ -483,3 +483,7 @@ marking the old one superseded.
   the two maintainer-only label checks (`bug` via bot, `qa:skip` via human).
   Owner acts on both #37487 and #37488: respond within 3 days, prompt a
   maintainer for the labels, reply to human review.
+  Concurrent owner-authored files appeared in the tree during this pass
+  (`issues/storybook-37355.md`, `issues/storybook-37355-pr-body.md` and an updated
+  branch map adding `fix/storybook-37355-eslint-plugin-package`). Committed
+  untouched; not written or acted on by this PR-lead pass.
