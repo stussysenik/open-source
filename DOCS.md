@@ -146,7 +146,9 @@
   in main (`git.ts:625-674` honors the tracking remote); #7490 blocked on an
   upstream xterm release; #6701/#6700/#6699 blocked on unmerged #6697;
   #7908/#3490/#7926/#8248 await reporter info. #6697 is still open unmerged.
-- Open Design #9481 is untouched and unpublished.
+- Open Design #9481: PR1 prepared for owner review — branch
+  `fix/design-files-tab-close-pr1` at `fdc80b8` (one commit, 7 files, +131/−24)
+  and draft body `issues/open-design-9481-pr-body.md`. Not pushed, no PR.
 - Open Design #9481: all four asks implemented on `fix/design-files-tab-close`
   in three commits — `fdc80b8` closable+persisted, `cbc073f` capped list rows,
   `ecd30e5` deferred loading and folder exclusion. Final gates green: 391 web

@@ -44,6 +44,7 @@ fork. Publishing stays an owner gate.
 | [#37377](https://github.com/storybookjs/storybook/issues/37377) | [storybook-37377-pr-body.md](storybook-37377-pr-body.md) | [#37488](https://github.com/storybookjs/storybook/pull/37488) |
 | [#37381](https://github.com/storybookjs/storybook/issues/37381) | [storybook-37381-pr-body.md](storybook-37381-pr-body.md) | [#37487](https://github.com/storybookjs/storybook/pull/37487) |
 | [#3251](https://github.com/software-mansion/TypeGPU/issues/3251) | [typegpu-3251-pr-body.md](typegpu-3251-pr-body.md) | local only — [packet](typegpu-3251-pr.md) |
+| [#9481](https://github.com/nexu-io/open-design/issues/9481) | [open-design-9481-pr-body.md](open-design-9481-pr-body.md) | local only — branch `fix/design-files-tab-close-pr1`, one commit `fdc80b8`, not pushed |
 
 Status values: `triaged`, `ready for code`, `local commit`, `in progress`,
 `PR open`, `blocked`, `merged`, `closed not merged`.

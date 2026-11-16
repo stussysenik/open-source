@@ -673,3 +673,9 @@ marking the old one superseded.
   `schemasEqual` helper was moved verbatim, not deleted. Created fork
   `stussysenik/TypeGPU`, pushed the branch, opened PR #3389, enabled maintainer
   edits, requested zero reviewers, verified state on GitHub. No issue comment.
+- 2026-11-17 — Split the closability slice of Open Design #9481 into a
+  squash-ready PR1: branch `fix/design-files-tab-close-pr1` at `fdc80b8`
+  (one commit, 7 files, +131/−24) and draft body
+  `issues/open-design-9481-pr-body.md`. Perf and exclusion commits stay local;
+  `ecd30e5` still needs the exclude-button CSS and a read-suppression note.
+  No fork, push, PR or issue comment. Record: `issues/open-design-9481.md`.
