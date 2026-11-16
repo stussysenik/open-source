@@ -15,3 +15,6 @@ outranks harness defaults.
 - One clone per fork. Worktree only for a second in-flight PR in the same fork.
 - `notes/` is owner-written markdown. Never edit, rewrite, or migrate it; ask first.
 - Commits: `type(scope): three lowercase words`.
+- This repo is shared with concurrent agents. Stage by explicit path, never
+  `git add -A` or `git add .`. Read `git status` first; other tracks' files stay
+  on disk, unstaged and unowned by this change. One track per commit.

@@ -620,3 +620,4 @@ marking the old one superseded.
   3150 tests, types/style/circular-deps exit 0. Committed `bbb70ba` on
   `fix/array-type-mismatch`; body and packet drafted. No fork, push, PR or
   issue comment.
+- 2026-11-16 — Stage only by explicit path in this shared repo; other tracks stay unstaged. Rule in `AGENTS.md`.
