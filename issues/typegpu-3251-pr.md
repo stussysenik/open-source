@@ -6,8 +6,8 @@ request. Body: `issues/typegpu-3251-pr-body.md`. Standard:
 PR: https://github.com/software-mansion/TypeGPU/pull/3389
 
 Clone: `~/Desktop/typegpu`. Branch: `fix/array-type-mismatch` off clean `main`
-`4faaec9`. Commit: `5286e6a fix: throw on incompatible array types`.
-Four files, +430/−119. Fork `stussysenik/TypeGPU` created, branch pushed, PR
+`4faaec9`. Commit: `2a6d0e4 fix: throw on incompatible array types`.
+Four files, +433/−119. Fork `stussysenik/TypeGPU` created, branch pushed, PR
 #3389 opened, maintainer edits enabled, zero reviewers requested. Verified on
 GitHub: title, head/base, first line `Fixes #3251`, body. No issue comment.
 
@@ -20,12 +20,13 @@ Title: `fix: Throw on incompatible array types`
 | new tests on pristine main | 7 fail / 5 pass (exit 1) |
 | new tests with fix | 12/12 pass (exit 0) |
 | full typegpu unit suite | 211 files, 3154 passed |
+| full suite against built packages (`TEST_BUILT=1`) | 170 files, 2655 passed |
 | `pnpm --filter typegpu run test:types` | exit 0 |
 | `pnpm test:style` | exit 0 |
 | `pnpm test:circular-deps` | exit 0 |
 
 Abstract-cast handling from #3307 is intact. The #2521 struct-array case is
-covered by a test. Browser and built-package projects were not run.
+covered by a test. Only the browser project was not run.
 
 ## How to verify this fix — full guide
 
@@ -34,7 +35,7 @@ covered by a test. Browser and built-package projects were not run.
 ```bash
 cd ~/Desktop/typegpu
 pnpm install --frozen-lockfile     # already done; deps are installed
-git switch fix/array-type-mismatch # commit 5286e6a, off main 4faaec9
+git switch fix/array-type-mismatch # commit 2a6d0e4, off main 4faaec9
 ```
 
 ### Reproduce the bug on pristine source (red proof)
@@ -109,9 +110,10 @@ from iwoplaza, cieplypolar or reczkok. There is no CLA check in this repo.
 
 ### Deliberately not run
 
-- Browser and built-package test projects: separate workflows, and no WebGPU
-  runtime is available here. Resolution-time evidence only.
+- Browser project: needs a WebGPU runtime, which is not available here.
+  Resolution-time evidence only.
 - Live WebGPU shader execution: not needed to prove a type error is raised.
+- The built-package suite was run locally; `test-built-unit.yml` repeats it in CI.
 
 ### If a maintainer asks for a change
 
@@ -175,4 +177,4 @@ requested at opening, by owner decision; bots do not approve.
   nested-literal gap and reverted because it broke comptime; the gap is named.
   Diagnostics pinned with inline snapshots, scope note reframed to effects,
   reviewer request moved to the GitHub reviewer field. Final: 12/12, 3154,
-  types/style/circular-deps exit 0, commit `5286e6a`, 4 files +430/−119.
+  types/style/circular-deps exit 0, commit `2a6d0e4`, 4 files +433/−119.

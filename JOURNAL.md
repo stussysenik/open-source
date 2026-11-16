@@ -683,3 +683,10 @@ marking the old one superseded.
   (`Problem`, `Fix`, `Changes`, `Tests`, `Still open`) instead of bare labels,
   matching the dominant merged shape in #3317/#3275/#3322. Edited the live PR
   body and verified the headings on GitHub. Still short, AI line kept.
+- 2026-11-17 — Ran the built-package suite on the #3251 fix instead of leaving
+  it unverified. It caught a test bug: built `d` mixed with source
+  `getBestConversion` fails `isWgslArray` because `$internal` is per-module.
+  Imported `d` from source for the direct conversion tests, matching
+  `tests/internal/getBestConversion.test.ts`. Built suite 170 files / 2655
+  passed, source 211 / 3154, style/types/circular exit 0. Amended to `2a6d0e4`,
+  force-pushed, updated PR #3389. Browser project still not run; it needs WebGPU.

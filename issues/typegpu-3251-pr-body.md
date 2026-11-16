@@ -16,7 +16,7 @@ It now throws a `WgslTypeError` naming both types, per the maintainer's decision
 
 ## Tests
 
-12 new. Red on main (7 fail / 5 pass), green with fix (12/12). Full unit suite 211 files / 3154 tests; types, style and circular-deps clean. Not run: browser and built-package projects.
+12 new. Red on main (7 fail / 5 pass), green with fix (12/12). Full unit suite 211 files / 3154 tests in source mode and 170 files / 2655 against built packages; types, style and circular-deps clean. Not run: browser project.
 
 ## Still open
 

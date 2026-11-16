@@ -5,7 +5,7 @@ PR: https://github.com/software-mansion/TypeGPU/pull/3389
 Issue: https://github.com/software-mansion/TypeGPU/issues/3251
 Related: https://github.com/software-mansion/TypeGPU/issues/2521 (`fix: Array casts`, still open)
 Repo: `software-mansion/TypeGPU`. Base branch: `main` `4faaec9`. Clone
-`~/Desktop/typegpu`, branch `fix/array-type-mismatch`, commit `5286e6a`.
+`~/Desktop/typegpu`, branch `fix/array-type-mismatch`, commit `2a6d0e4`.
 Fork `stussysenik/TypeGPU`, branch pushed, PR #3389 open. No reviewer requested,
 by owner decision. "Allow edits from maintainers" enabled. No issue comment.
 Body: `issues/typegpu-3251-pr-body.md`. Packet: `issues/typegpu-3251-pr.md`.
@@ -170,3 +170,11 @@ each is a gate for our version:
 - 2026-11-17 — Owner corrected the body shape: added `## Problem`, `## Fix`,
   `## Changes`, `## Tests`, `## Still open` headings. Edited the live PR and
   verified them on GitHub; body stays short and keeps the AI line.
+- 2026-11-17 — Ran the built-package suite locally after the owner asked whether
+  skipping it was safe. It caught a real test bug: the two direct conversion
+  tests mixed built `d` with source `getBestConversion`, and `$internal` is a
+  per-module symbol, so `isWgslArray` returned false. Fixed by importing `d`
+  from `src/index.js` for those tests, matching
+  `tests/internal/getBestConversion.test.ts`. Built suite now 170 files / 2655
+  passed; source suite 211 / 3154. Commit amended to `2a6d0e4`, force-pushed,
+  PR body updated to say only the browser project was not run.
