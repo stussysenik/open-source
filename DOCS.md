@@ -28,11 +28,27 @@
 - Forecast from history: most likely a silent wait then maintainer squash-merge
   (#9815, #9822 merged recently); possible one small change request; possible
   no human review at all. No SLA. Do not babysit it.
+- Cred strategy (2026-11-16): ship the two code-ready PRs before starting a new
+  build. Upstream says small PRs get reviewed in hours; #9683 has the strongest
+  signal but is a six-to-eight-file build and a bad vehicle for fast cred. Treat
+  it as a deliberate separate bet. Contributors cannot close issues — a merged
+  PR with "Fixes #n" does that.
+- Next-target research (2026-11-16), ranked: (1) #9683 — Kitenite wrote an
+  explicit "whoever picks this up" brief, no open PR, core desktop; heavy
+  (process-tree guards, cross-platform, live repro not yet done); (2) #9608 —
+  Kitenite said "I'm down for this", but it is a feature needing an approach.
+- Rejected from the Kitenite-commented set: #6004 root cause 1 already merged
+  in #6006; #5767 reverted in #5837; #4827 fixed in #4832; #2516 already fixed
+  in main (`git.ts:625-674` honors the tracking remote); #7490 blocked on an
+  upstream xterm release; #6701/#6700/#6699 blocked on unmerged #6697;
+  #7908/#3490/#7926/#8248 await reporter info. #6697 is still open unmerged.
 - Open Design #9481 is untouched and unpublished.
-- Open Design #9481 fix is committed as `fdc80b8` on
-  `fix/design-files-tab-close` in `~/Desktop/open-design`. Red tests, full
-  suites, both typechecks, production build and real-app screenshots all pass.
-  No fork, push or PR. See `issues/open-design-9481.md` and `ADR-002`.
+- Open Design #9481: branch `fix/design-files-tab-close` now has `fdc80b8`
+  (closable + persisted) and `cbc073f` (caps the file rows that caused the
+  freeze). Full four-ask plan in `issues/open-design-9481.md`. B2 (defer auto
+  load) and C (folder exclusion) remain. Maintainer precedent in
+  `docs/research/2026-11-16-open-design-maintainer-precedent.md`. No fork, push
+  or PR.
 - No fork or PR for open-design yet: publishing stays an owner gate. The owner
   writes the PR message.
 - Re-verified 2026-11-16 on `fix/sidebar-pinned`: targeted shortcut test 1 pass,

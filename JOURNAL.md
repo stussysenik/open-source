@@ -155,6 +155,14 @@ marking the old one superseded.
   fetch consults the flag. Verdict: dismissability fixed, freeze not fixed.
   Findings in `docs/research/2026-11-16-9481-technical-trace.md`. The PR body
   must state the reduced scope plainly or a maintainer can reject it.
+- Found the freeze root cause and shipped slice B1 as `cbc073f`: #6513 capped
+  page/image grids at 48 but `DesignFilesPanel.tsx:1900` rendered every plain
+  row. Generalized the cap and sentinel to plain rows, folders and live
+  artifacts. Red first (`expected 500 to be 48`), then 230 affected tests pass,
+  web typecheck and `pnpm guard` exit 0. Real app with 500 seeded `.txt` files
+  shows 48 rows, a reveal sentinel and a tab count of 500. Wrote the full
+  four-ask plan with a mindmap into `issues/open-design-9481.md`; B2 (defer
+  automatic loading) and C (folder exclusion) remain as isolated slices.
 - Rechecked the owner's hypothesis with the fix temporarily de-applied. With a
   real project and workspace present: collapsing the Projects **section** header
   unmounts Pinned (bug), but collapsing only the Demo Project row leaves Pinned
@@ -214,3 +222,27 @@ marking the old one superseded.
   after five days with bot-only reviews, #9271 sat 14 days with a bot comment.
   Check point 2026-11-23; one owner ping then, no polling before. Forecast and
   rule recorded in `DOCS.md` Active.
+- Researched follow-up targets using the Kitenite-comment signal. #9683 is the
+  only one with an explicit pickup brief and no open PR, but it is a heavy
+  process-tree/cross-platform change. #9608 has a founder "I'm down for this" but
+  is a feature. Twelve other candidates were rejected as already fixed, blocked
+  on unmerged code, or awaiting reporter logs. Shortlist in `DOCS.md` Active.
+- Mapped #9683 against the local clone. Six to eight files: `port-manager.ts`
+  guard and scan, `tree-kill.ts`, the ports router, ACP spawn and session PID
+  registration, the shared agent list, and the existing killPort tests. Owner
+  asked for an effort/can-do answer; scope and risks recorded in
+  `issues/paradev-9683.md`. No branch, push or PR.
+- Owner wants cred from closing issues. My call: merged PRs create cred, and
+  upstream says small PRs get reviewed in hours. #9683 has the strongest signal
+  but is a six-to-eight-file build, so it is the wrong vehicle for fast cred.
+  Ship the two ready PRs first; treat #9683 as a separate deliberate bet.
+  Recorded in `DOCS.md` Active.
+- 2026-11-16 — Read-only maintainer-precedent research for #9481. Wrote
+  `docs/research/2026-11-16-open-design-maintainer-precedent.md` from primary
+  GitHub data only (issue, 13 precedent issues/PRs, review comments, local
+  CONTRIBUTING.md/AGENTS.md/review guide/PR template). Key finding:
+  maintainer splits closability from the large-list freeze (#9481 comment),
+  and partial PRs are merged with the parent issue left open (#703, #6513),
+  but an outside tab-strip PR was closed for an internal rework (#7208).
+  Verdict: partial fix passes only if reframed as partial with #9481 open.
+  No PR, issue comment, fork, push, or source edit.

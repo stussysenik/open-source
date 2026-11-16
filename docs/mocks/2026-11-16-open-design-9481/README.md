@@ -25,6 +25,15 @@ Date: 2026-11-16. Method: real app, not a mock.
 - No new console error appeared on the project route. A 400 on an earlier
   onboarding request is unrelated to this change.
 
+## Large-list check (slice B1)
+
+- Seeded 500 `.txt` files into the throwaway `local-visual-check` project.
+- `real-500-rows.png` — the Text tab shows count 500 while only 48 rows render,
+  with an invisible end-of-grid sentinel. Before `cbc073f` the same input
+  rendered all 500 rows.
+- DOM check in the running app: `rows: 48`, `sentinel: true`, `tabs: ["Text500"]`.
+
 ## Verdict
 
 1 PASS — close, reopen, and reload persistence observed in the running app.
+1 PASS — 500-file list renders 48 rows with a reveal sentinel in the real app.
