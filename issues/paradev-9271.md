@@ -120,6 +120,8 @@ in R1 before widening the diff.
 - 2026-11-16 — Re-verified on branch `fix/sidebar-pinned`: targeted shortcut
   test 1 pass / 0 fail, `bun run lint` exit 0, `bun run typecheck` 42/42.
   Paradev work stays in `~/Desktop/paradev`, separate from open-design.
+- 2026-11-16 — `bun run build` exit 0: 2/2 tasks, arm64 DMG and zip produced
+  in `apps/desktop/release/`. Ad-hoc signing, no notarization attempted.
 
 ## Visual verification
 

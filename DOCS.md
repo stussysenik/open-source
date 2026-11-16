@@ -2,16 +2,30 @@
 
 ## Active
 
-- Paradev #9271 is complete (fix, gates, screenshots) on branch
-  `fix/sidebar-pinned` at `240aca093`. Re-verified 2026-11-16: targeted test
-  green, lint exit 0, typecheck 42/42. No PR open. Awaits the owner's PR
-  authorization and message.
+- LIVE: Paradev PR #9821 reopened 2026-11-16 on the owner's `let's reopen it`.
+  State only; body untouched. Fix is `240aca093` on local `fix/sidebar-pinned`;
+  PR head is fork `main`. Gates re-verified: targeted 12 pass, lint 0,
+  typecheck 42/42, sidebar 218/218. Before/after images attached.
+- Owner's next three acts, in order: (1) swap "One concern, three files" for
+  the upstream CLA item, unticked, (2) "Fix for #9271" → "Fixes #9271",
+  (3) post the CLA comment `I have read the CLA Document and I hereby sign the
+  CLA`. "Allow edits from maintainers" verified `true` on reopen. CLA
+  Assistant is the only gating check; CodeRabbit and cubic are advisory.
+- Resume options: (1) finish the three acts, watch CLA go green — recommended;
+  (2) respond to review feedback on fork `main` after a fresh explicit yes;
+  (3) close again. If closed, log the reason; no reopen without new evidence.
+- Follow-up commits must land on fork `main`, not `fix/sidebar-pinned`.
+  `docs/paradev-conventions.md` holds the full follow-up loop.
+- Still pending: the quoted ULTIMATE.md priority-stack diff awaits `yes
+  ultimate`. Open Design #9481 is untouched and unpublished.
 - Open Design #9481 fix is committed as `fdc80b8` on
   `fix/design-files-tab-close` in `~/Desktop/open-design`. Red tests, full
   suites, both typechecks, production build and real-app screenshots all pass.
   No fork, push or PR. See `issues/open-design-9481.md` and `ADR-002`.
 - No fork or PR for open-design yet: publishing stays an owner gate. The owner
   writes the PR message.
+- Re-verified 2026-11-16 on `fix/sidebar-pinned`: targeted shortcut test 1 pass,
+  lint exit 0, typecheck 42/42, desktop build 2/2 (arm64 DMG and zip).
 - Onlook dropped: dormant since 2026-07-22, retired docs. See `ADR-001`.
 - One clone per repo, one branch per change: `docs/structure.md` lists the map.
   No worktree is open.

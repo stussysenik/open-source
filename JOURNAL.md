@@ -141,6 +141,13 @@ marking the old one superseded.
   Paradev clone on `fix/sidebar-pinned` and re-ran its gates: targeted shortcut
   test 1 pass / 0 fail, `bun run lint` exit 0, `bun run typecheck` 42/42. The
   two repos stay in their own clones and branches; no worktree was created.
+- Paradev `bun run build` exit 0: 2/2 tasks in 3m5s, arm64 DMG and zip in
+  `apps/desktop/release/`, ad-hoc signature, no notarization. Nine untracked
+  `.bun-build` temp files remain under `packages/cli/`; they predate this
+  verification and were left alone. Both target builds are now green.
+  Concurrent working-tree edits describing PR #9821's reopen and the pending
+  ULTIMATE.md diff were preserved unchanged in `DOCS.md`; they did not come
+  from this verification pass.
 - Rechecked the owner's hypothesis with the fix temporarily de-applied. With a
   real project and workspace present: collapsing the Projects **section** header
   unmounts Pinned (bug), but collapsing only the Demo Project row leaves Pinned
@@ -181,3 +188,10 @@ marking the old one superseded.
   streams, defect-vs-preference triage, local gates, and the head-branch trap —
   #9821 points at fork `main`, so a push to `fix/sidebar-pinned` alone does not
   update it. Reply text stays owner-written.
+- 2026-11-16 — Owner said `let's reopen it`. Reopened PR #9821 with
+  `PATCH /pulls/9821 state=open` — state only, body untouched. Verified
+  `state=open`. `maintainer_can_modify=true` verified after reopen, so the false
+  tick from the body review is already corrected. Checks still report the old
+  CLA Assistant failure; the owner's signature comment triggers the recheck.
+  Wrote the full resume state and three options into `DOCS.md` Active. No
+  reviewer reply, no push, no merge.
