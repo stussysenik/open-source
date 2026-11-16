@@ -5,8 +5,8 @@ yes and the owner writes the final PR message. Draft body:
 `issues/typegpu-3251-pr-body.md`. Standard: `docs/typegpu-pr-conventions.md`.
 
 Clone: `~/Desktop/typegpu`. Branch: `fix/array-type-mismatch` off clean `main`
-`4faaec9`. Commit: `bbb70ba fix: throw on incompatible array types`.
-Four files, +319/−119. No fork, remote change, push, PR or issue comment.
+`4faaec9`. Commit: `9875810 fix: throw on incompatible array types`.
+Four files, +336/−119. No fork, remote change, push, PR or issue comment.
 
 Title: `fix: Throw on incompatible array types`
 
@@ -14,9 +14,9 @@ Title: `fix: Throw on incompatible array types`
 
 | Gate | Result |
 |---|---|
-| new tests on pristine main | 5 fail / 3 pass (exit 1) |
-| new tests with fix | 9/9 pass (exit 0) |
-| full typegpu unit suite | 211 files, 3150 passed |
+| new tests on pristine main | 7 fail / 4 pass (exit 1) |
+| new tests with fix | 11/11 pass (exit 0) |
+| full typegpu unit suite | 211 files, 3153 passed |
 | `pnpm --filter typegpu run test:types` | exit 0 |
 | `pnpm test:style` | exit 0 |
 | `pnpm test:circular-deps` | exit 0 |
@@ -31,7 +31,7 @@ covered by a test. Browser and built-package projects were not run.
 ```bash
 cd ~/Desktop/typegpu
 pnpm install --frozen-lockfile     # already done; deps are installed
-git switch fix/array-type-mismatch # commit bbb70ba, off main 4faaec9
+git switch fix/array-type-mismatch # commit 9875810, off main 4faaec9
 ```
 
 ### Reproduce the bug on pristine source (red proof)
@@ -43,20 +43,23 @@ tests fail because of the bug, not because the tests are wrong.
 cp packages/typegpu/src/tgsl/conversion.ts /tmp/fix-conversion.ts
 cp packages/typegpu/src/data/schemasEqual.ts /tmp/fix-schemasEqual.ts
 cp packages/typegpu/src/data/schemasEqualCore.ts /tmp/fix-schemasEqualCore.ts
-git checkout -- packages/typegpu/src/tgsl/conversion.ts \
-  packages/typegpu/src/data/schemasEqual.ts
+git show main:packages/typegpu/src/tgsl/conversion.ts \
+  > packages/typegpu/src/tgsl/conversion.ts
+git show main:packages/typegpu/src/data/schemasEqual.ts \
+  > packages/typegpu/src/data/schemasEqual.ts
 rm packages/typegpu/src/data/schemasEqualCore.ts
 pnpm vitest run --project='!browser' packages/typegpu/tests/arrayTypeMismatch.test.ts
-# expected: exit 1 — "Failed Tests 5", "5 failed | 3 passed (8)"
+# expected: exit 1 — "Failed Tests 7", "7 failed | 4 passed (11)"
 cp /tmp/fix-conversion.ts packages/typegpu/src/tgsl/conversion.ts
 cp /tmp/fix-schemasEqual.ts packages/typegpu/src/data/schemasEqual.ts
 cp /tmp/fix-schemasEqualCore.ts packages/typegpu/src/data/schemasEqualCore.ts
 ```
 
-The five failures are the mismatch cases: `expected [Function] to throw an
-error`. The three passes are controls that must pass on both sides.
+Use `git show main:`, not `git checkout --`: HEAD is the fix commit, so checkout
+restores the fixed file and the suite cannot even load. The seven failures are
+the mismatch cases; the four passes are controls that must pass on both sides.
 
-### The nine-case matrix
+### The eleven-case matrix
 
 | Case | Input | Expected | Guards |
 |---|---|---|---|
@@ -69,6 +72,8 @@ error`. The three passes are controls that must pass on both sides.
 | 7 | `let arr=[1,2,3]; arr=[4,5]` | throw `arrayOf(i32, 2)` → `arrayOf(i32, 3)` | fixed-target assignment found by Copilot |
 | 8 | `d.arrayOf(d.location(0, d.u32), 3)` where `d.arrayOf(d.u32, 3)` expected | accepted | decoration-insensitive comparison |
 | 9 | nested array literals with matching element schemas | accepted | comptime unification stays permissive |
+| 10 | direct `getBestConversion` on two separate `arrayOf(atomic(u32), 4)` | no throw, target is dest | separately created equal element schemas compare equal — final bot finding on #3323 |
+| 11 | direct `getBestConversion` from `arrayOf(u32, 3)` to `arrayOf(u32, 5)` | throw | conversion layer, independent of shader resolution |
 
 ### Every gate and what it proves
 
@@ -82,8 +87,8 @@ pnpm test:circular-deps
 
 | Gate | Expected | Proves |
 |---|---|---|
-| targeted | 9 passed | all nine cases, including the three bot-found regressions |
-| full typegpu unit | 211 files, 3150 passed | no regression in `abstractCast`, `comptime`, `getBestConversion` or other resolution paths |
+| targeted | 11 passed | all eleven cases, including the four bot-found regressions |
+| full typegpu unit | 211 files, 3153 passed | no regression in `abstractCast`, `comptime`, `getBestConversion` or other resolution paths |
 | `test:types` | exit 0 | public TypeScript surface unchanged |
 | `test:style` | exit 0 | oxlint `--max-warnings=0`, Prettier, oxfmt |
 | `test:circular-deps` | exit 0 | the module-cycle trap that both prior attempts hit; this check is inside CI's `build-and-test` |
@@ -152,3 +157,6 @@ Enable "Allow edits from maintainers" at creation. Verify the first line is
 - 2026-11-16 — Added the full verification guide: red-proof commands, nine-case
   matrix, five gates with what each proves, CI checks, named gaps, and the change
   path for reviewer feedback.
+- 2026-11-16 — Closed the last hole: two direct conversion tests, counts updated
+  to 11 targeted / 3153 full, and red-proof switched to `git show main:` so it
+  stays valid after the fix commit. Commit amended to `9875810`.

@@ -4,7 +4,7 @@ Status: fix local, gates green, PR unpublished. 2026-11-16.
 Issue: https://github.com/software-mansion/TypeGPU/issues/3251
 Related: https://github.com/software-mansion/TypeGPU/issues/2521 (`fix: Array casts`, still open)
 Repo: `software-mansion/TypeGPU`. Base branch: `main` `4faaec9`. Clone
-`~/Desktop/typegpu`, branch `fix/array-type-mismatch`, commit `bbb70ba`.
+`~/Desktop/typegpu`, branch `fix/array-type-mismatch`, commit `9875810`.
 No fork, push, PR or issue comment yet. Publishing stays an owner gate.
 Draft body: `issues/typegpu-3251-pr-body.md`. Packet: `issues/typegpu-3251-pr.md`.
 
@@ -138,13 +138,17 @@ each is a gate for our version:
 - 2026-11-16 — Opened this record. Mapped the two failed attempts and the
   maintainer's throw-not-convert decision from primary GitHub data. Standard
   source: `docs/typegpu-pr-conventions.md`. No remote state changed.
-- 2026-11-16 — Cloned `main` at `4faaec9`, installed deps, added nine tests.
-  Red on pristine source: 5 mismatch cases fail, 4 controls pass. Adapted the
+- 2026-11-16 — Cloned `main` at `4faaec9`, installed deps, added eleven tests.
+  Red on pristine source: 7 mismatch cases fail, 4 controls pass. Adapted the
   #3323 approach to current main so #3307's `abstract-cast` stays intact.
-  Green: 9/9 targeted, 211 files / 3150 tests, types/style/circular-deps exit 0.
-  Commit `bbb70ba` on `fix/array-type-mismatch`. Body and packet drafted.
+  Green: 11/11 targeted, 211 files / 3153 tests, types/style/circular-deps exit 0.
+  Commit `9875810` on `fix/array-type-mismatch`. Body and packet drafted.
   No fork, push, PR or issue comment.
 - 2026-11-16 — Deepened the failure analysis into the six-link chain: undecided
   behavior at filing, five-round bot review churn, the hidden module-cycle trap,
   bots that cannot approve, the author's self-close, and the #2521/#3307
   confounders. Full verification guide lives in `issues/typegpu-3251-pr.md`.
+- 2026-11-16 — Closed the last test hole: added direct `getBestConversion`
+  checks for separately created atomic element schemas and for length mismatch.
+  Also corrected the red-proof command to use `git show main:` so it works after
+  the fix commit exists; `git checkout --` restores HEAD, not main.

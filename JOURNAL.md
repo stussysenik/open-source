@@ -624,4 +624,10 @@ marking the old one superseded.
   the six-link failure chain; the PR packet carries the full verification guide
   (red-proof commands, nine-case matrix, five gates, CI checks, gaps, change
   path). Docs only; no remote action.
-- 2026-11-16 — Added the one-page Storybook attack playbook; canonical details stay in `docs/storybook-pr-conventions.md`.
+- 2026-11-16 — Closed the last test hole on TypeGPU #3251. Added direct
+  `getBestConversion` checks for separately created atomic element schemas and
+  for length mismatch — the final finding from the bot reviews on #3323. Counts
+  are now red 7 fail / 4 pass, green 11/11, full suite 3153, style/types/circular
+  exit 0. Corrected the red-proof command to `git show main:` because
+  `git checkout --` restores HEAD after the fix commit. Amended to `9875810`,
+  4 files +336/−119. No remote action.

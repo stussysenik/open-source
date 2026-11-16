@@ -25,18 +25,20 @@ element by element.
 
 ## Tests
 
-- Red first: on unmodified `main` with only the new tests, the 5 mismatch cases
+- Red first: on unmodified `main` with only the new tests, the 7 mismatch cases
   fail with "expected [Function] to throw an error"; the 4 control cases pass.
 - `pnpm vitest run --project='!browser' packages/typegpu/tests/arrayTypeMismatch.test.ts`
-  — 9 passed.
-- `pnpm vitest run --project='!browser' packages/typegpu` — 211 files, 3150
+  — 11 passed.
+- `pnpm vitest run --project='!browser' packages/typegpu` — 211 files, 3153
   passed.
 - `pnpm --filter typegpu run test:types` — exit 0.
 - `pnpm test:style` — exit 0 (oxlint, Prettier, oxfmt).
 - `pnpm test:circular-deps` — exit 0.
 - Cases covered: both #3251 snippets, #2521 struct-array mismatch, element type
   and length mismatch, aliased array through an implicit pointer, fixed-target
-  assignment, `@location`-decorated elements, nested literals, matching types.
+  assignment, `@location`-decorated elements, nested literals, matching types,
+  and direct conversion checks for separately created atomic element schemas
+  and different lengths.
 
 Not run: browser and built-package test projects.
 
