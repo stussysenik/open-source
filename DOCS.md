@@ -54,6 +54,8 @@
   326 pass + 1 skip, build/knip/typecheck/lint PASS, fd repro +3 not +20.
   Body, live state and follow-up loop: `issues/argent-1971-pr.md`. Record:
   `issues/argent-1971.md`. No reviewer replies without a fresh owner yes.
+  Six fork-PR CI runs are `action_required` — maintainer must approve them;
+  same state on PR #2001. All PR-controlled gates are green locally.
 - LIVE: Paradev PR #9821 reopened 2026-11-16 on the owner's `let's reopen it`.
   State only; body untouched. Fix is `240aca093` on local `fix/sidebar-pinned`;
   PR head is fork `main`. Gates re-verified: targeted 12 pass, lint 0,
@@ -174,3 +176,4 @@
 - 2026-11-16 — Argent #1971: rebase onto #1299, re-run RED/GREEN and all gates. [x]
 - 2026-11-16 — Argent #1971: push fork branch, open PR #2002, verify cross-ref. [x]
 - 2026-11-16 — Watch PR #2002 CI and maintainer review; reply only with owner yes. [ ]
+- 2026-11-16 — Fork-PR CI runs need maintainer approval (6 `action_required`); report, cannot self-approve. [ ]

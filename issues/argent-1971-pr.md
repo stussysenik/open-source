@@ -21,6 +21,11 @@
 - No reviewer reply or issue comment without a fresh explicit owner yes.
 - Follow-up commits land on fork branch `fix/upload-stream-fd-leak`; the PR
   tracks that branch.
+- CI: six workflow runs (Lint, Dead Code, Unit Tests, Format, Lockfile, Repo
+  Hygiene) all completed `action_required` — GitHub holds fork-PR workflows
+  for maintainer approval. Same state on PR #2001 from this fork. Only a
+  maintainer can approve them; everything the PR can control was verified
+  locally and is green. CodeRabbit reported `skipped`.
 
 ## Paste-ready PR body
 

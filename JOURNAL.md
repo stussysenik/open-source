@@ -530,3 +530,11 @@ marking the old one superseded.
   reviewer reply or issue comment without a fresh owner yes. Records:
   `issues/argent-1971.md`, `issues/argent-1971-pr.md`,
   `issues/argent-1971.patch`; ledger and board updated.
+
+- 2026-11-16 — Follow-up on PR #2002: all six fork-PR workflow runs (Lint,
+  Dead Code, Unit Tests, Format, Lockfile, Repo Hygiene) completed
+  `action_required`, the GitHub approval gate for workflows from a fork.
+  PR #2001 from the same fork shows the same state, so this is normal repo
+  policy, not a failure of this change. CodeRabbit reported `skipped`. Only a
+  maintainer can approve the runs; every gate under PR control was verified
+  locally and is green. Updated `issues/argent-1971-pr.md` and `DOCS.md`.
