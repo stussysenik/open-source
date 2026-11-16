@@ -16,7 +16,9 @@ open-source/
     structure.md         this file
     decisions/           ADR-001, one decision per file
     reviews/             dated problem briefs before code
-    mocks/               full issue treatments, one folder per open issue
+    mocks/
+      README.md          index of all treatments
+      <date>-<repo>-<n>/ one folder per open issue
   issues/                one record per issue, Linear-style
     README.md            index and status legend
     paradev-9271.md      code ready, PR awaits owner

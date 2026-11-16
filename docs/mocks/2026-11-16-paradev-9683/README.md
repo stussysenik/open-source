@@ -74,6 +74,7 @@ Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
 - `README.md` — problem, cause, solution, verification, gaps
 - `scenarios.md` — four full scenarios with before/after results
 - `mock.html` — zero-setup browser replay of the four scenarios
+- `shot.png` — browser capture of the mock, rendered 2026-11-16
 
 ## Links
 

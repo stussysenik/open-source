@@ -2,6 +2,11 @@
 
 ## Active
 
+- Mock treatments complete: 13 folders under `docs/mocks/`, one per open issue.
+  Each has README (problem/cause/solution/verification/gaps), four full
+  scenarios, a self-contained before/after `mock.html`, and a captured
+  `shot.png`. Browser-verified 13/13, 4 scenarios each, clean console.
+  Folder contract in `docs/structure.md`. No target-repo change or publishing.
 - LIVE: Storybook PR #37488 `CLI: Use the declared TypeScript version for
   docgen checks` opened 2026-11-16 on
   `stussysenik:fix/storybook-37377-ts-declared-version` → `next`. Closes
@@ -177,6 +182,9 @@
 - 2026-11-16 — Argent #1969: choose over #1968/#1970 on merge odds and value. [x]
 - 2026-11-16 — Argent #1969: RED test, bounded readCapped fix, all gates green. [x]
 - 2026-11-16 — Argent #1969: fork, push, open PR #2001, verify cross-ref. [x]
+- 2026-11-16 — Full mock treatment per open issue: 13 folders, 4 scenarios each, README with problem/cause/solution/gaps. [x]
+- 2026-11-16 — Browser-verify every mock (13/13, clean console) and capture shot.png in the default state. [x]
+- 2026-11-16 — Document the mock folder contract in docs/structure.md and README.md. [x]
 - 2026-11-16 — Argent #1971: re-check no competing PR on current main. [x]
 - 2026-11-16 — Argent #1971: rebase onto #1299, re-run RED/GREEN and all gates. [x]
 - 2026-11-16 — Argent #1971: push fork branch, open PR #2002, verify cross-ref. [x]

@@ -102,5 +102,5 @@ restored; 1046 pass across `automigrate` + `js-package-manager` / 51 files.
 - Check status: Danger JS, agentscan and Greptile pending; get-branch and
   get-parameters pass; CircleCI skips fork PRs; CLA Assistant was gating
   earlier.
-- No live upgrade run on the Gutenberg-style monorepo. Evidence is the two red
+- No live upgrade run on a matching monorepo is recorded. Evidence is the two red
   unit tests.

@@ -60,13 +60,14 @@ Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
 
 - Core `tsc --noEmit` reports 16 errors, all in untouched files. Invariant: none touch the changed files.
 - Check status: Danger JS, agentscan and Greptile pending; get-branch and get-parameters pass; CircleCI skips fork PRs; CLA Assistant was gating earlier.
-- No live upgrade run on the Gutenberg-style monorepo. Evidence is the two red tests.
+- No live upgrade run on a matching monorepo is recorded. Evidence is the two red tests.
 
 ## Folder
 
 - `README.md` — problem, cause, solution, verification, gaps
 - `scenarios.md` — four full scenarios with before/after results
 - `mock.html` — zero-setup browser replay of the four scenarios
+- `shot.png` — browser capture of the mock, rendered 2026-11-16
 
 ## Links
 

@@ -1,4 +1,4 @@
-# Argent task #1971 — failed upload leaks archive read stream fd
+# Argent issue #1971 — failed upload leaks archive read stream fd
 
 Treatment date: 2026-11-16 · Status: fix local, unsubmitted
 Canonical record: `issues/argent-1971.md` · PR packet: `issues/argent-1971-pr.md` · Issue: https://github.com/software-mansion/argent/issues/1971
@@ -12,7 +12,7 @@ destroys the stream. `uploadFile` then deletes the temp archive in `finally`,
 but the fd stays open on the deleted file. Reporter repro: 20 refused uploads
 took `/dev/fd` from 16 to 36.
 
-Argent task #1971 is an open `b:minor` bug. No open PR, no cross-reference, no
+Argent issue #1971 is an open `b:minor` bug. No open PR, no cross-reference, no
 assignee at selection. The repo is active; small PRs are reviewed in hours.
 
 ## Root cause
@@ -66,6 +66,7 @@ Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
 - `README.md` — problem, cause, solution, verification, gaps
 - `scenarios.md` — four full scenarios with before/after results
 - `mock.html` — zero-setup browser replay of the four scenarios
+- `shot.png` — browser capture of the mock, rendered 2026-11-16
 
 ## Links
 

@@ -1,4 +1,4 @@
-# Scenarios — Argent task #1971
+# Scenarios — Argent issue #1971
 
 Read top to bottom. Each scenario states its setup, the exact steps, what the
 unfixed build does, what the fixed build does, and the evidence that proves it.

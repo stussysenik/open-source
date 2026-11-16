@@ -556,3 +556,25 @@ marking the old one superseded.
   clean base. No push, no PR; draft body and named gaps in
   `issues/paradev-9288.md`. Relationship to #6698 documented: complementary,
   different files, no overlap.
+- Filled out the mock set into full issue treatments. Used
+  `docs/mocks/2026-11-16-paradev-9683/` as the verified exemplar and fanned out
+  the remaining 12 folders across five parallel agents, each restricted to its
+  own files. Every one of the 13 open issues now has a folder with `README.md`
+  (problem → root cause → solution → scenario table → verification → named
+  gaps → links), `scenarios.md` (four full setup/steps/before/after/evidence
+  scenarios), `mock.html` (self-contained 60/30/10 before/after replay) and
+  `shot.png` (captured render). The two folders that already existed — Paradev
+  #9271 and Open Design #9481 — were upgraded to the same shape; their ten
+  `real-*.png` files were left untouched and their existing evidence folded into
+  the new README. Corrected three template leaks: Paradev commit hashes and the
+  ACP gap note in the two Storybook folders, "Argent task" → "Argent issue" in
+  the two Argent folders, and an unsupported Gutenberg reference in Storybook
+  #37377. Documented the folder contract in `docs/structure.md` and `README.md`,
+  and added `docs/mocks/README.md` as the one-glance index of all 13.
+  Verified in a browser: 13/13 mocks open, 4 scenarios each, every before and
+  after verdict populated, zero `undefined`/`NaN`, clean console on all pages,
+  13 screenshots recaptured in the default before-fix state. Structural audit:
+  13 folders, 0 missing files or sections. No fork, push, PR, issue comment or
+  target-repo source change.
+- 2026-11-16 — Committed the mock treatments and their doc updates locally as
+  `docs(mocks): complete issue treatments`. No push, no PR.

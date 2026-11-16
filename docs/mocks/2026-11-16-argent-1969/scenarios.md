@@ -1,4 +1,4 @@
-# Scenarios — Argent task #1969
+# Scenarios — Argent issue #1969
 
 Read top to bottom. Each scenario states its setup, the exact steps, what the
 unfixed build does, what the fixed build does, and the evidence that proves it.
@@ -105,7 +105,7 @@ integrity check retained verbatim.
   upper bound only and cancels on overflow.
 - Directory bundles (`size: 0`) fall back to the 2 GiB ceiling, not a per-file
   declared size.
-- Contributors cannot close issues. Argent task #1969 closes when Argent PR
+- Contributors cannot close issues. Argent issue #1969 closes when Argent PR
   #2001 merges with `Fixes #1969`.
 - No named gaps beyond the environmental heap note: gates ran with
   `NODE_OPTIONS=--max-old-space-size=8192` because the default 4 GB heap OOMs on

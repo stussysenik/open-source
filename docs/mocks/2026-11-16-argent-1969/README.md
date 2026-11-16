@@ -1,4 +1,4 @@
-# Argent task #1969 — cache-path artifact buffers whole response
+# Argent issue #1969 — cache-path artifact buffers whole response
 
 Treatment date: 2026-11-16 · Status: fix published as Argent PR #2001, open, MERGEABLE
 Canonical record: `issues/argent-1969.md` · PR body: `issues/argent-1969-pr.md` · Issue: https://github.com/software-mansion/argent/issues/1969
@@ -12,7 +12,7 @@ check. The durable branch just above it already uses `readCapped`, which checks
 declare a small size and send a huge body; the cache path buffers all of it.
 Measured repro: a 300 MB body for `size: 1234` grew `arrayBuffers` by 456 MB.
 
-Argent task #1969 is an open `b:minor` bug filed by Diplomat/Opus 5.5. No
+Argent issue #1969 is an open `b:minor` bug filed by Diplomat/Opus 5.5. No
 competing PR existed at selection.
 
 ## Root cause
@@ -40,7 +40,7 @@ test file.
   no timing or `/dev/fd` counts.
 
 Published 2026-11-16 as Argent PR #2001 (open, MERGEABLE, maintainer edits on,
-issue cross-referenced). Contributors cannot close issues; Argent task #1969
+issue cross-referenced). Contributors cannot close issues; Argent issue #1969
 closes when Argent PR #2001 merges with `Fixes #1969`.
 
 ## Scenarios
@@ -64,13 +64,14 @@ Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
 ## Named gaps
 
 - None named beyond the environmental heap note.
-- Contributors cannot close issues. Argent task #1969 closes when Argent PR #2001 merges with `Fixes #1969`.
+- Contributors cannot close issues. Argent issue #1969 closes when Argent PR #2001 merges with `Fixes #1969`.
 
 ## Folder
 
 - `README.md` — problem, cause, solution, verification, gaps
 - `scenarios.md` — four full scenarios with before/after results
 - `mock.html` — zero-setup browser replay of the four scenarios
+- `shot.png` — browser capture of the mock, rendered 2026-11-16
 
 ## Links
 
