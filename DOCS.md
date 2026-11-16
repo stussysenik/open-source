@@ -2,6 +2,11 @@
 
 ## Active
 
+- Argent #1971: review-ready, unsubmitted PR packet at
+  `issues/argent-1971-pr.md`; patch at `issues/argent-1971.patch`. Local fix at
+  `e3f87c3` on `fix/upload-stream-fd-leak` in `~/Desktop/argent`; all gates
+  green, fd repro +20 → +2. No fork, push or PR without an owner yes in that
+  turn. Record: `issues/argent-1971.md`.
 - LIVE: Paradev PR #9821 reopened 2026-11-16 on the owner's `let's reopen it`.
   State only; body untouched. Fix is `240aca093` on local `fix/sidebar-pinned`;
   PR head is fork `main`. Gates re-verified: targeted 12 pass, lint 0,
@@ -28,6 +33,18 @@
 - Forecast from history: most likely a silent wait then maintainer squash-merge
   (#9815, #9822 merged recently); possible one small change request; possible
   no human review at all. No SLA. Do not babysit it.
+- Target map — read this before any number below:
+  - `Paradev issue #9271` → our fix → `Paradev PR #9821`, open, waiting.
+  - `Paradev issue #9683` → active target, root-cause investigation.
+  - `Paradev PR #9481` → Bruno-rose's, fixes #9462, green, unrelated to us.
+  - `open-design issue #9481` → our second track, local only, unpublished.
+  Always write repo + kind + number. A bare "#9481" is a defect.
+- Active target: Paradev issue #9683. Root cause confirmed in code; red tests
+  then fix implemented and committed at `b47c70fbc` on local branch
+  `fix/chat-port-agent-guard`. Gates green: port-scanner 112/112, chat-v3
+  100/100, typecheck 42/42, lint 0. Three files, 130 insertions. No push, no PR.
+  Live ACP repro and Windows verification remain named gaps. Record:
+  `issues/paradev-9683.md`.
 - Cred strategy (2026-11-16): ship the two code-ready PRs before starting a new
   build. Upstream says small PRs get reviewed in hours; #9683 has the strongest
   signal but is a six-to-eight-file build and a bad vehicle for fast cred. Treat
@@ -43,12 +60,16 @@
   upstream xterm release; #6701/#6700/#6699 blocked on unmerged #6697;
   #7908/#3490/#7926/#8248 await reporter info. #6697 is still open unmerged.
 - Open Design #9481 is untouched and unpublished.
-- Open Design #9481: branch `fix/design-files-tab-close` now has `fdc80b8`
-  (closable + persisted) and `cbc073f` (caps the file rows that caused the
-  freeze). Full four-ask plan in `issues/open-design-9481.md`. B2 (defer auto
-  load) and C (folder exclusion) remain. Maintainer precedent in
-  `docs/research/2026-11-16-open-design-maintainer-precedent.md`. No fork, push
-  or PR.
+- Open Design #9481: all four asks implemented on `fix/design-files-tab-close`
+  in three commits — `fdc80b8` closable+persisted, `cbc073f` capped list rows,
+  `ecd30e5` deferred loading and folder exclusion. Final gates green: 391 web
+  tests, 5 daemon tests, three typechecks, guard, i18n, web build. Real app
+  proved zero file reads while hidden, one on reopen, 48-of-500 rows, and
+  persisted folder exclusion. Full record in `issues/open-design-9481.md` and
+  `docs/mocks/2026-11-16-open-design-9481/`. No fork, push or PR.
+- Delivery split: upstream wants one concern per PR, so the three commits can
+  become three isolated PRs; none may say `Fixes #9481` until all asks are
+  accepted. Publishing needs the owner's explicit yes and message.
 - No fork or PR for open-design yet: publishing stays an owner gate. The owner
   writes the PR message.
 - Re-verified 2026-11-16 on `fix/sidebar-pinned`: targeted shortcut test 1 pass,
@@ -64,6 +85,8 @@
 ## Tasks
 
 - 2026-11-16 — Created repo and seeded docs. [x]
+- 2026-11-16 — Paradev #9683: confirm root cause before any fix. [ ]
+- 2026-11-16 — Paradev #9683: red test, smallest fix, gates, owner-gated PR. [ ]
 - 2026-11-16 — Pick first target issue. [superseded by the five steps below]
 - 2026-11-16 — Ship first PR with before/after screenshot. [superseded by the five steps below]
 - 2026-11-16 — Record merged commit and review outcome. [superseded by the five steps below]

@@ -1,0 +1,90 @@
+From e3f87c3af9590aaae2d08d13cf2e987318271d30 Mon Sep 17 00:00:00 2001
+From: senik <senik456@gmail.com>
+Date: Mon, 16 Nov 2026 20:03:31 +0100
+Subject: [PATCH] fix(tools-client): destroy upload stream
+
+---
+ .../argent-tools-client/src/file-inputs.ts    | 13 +++++++--
+ .../test/file-inputs.test.ts                  | 27 +++++++++++++++++++
+ 2 files changed, 38 insertions(+), 2 deletions(-)
+
+diff --git a/packages/argent-tools-client/src/file-inputs.ts b/packages/argent-tools-client/src/file-inputs.ts
+index d782b8b..629aeb6 100644
+--- a/packages/argent-tools-client/src/file-inputs.ts
++++ b/packages/argent-tools-client/src/file-inputs.ts
+@@ -302,6 +302,7 @@ async function uploadTar(
+   signal?: AbortSignal
+ ): Promise<string> {
+   const { size } = await stat(tarPath);
++  const stream = createReadStream(tarPath);
+   // `duplex: "half"` is required to stream a Node Readable request body via
+   // undici's fetch, but it isn't in the DOM RequestInit type.
+   const init: RequestInit & { duplex: "half" } = {
+@@ -310,11 +311,19 @@ async function uploadTar(
+       "content-type": "application/gzip",
+       ...(endpoint.token ? { Authorization: `Bearer ${endpoint.token}` } : {}),
+     },
+-    body: createReadStream(tarPath) as unknown as BodyInit,
++    body: stream as unknown as BodyInit,
+     duplex: "half",
+     signal,
+   };
+-  const res = await fetch(`${endpoint.url}/upload`, init);
++  let res: Response;
++  try {
++    res = await fetch(`${endpoint.url}/upload`, init);
++  } catch (err) {
++    // A refused connection never reads the body; release its fd before the
++    // caller deletes the archive.
++    stream.destroy();
++    throw err;
++  }
+   if (!res.ok) {
+     let text = "";
+     try {
+diff --git a/packages/argent-tools-client/test/file-inputs.test.ts b/packages/argent-tools-client/test/file-inputs.test.ts
+index fb3b609..f696404 100644
+--- a/packages/argent-tools-client/test/file-inputs.test.ts
++++ b/packages/argent-tools-client/test/file-inputs.test.ts
+@@ -1,4 +1,5 @@
+ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++import type { ReadStream } from "node:fs";
+ import * as fs from "node:fs/promises";
+ import * as os from "node:os";
+ import * as path from "node:path";
+@@ -266,6 +267,32 @@ describe("prepareFileInputs — tar-upload kind", () => {
+     ).rejects.toThrow(/failed/i);
+   });
+ 
++  it("destroys the archive stream when fetch refuses the connection before reading it", async () => {
++    const appDir = path.join(tmpDir, "MyApp.app");
++    await fs.mkdir(appDir);
++    await fs.writeFile(path.join(appDir, "Info.plist"), "<plist/>");
++
++    let body: ReadStream | undefined;
++    vi.stubGlobal(
++      "fetch",
++      vi.fn((_url: string, init: RequestInit) => {
++        body = init.body as unknown as ReadStream;
++        return Promise.reject(new Error("connect ECONNREFUSED 127.0.0.1:9"));
++      })
++    );
++
++    await expect(
++      prepareFileInputs(
++        specs,
++        { appPath: appDir },
++        { includeContent: true, uploadEndpoint: { url: "http://127.0.0.1:9", token: "" } }
++      )
++    ).rejects.toThrow(/ECONNREFUSED/);
++
++    // The archive is deleted in `finally`; its stream must not keep the fd open.
++    expect(body?.destroyed).toBe(true);
++  });
++
+   it("skips upload and sends a path-only wrapper when the path is not local", async () => {
+     // A path that exists only on the remote host (e.g. pre-uploaded to the VM).
+     const remotePath = path.join(tmpDir, "not", "on", "this", "machine", "MyApp.app");
+-- 
+2.50.1 (Apple Git-155)
+

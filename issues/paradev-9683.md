@@ -61,6 +61,65 @@ Required behavior from the brief:
   Windows. Cannot verify Windows on this Mac.
 - Executable matching is heuristic: renamed binaries and custom agents evade it.
 
+## Phase 1 — root cause (2026-11-16)
+
+Chain traced end to end, no source edited:
+
+1. `DashboardSidebarPortsChip.tsx:37-51` — `handleCloseAll` → `killPorts(ports)`.
+2. `usePortKillActions.ts:66-99` → `killPortTarget` → `ports.kill` mutation.
+3. `packages/host-service/src/trpc/router/ports/ports.ts:102-114` →
+   `portManager.killPort(input)`.
+4. `acpHarnesses.ts:91-99` — adapter-backed harnesses spawn
+   `process.execPath` with the adapter entry, and put the real agent path in
+   `[executableEnv]` (`CLAUDE_CODE_EXECUTABLE`, `CODEX_PATH`, `PI_ACP_PI_COMMAND`).
+5. `packages/chat-runtime/src/harness/acp/acpAdapter.ts:983` — `onSpawn` reports
+   `transport.pid`, which is the adapter process PID, not the agent's.
+6. `chatAgentBridge.ts:215-220` — that PID goes to `portManager.upsertSession()`.
+7. `port-manager.ts:677-693` — `roots` are the registered session PIDs; a
+   listener PID that is a descendant passes the root guard and the tree check,
+   then `killFn` tree-kills it. That ends the chat session.
+
+Affected harnesses are the adapter-backed ones: `claude-acp`, `codex-acp`,
+`pi-acp`. `gemini-acp` has no adapter — its transport PID is the agent itself.
+
+Live reproduction gap: the dev Electron app is not running; CDP on 9333 refused
+the connection. Claude and Codex CLIs are installed, so a live ACP repro is
+possible after restarting the app, but it needs a chat session plus a dev
+server. Kitenite also records the real desktop reproduction as unverified.
+
+Verdict: root cause is structurally confirmed in code. The live repro remains
+an evidence gap and is named as such.
+
+## Implementation (2026-11-16)
+
+- Commit `b47c70fbc` `fix(ports): protect agent listeners` on local branch
+  `fix/chat-port-agent-guard`, based on pristine `db5c02dd6`. No push, no PR.
+- `port-manager.ts`: sessions carry an optional `agentBinary`. Scanning drops
+  listeners whose process name matches that binary, so an agent-owned port is
+  never offered in "Close all ports". `killPort()` rechecks protection against
+  the live process tree so a stale UI entry cannot bypass the guard. Child dev
+  servers of the agent stay killable.
+- `chatAgentBridge.ts`: chat registrations pass the agent id as `agentBinary`.
+- Three files, 130 insertions, 4 deletions.
+
+### Red → green
+
+- Red first: "refuses an agent-owned listener but kills that agent's child
+  server" and "does not offer an agent-owned listener as a closeable port"
+  failed before the fix.
+- `bun test packages/port-scanner/src/port-manager.test.ts` — 50 pass, 0 fail.
+- `bun test packages/port-scanner` — 112 pass, 0 fail.
+- `bun test packages/host-service/src/chat-v3` — 100 pass, 0 fail.
+- `bun run typecheck` — 42/42 tasks. `bun run lint` — exit 0.
+
+### Limitations named in the PR
+
+- The live ACP reproduction is still unverified. The tests use a synthetic
+  adapter → agent → server tree.
+- Process-name matching is a fallback identity check. Renamed binaries and
+  custom agents can evade it; the PID must also be in the chat session tree.
+- Windows behavior was not verified on this Mac.
+
 ## Next step
 
 Attempt the live repro once in the dev desktop app: ACP chat session plus local

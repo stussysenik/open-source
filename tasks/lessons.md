@@ -11,3 +11,6 @@ Read at session start. Owner corrections land here, one dated line each.
   the real upstream checklist has four fixed items from
   `.github/pull_request_template.md`, and upstream only says "one change per PR".
   Corrected in `docs/paradev-conventions.md`.
+- 2026-11-16 — Two repos reuse #9481. The owner linked Paradev PR #9481 and I
+  read it as the open-design issue. Always qualify the repo and the kind
+  (issue or PR) before acting on a bare number.

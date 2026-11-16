@@ -33,7 +33,19 @@ Date: 2026-11-16. Method: real app, not a mock.
   rendered all 500 rows.
 - DOM check in the running app: `rows: 48`, `sentinel: true`, `tabs: ["Text500"]`.
 
+## Deferred load and folder exclusion
+
+- `real-deferred-load.png` — Design Files hidden after close. A fresh page load
+  in that state issued **zero** `GET /api/projects/local-visual-check/files`
+  requests; the tab appears in reopen form and no file panel renders. Clicking
+  it issued exactly one `/files` request and rendered 48 rows.
+- `real-excluded-folder.png` — the `assets` folder was excluded from the panel.
+  Its row and its file disappeared, the tab count dropped from 21 to 20, and
+  `GET /tabs` returned `excludedFolders: ["assets"]`.
+
 ## Verdict
 
 1 PASS — close, reopen, and reload persistence observed in the running app.
 1 PASS — 500-file list renders 48 rows with a reveal sentinel in the real app.
+1 PASS — hidden tab suppresses every file read until the user reopens it.
+1 PASS — folder exclusion hides the folder and persists per project.

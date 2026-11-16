@@ -108,10 +108,15 @@ mindmap
   Commit `cbc073f`: red test `expected 500 to be 48`, then 230 affected tests
   pass, web typecheck and `pnpm guard` exit 0. Real app with 500 seeded text
   files renders 48 rows plus sentinel while the tab count stays 500.
-- [ ] B2 — per-project setting to disable automatic file-list/preview loading,
-  with an explicit "load now" affordance; gate the first-mount fetch.
-- [ ] C — per-project folder exclusion, applied to both the Design Files
-  listing and the chat file-context builder.
+- [x] B2 — closing the Design Files tab persists a "do not scan" choice. All
+  `fetchProjectFiles` callers share one registry gate; reopening forces exactly
+  one fresh load. Commit `ecd30e5`: red provider test, 391 affected web tests
+  pass, real app with the tab hidden issued zero `/files` requests and one on
+  reopen.
+- [x] C — per-project `excludedFolders` on `ProjectTabsState`, persisted through
+  the daemon route, filtered in one place before the Design Files panel and the
+  chat prompt builders. Commit `ecd30e5`: red panel test, red daemon route test,
+  real app excluded a folder and persisted `excludedFolders: ["assets"]`.
 - [ ] For each slice: red test, smallest fix, affected suites, typecheck,
   `pnpm guard`, production build, real-app screenshot.
 - [ ] PR bodies name the slice and keep #9481 open; no `Fixes #9481` until all
@@ -125,3 +130,25 @@ mindmap
 - Ask 4 is last because it crosses daemon context building and needs its own
   red spec.
 - Publishing stays an owner gate. The owner writes every PR message.
+
+## Final state — 2026-11-16
+
+All four asks are implemented on `fix/design-files-tab-close`:
+
+| Ask | Commit | Evidence |
+|---|---|---|
+| 1 closable + remembered per project | `fdc80b8` | real-app close/reopen/reload; daemon route round-trip test |
+| 2 load only when tab opened | `ecd30e5` | hidden: 0 `/files` requests; reopen: 1 request, 48 rows |
+| 3 large lists never freeze | `cbc073f` | red `expected 500 to be 48`; 500-file app renders 48 rows |
+| 4 exclude folders from files and chat | `ecd30e5` | red panel + daemon tests; live exclusion persisted |
+
+Final gates: 391 web tests pass / 3 skipped; 5 daemon tests pass; web, daemon
+and contracts typechecks exit 0; `pnpm guard` exit 0; `pnpm i18n:check` exit 0;
+web production build exit 0.
+
+### Delivery note
+
+Upstream still requires one concern per PR (#6513, #703, `CONTRIBUTING.md:258`).
+The three commits are ordered so they can be split into three isolated PRs if
+the owner prefers; publishing any of them needs an explicit yes, and none may
+claim `Fixes #9481` until all four asks are accepted. No fork, push or PR exists.

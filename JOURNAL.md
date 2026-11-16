@@ -163,6 +163,20 @@ marking the old one superseded.
   shows 48 rows, a reveal sentinel and a tab count of 500. Wrote the full
   four-ask plan with a mindmap into `issues/open-design-9481.md`; B2 (defer
   automatic loading) and C (folder exclusion) remain as isolated slices.
+- Completed the remaining #9481 asks in `ecd30e5`. The daemon `PUT /tabs` route
+  had been dropping `designFilesTabHidden`, so persistence was localStorage-only;
+  a red route test caught it and the route now passes both flags through. A
+  shared `runtime/file-load-deferral` registry gates `fetchProjectFiles` for all
+  callers, seeded from the synchronous cache so first-mount hooks cannot scan
+  before async tab hydration. Three false starts were diagnosed with temporary
+  console tracing and removed: gating only `refreshWorkspaceItems`, gating only
+  `refreshProjectFiles`, and a StrictMode-firing unmount cleanup that cleared
+  the gate. Folder exclusion lives on `ProjectTabsState` and is filtered before
+  both the panel and the chat prompt builders. Real app: hidden tab issued zero
+  `/files` requests, reopen issued one and rendered 48 rows, excluding `assets`
+  removed its row and persisted the flag. Final gates: 391 web tests pass / 3
+  skipped, 5 daemon tests, three typechecks, guard, i18n and web build all exit
+  0. All four asks now have code and evidence; no fork, push or PR.
 - Rechecked the owner's hypothesis with the fix temporarily de-applied. With a
   real project and workspace present: collapsing the Projects **section** header
   unmounts Pinned (bug), but collapsing only the Demo Project row leaves Pinned
@@ -237,6 +251,34 @@ marking the old one superseded.
   but is a six-to-eight-file build, so it is the wrong vehicle for fast cred.
   Ship the two ready PRs first; treat #9683 as a separate deliberate bet.
   Recorded in `DOCS.md` Active.
+- Number mix-up corrected. The owner linked Paradev PR #9481 (Bruno-rose, open,
+  fixes #9462, CLA/CodeRabbit/cubic all green) and I read it as the open-design
+  issue #9481. Paradev PR #9821 remains ours and open. Disambiguation added to
+  `DOCS.md`, the rule to `tasks/lessons.md`. No repo action taken on the mix-up.
+  Note: PR #9481 leaves the CLA box unticked while CLA Assistant passes — more
+  evidence the checklist is not a gate.
+- Owner confirmed the active target is Paradev issue #9683 and asked for the
+  records to be unambiguous. Added a target map to `DOCS.md` Active naming repo
+  + kind + number for all four colliding references, and a two-item plan in the
+  ledger. Loaded `systematic-debugging`; Phase 1 root-cause investigation is
+  underway. No source edit.
+- Phase 1 of systematic-debugging complete for Paradev #9683. Traced UI →
+  hook → router → `killPort`. Confirmed from code: `acpHarnesses.ts:91-99`
+  spawns the adapter via `process.execPath` and passes the real agent path in
+  `[executableEnv]`; `acpAdapter.ts:983` reports the adapter PID as
+  `transport.pid`; `chatAgentBridge.ts:220` registers it; `port-manager.ts:677-693`
+  guards only that root, so a descendant agent listener is tree-killed. Affects
+  `claude-acp`, `codex-acp`, `pi-acp`; `gemini-acp` has no adapter. Live repro
+  gap named — dev app not running, CDP refused. Evidence in
+  `issues/paradev-9683.md`. No source edit.
+- Paradev #9683 implemented after Phase 1: red tests first, then the guard in
+  `port-manager.ts` and agent-binary registration in `chatAgentBridge.ts`.
+  Agent-owned listeners are filtered at scan and rechecked at kill; child dev
+  servers remain killable. Committed as `b47c70fbc fix(ports): protect agent
+  listeners` on local branch `fix/chat-port-agent-guard` off pristine
+  `db5c02dd6`. Gates: port-scanner 112/112, chat-v3 100/100, typecheck 42/42,
+  lint 0. Three files. No push, no PR. Live ACP repro and Windows remain gaps;
+  recorded in `issues/paradev-9683.md`.
 - 2026-11-16 — Read-only maintainer-precedent research for #9481. Wrote
   `docs/research/2026-11-16-open-design-maintainer-precedent.md` from primary
   GitHub data only (issue, 13 precedent issues/PRs, review comments, local
@@ -246,3 +288,75 @@ marking the old one superseded.
   but an outside tab-strip PR was closed for an internal rework (#7208).
   Verdict: partial fix passes only if reframed as partial with #9481 open.
   No PR, issue comment, fork, push, or source edit.
+
+- 2026-11-16 — Researched Storybook close candidates from primary GitHub data.
+  Founder signal: maintainer-written `[SB 11 QA]` issues in the 11.0 beta sweep
+  close fast — 8 closed in 10 days, four in 1-4 days; #37376 was closed by
+  community PR #37443 (3 files) in 4 days. Recommended #37381: the
+  story-sort-to-main failure names main.ts because `transform()` fails from the
+  main edit, though `check()` computed the problem on the preview. Two files
+  (`story-sort-to-main.ts` + its test), no open PR, no claim. Shortlist, rejects
+  and gates in `docs/research/2026-11-16-storybook-close-candidates.md`;
+  candidate line in `targets/issues.md`. Read-only on GitHub; no clone, fork,
+  PR, push, or issue comment. PR stays behind an explicit owner yes.
+
+- 2026-11-16 — Fully documented Storybook #37381 in `issues/storybook-37381.md`.
+  Verified from `next` source: `story-sort-to-main.ts:50-51` throws the preview
+  problem from the `kind:['main']` hook; `pipeline.ts:210-215` attributes the
+  failure to that hook's file, and `:348-352` prefixes it, producing the
+  `main.ts: Cannot automigrate storySort` line. `pipeline.ts:189-192` stops the
+  preview hook, so both files stay untouched. Chosen fix keeps the early throw
+  for atomicity and corrects the message (name `previewConfigPath` + guide
+  link); moving the throw to the preview hook is rejected because
+  `pipeline.ts:259-263` writes main first. Test helper `expectUntouched`
+  (`:51-62`) must be split for preview vs main failures. Verification commands
+  and PR constraints recorded. `targets/issues.md` now points to the record.
+  No clone, fork, push, PR or issue comment.
+
+- 2026-11-16 — Provisioned Storybook and implemented #37381. Shallow clone of
+  `next` at `5aea8b6` into `~/Desktop/storybook`, `yarn install --immutable`
+  (2296 packages, 3.27 GiB), `yarn task --task compile --start-from=compile`
+  (47 projects). Branch `fix/story-sort-error-file`, commit `5afe1b7`
+  `CLI: Name the preview file in storySort migration error` — two files,
+  +24/-6. Red/green proven: baseline 74 pass; new test failed with the exact
+  missing-path assertion; after fix 75/75. Wider automigrate suite 754/754,
+  `yarn fmt:check` 7196 files exit 0, `yarn lint` exit 0, `tsc --noEmit -p
+  code/lib/cli-storybook/tsconfig.json` exit 0; targeted test re-run after
+  commit 75/75. PR draft and owner commands in `issues/storybook-37381-pr.md`,
+  body in `issues/storybook-37381-pr-body.md`; status in
+  `issues/storybook-37381.md` and `targets/issues.md`. No fork, remote change,
+  push, PR or issue comment — publishing stays an owner gate.
+
+- 2026-11-16 — Started an Argentina-track target: software-mansion/argent
+  issue #1971 (failed upload leaks the archive read-stream fd). Repo is active
+  (pushed and merged PRs today); no open PR or claim on the issue. Cloned
+  upstream to `~/Desktop/argent`, wrote a red test capturing `init.body` and
+  asserting `destroyed === true`, saw it fail, then held the stream in
+  `uploadTar` and destroyed it in the `fetch` catch. Commit `e3f87c3` on
+  `fix/upload-stream-fd-leak`, 2 files +38/-2. Fresh gates: knip, build,
+  tests (321 pass, 1 skip), test-typecheck, full lint (8 GB heap needed
+  locally) all PASS; reporter's 20-upload fd repro went from +20 to +2.
+  Record in `issues/argent-1971.md`. No fork, push, PR or issue comment —
+  those stay behind an explicit owner yes.
+
+- 2026-11-16 — Prepared the review-ready, unsubmitted PR packet for Argent
+  #1971 in `issues/argent-1971-pr.md` plus a verified patch at
+  `issues/argent-1971.patch` (`git apply --check --reverse` PASS against
+  `e3f87c3`). Re-checked upstream: issue still open, `bug`/`b:minor`, no
+  cross-referenced PR; no `stussysenik/argent` fork, no PR template, no CLA
+  workflow in the repo. Packet carries the paste-ready body, exact diff,
+  fresh gate evidence (26/26 targeted, 321 pass + 1 skip, build/knip/lint/
+  typecheck PASS) and the publishing checklist. Nothing pushed, no PR opened.
+
+- 2026-11-16 — Added two more isolated Storybook PR branches and a review map.
+  Both branch from `next` at `5aea8b6`, one commit each, no shared files with
+  `fix/story-sort-error-file` (verified: parent == next, `rev-list --count
+  next..branch` == 1, disjoint `diff --stat`). `fix/storybook-37373-default-viewport`
+  at `30e910d` adds a `remove-default-viewport` automigration for #37373 (3
+  files, +120): stub test red 3/3, green 3/3; automigrate 756/756; fmt, lint,
+  tsc exit 0. `docs/storybook-37382-skills-requirement` at `68a8842` documents
+  the Angular skills requirement for #37382 (3 files, +11/-1): red 1/21, green
+  21/21; automigrate 753/753; fmt, lint, tsc exit 0. Review map and PR bodies in
+  `issues/storybook-branches.md`, `issues/storybook-37373-pr-body.md` and
+  `issues/storybook-37382-pr-body.md`; ledger updated. No fork, push, PR or
+  issue comment — all three branches await the owner's publishing yes.

@@ -51,6 +51,9 @@ The upstream checklist has exactly four items, copied from
 - [ ] I have signed the CLA (the bot asks on your first PR)
 ```
 
+The checklist is not a gate. Paradev PR #9481 leaves the CLA box unticked while
+CLA Assistant passes.
+
 `CONTRIBUTING.md` states the real upstream rule: "One change per PR." There is
 no upstream "three files" rule. `one concern, three files` is our house ceiling
 for #9271, defined in `issues/paradev-9271.md`; never present it as upstream
