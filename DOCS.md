@@ -69,7 +69,7 @@
   - `Paradev #8930` → branch `fix/markdown-scroll-restore` @ `fa620737e`.
     Upstream: claimed by `sharmis-tp` on the issue 2026-11-04, no upstream PR
     yet (checked 2026-11-17 against all open PRs). Highest remaining merge
-    odds with #6698 and #9288.
+    odds of the local-only work.
   - `Paradev #9271` → PR #9821, submitted and waiting.
   All local branches are off pristine `db5c02dd6`. Records in
   `issues/paradev/paradev-9683.md`, `issues/paradev/paradev-8930.md`,

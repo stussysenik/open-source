@@ -74,7 +74,10 @@ The two branches touch different files and are independently testable.
 - The hardcoded DA/DECRQM reply bytes match xterm.js 6.0.0; a future xterm.js
   that changes them would need this parser updated too.
 
-## PR body draft — owner writes and posts
+## PR body — as published in PR #9888 (2026-11-17)
+
+(The live PR body also carries cubic and CodeRabbit auto-summaries appended
+below ours; not reproduced here.)
 
 ```
 ## What & why
@@ -98,14 +101,16 @@ parser state; older snapshots are sanitized without a reply.
   handoff, aborted/overlong sequences, legacy replay buffers, and a daemon-level
   test with two observers and a reattach.
 - `bun run lint` and `bun run typecheck` pass. Neighbouring colour, snapshot and
-  version-reply suites pass.
+  version-reply suites pass. Cherry-picked onto current `main` (`0f39bae78`):
+  lint 0, typecheck 42/42, daemon suite adds 13 passing tests; the 3
+  `PTY tree kill` timeouts are pre-existing on clean `main`.
 
 ## Checklist
 
 - [x] PR title follows conventional commits (`type(scope): subject`)
 - [x] `bun run lint` and `bun run typecheck` pass (CI fails on lint warnings too)
-- [ ] "Allow edits from maintainers" is checked on fork PRs
-- [ ] I have signed the CLA
+- [x] "Allow edits from maintainers" is checked on fork PRs
+- [x] I have signed the CLA
 ```
 
 ## Activity
@@ -115,7 +120,7 @@ parser state; older snapshots are sanitized without a reply.
 
 ## Lifecycle checklist
 
-- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 4 — Publish (local commit 3896a3a51, unpublished).
+- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 4 — Publish complete 2026-11-17: PR #9888 (`3896a3a51`).
 
 ## Published
 

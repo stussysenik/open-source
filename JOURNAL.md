@@ -966,3 +966,16 @@ marking the old one superseded.
   paste. #8930 stays parked behind sharmis-tp's claim.
 - 2026-11-17 — Storybook #37377 → PR #37488 review round 1 (bot 5938210043) addressed locally on `fix/storybook-37377-ts-declared-version` @ `1cb1dd5` (blocking S1-1: shared `getDeclaredVersionSpecifier` restored to next plus separate `getNearestDeclaredRange`; S1-2 single docgen read path with declared fallback only for default specifier; S2-1 configDir docgen test rewritten; S2-2 mockReturnValueOnce; Greptile P1 tests targeted at new method). Gates: targeted 66/66, PNPMProxy 33/33, automigrate 755/755, fmt/lint exit 0, CLI tsc 0. Core tsc still has pre-existing untouched-file errors. Branch unpushed — publishing gate. Replies not posted. See `issues/storybook/storybook-37377.md`.
 - 2026-11-17 — Owner asked for the local argent-track record edits to be synced, not left "unpushed by design". Committed the three `issues/argent/` records carrying the 2026-11-17 re-checks (live `isDraft: true` / `mergeStateStatus: BLOCKED` on PR #2001 and #2002, re-run gate results, branch-coupled `@argent/archive` dist and `vitest -w` watch-mode traps in the #1971 repro) with this line. `RULES.md` and `server.log` left for an owner call — layout contract gates a new top-level entry and server.log is a failed `node server.mjs` run. See `issues/argent/argent-1971-pr.md` §Re-check.
+- 2026-11-17 — Self-audit asked by owner: found and fixed stale claims in the
+  two just-published records — `issues/paradev/paradev-6698.md` and
+  `paradev-9288.md` still showed "owner writes and posts" drafts with
+  unticked maintainer-edit/CLA boxes and "unpublished" lifecycle lines. Both
+  now carry the body as published in PR #9887 / #9888 (verified byte-identical
+  to `gh pr view --json body` up to the auto-generated cubic/CodeRabbit
+  blocks) and "Step 4 — Publish complete 2026-11-17". Added §16 row
+  `paradev-verify` to ULTIMATE.md (append granted): the 3 `PTY tree kill`
+  timeouts + 8 ENOENT/trustd unhandled errors reproduce on clean upstream
+  `main` (189 pass) — pre-existing baseline, not a regression signal. Raw
+  test logs were left in the session temp dir; the load-bearing numbers are
+  in the records and the PR bodies. CodeRabbit review bodies appended by
+  both bots (cubic + CodeRabbit summaries live on the PRs).

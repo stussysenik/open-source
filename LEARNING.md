@@ -119,3 +119,8 @@ A changed mind is a new line marking the old one superseded, never an edit.
   push", but `git ls-remote` showed both already on the fork at the exact
   SHAs. Before asserting unpushed/absent state, verify with `ls-remote`; a
   stale record is a defect in the same class as an unchecked checkbox.
+- 2026-11-17 — Publishing a PR through the agent means the issue record must
+  be rewritten the same session: "draft, owner posts" sections, unticked
+  maintainer-edit/CLA boxes and "unpublished" lifecycle lines all go stale the
+  moment the PR exists. Sync the record to the live body (diff it) before
+  closing the task; a record that contradicts the live PR is worse than none.

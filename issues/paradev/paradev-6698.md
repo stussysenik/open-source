@@ -55,7 +55,10 @@ A live query must still be answered, so the fix applies only to replay bytes.
 - No live desktop repro was performed; evidence is headless xterm plus unit
   tests. This is a code-only, unsubmitted PR.
 
-## PR body draft — owner writes and posts
+## PR body — as published in PR #9887 (2026-11-17)
+
+(The live PR body also carries cubic and CodeRabbit auto-summaries appended
+below ours; not reproduced here.)
 
 ```
 ## What & why
@@ -82,8 +85,8 @@ its length so the seq anchors stay valid.
 
 - [x] PR title follows conventional commits (`type(scope): subject`)
 - [x] `bun run lint` and `bun run typecheck` pass (CI fails on lint warnings too)
-- [ ] "Allow edits from maintainers" is checked on fork PRs
-- [ ] I have signed the CLA
+- [x] "Allow edits from maintainers" is checked on fork PRs
+- [x] I have signed the CLA
 ```
 
 ## Activity
@@ -95,7 +98,7 @@ its length so the seq anchors stay valid.
 
 ## Lifecycle checklist
 
-- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 4 — Publish (local commit 5dc64843e, unpublished).
+- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 4 — Publish complete 2026-11-17: PR #9887 (`5dc64843e`).
 
 ## Published
 
