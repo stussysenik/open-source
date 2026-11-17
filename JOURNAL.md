@@ -725,3 +725,11 @@ marking the old one superseded.
   guard/typecheck/i18n/web-build exit 0. Proved red on base `0701042`
   (web 2 fail, daemon 1 fail on `designFilesTabHidden: true`), restored clean.
   Draft body updated with the evidence. Record: `issues/open-design-9481.md`.
+- 2026-11-17 — Owner gave the publishing yes. Created fork
+  `stussysenik/open-design`; pushed `pr-assets-9481` (screenshots for PR-body
+  rendering) and `fix/design-files-tab-close-pr1` (one commit `fdc80b8`, 7 files,
+  +131/−24). Opened open-design PR #9490 (`fix(web): allow closing the Design
+  Files tab`) with the verified body and embedded before/after shots; maintainer
+  edits on, zero reviewers. CI pending; `quality/plane` reports external
+  contributor, prefix optional. `cbc073f`/`ecd30e5` remain local. Record:
+  `issues/open-design-9481.md`.

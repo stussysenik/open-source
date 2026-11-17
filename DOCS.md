@@ -158,21 +158,23 @@
   in main (`git.ts:625-674` honors the tracking remote); #7490 blocked on an
   upstream xterm release; #6701/#6700/#6699 blocked on unmerged #6697;
   #7908/#3490/#7926/#8248 await reporter info. #6697 is still open unmerged.
-- Open Design #9481: PR1 prepared for owner review — branch
-  `fix/design-files-tab-close-pr1` at `fdc80b8` (one commit, 7 files, +131/−24)
-  and draft body `issues/open-design-9481-pr-body.md`. Not pushed, no PR.
+- Open Design #9481: PR #9490 open — `fix(web): allow closing the Design
+  Files tab`, one commit `fdc80b8`, 7 files, +131/−24, maintainer edits
+  enabled, zero reviewers. Body in `issues/open-design-9481-pr-body.md`.
+  Perf and exclusion commits remain local on `fix/design-files-tab-close`.
 - Open Design #9481: all four asks implemented on `fix/design-files-tab-close`
   in three commits — `fdc80b8` closable+persisted, `cbc073f` capped list rows,
   `ecd30e5` deferred loading and folder exclusion. Final gates green: 391 web
   tests, 5 daemon tests, three typechecks, guard, i18n, web build. Real app
   proved zero file reads while hidden, one on reopen, 48-of-500 rows, and
   persisted folder exclusion. Full record in `issues/open-design-9481.md` and
-  `docs/mocks/2026-11-16-open-design-9481/`. No fork, push or PR.
+  `docs/mocks/2026-11-16-open-design-9481/`. PR #9490 carries the closability
+  slice since 2026-11-17; the other two commits remain local.
 - Delivery split: upstream wants one concern per PR, so the three commits can
   become three isolated PRs; none may say `Fixes #9481` until all asks are
   accepted. Publishing needs the owner's explicit yes and message.
-- No fork or PR for open-design yet: publishing stays an owner gate. The owner
-  writes the PR message.
+- PR #9490 published with the owner's explicit yes. Merging, replying and any
+  follow-up PR stay owner gates.
 - Re-verified 2026-11-16 on `fix/sidebar-pinned`: targeted shortcut test 1 pass,
   lint exit 0, typecheck 42/42, desktop build 2/2 (arm64 DMG and zip).
 - Onlook dropped: dormant since 2026-07-22, retired docs. See `ADR-001`.

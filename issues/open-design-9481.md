@@ -1,7 +1,8 @@
 # Open Design #9481 — Design Files tab cannot be closed
 
-Status: fix committed on a local branch at `fdc80b8`; tests, build and real-app
-visual check green. No fork, push or PR.
+Status: PR open — [#9490](https://github.com/nexu-io/open-design/pull/9490)
+(`fix/design-files-tab-close-pr1`, one commit `fdc80b8`, 7 files, +131/−24).
+No `Fixes #9481`; the issue stays open.
 Opened: 2026-11-16 upstream. Record created: 2026-11-16.
 
 ## Links
@@ -55,6 +56,13 @@ through the daemon, so the hidden flag has one home.
 - 2026-11-16 — Cloned upstream, wrote red tests, applied the smallest fix,
   ran suites, typechecks and production build green.
 - 2026-11-16 — Committed `fdc80b8` on `fix/design-files-tab-close`. No fork.
+- 2026-11-17 — Split off the closability slice as PR1 for a one-squash merge:
+  branch `fix/design-files-tab-close-pr1` at `fdc80b8`, body on the upstream
+  template, screenshots embedded via raw URLs. Owner gave the publishing yes;
+  PR #9490 opened with one commit, 7 files, +131/−24, maintainer edits
+  enabled, zero reviewers. `cbc073f` and `ecd30e5` remain local on the
+  original branch; `ecd30e5` still needs the `df-row-exclude` CSS and a
+  read-suppression note.
 
 ## Full-issue plan — 2026-11-16
 
@@ -151,4 +159,5 @@ web production build exit 0.
 Upstream still requires one concern per PR (#6513, #703, `CONTRIBUTING.md:258`).
 The three commits are ordered so they can be split into three isolated PRs if
 the owner prefers; publishing any of them needs an explicit yes, and none may
-claim `Fixes #9481` until all four asks are accepted. No fork, push or PR exists.
+claim `Fixes #9481` until all four asks are accepted. Since 2026-11-17 the
+closability slice is open as PR #9490; the other two commits remain local.

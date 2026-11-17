@@ -20,7 +20,7 @@ their issue in the first line with `Closes #n`.
 | 37355 | `storybookjs/storybook` | eslintPlugin installs the plugin in the wrong package | local commit | [issue](https://github.com/storybookjs/storybook/issues/37355) | — | [storybook-37355.md](storybook-37355.md) |
 | 1969 | `software-mansion/argent` | Cache-path artifact buffers the whole response | PR open | [issue](https://github.com/software-mansion/argent/issues/1969) | [#2001](https://github.com/software-mansion/argent/pull/2001) | [argent-1969.md](argent-1969.md) |
 | 1971 | `software-mansion/argent` | Failed upload leaks the archive read stream fd | PR open | [issue](https://github.com/software-mansion/argent/issues/1971) | [#2002](https://github.com/software-mansion/argent/pull/2002) | [argent-1971.md](argent-1971.md) |
-| 9481 | `open-design` | Design Files tab cannot be closed | local commit | [issue](https://github.com/nexu-io/open-design/issues/9481) | — | [open-design-9481.md](open-design-9481.md) |
+| 9481 | `open-design` | Design Files tab cannot be closed | PR open #9490 | [issue](https://github.com/nexu-io/open-design/issues/9481) | [#9490](https://github.com/nexu-io/open-design/pull/9490) | [open-design-9481.md](open-design-9481.md) |
 | 3251 | `software-mansion/TypeGPU` | Array to array conversion emits invalid WGSL | local commit | [issue](https://github.com/software-mansion/TypeGPU/issues/3251) | — | [typegpu-3251.md](typegpu-3251.md) |
 
 Related to TypeGPU #3251: [#2521](https://github.com/software-mansion/TypeGPU/issues/2521)
@@ -31,8 +31,8 @@ Prior attempts at #3251: [#3302](https://github.com/software-mansion/TypeGPU/pul
 [#3323](https://github.com/software-mansion/TypeGPU/pull/3323) (correct
 throw-based fix, closed by its own author after bot-only review).
 
-Open Design #9481 and Storybook #37355, #37373 and #37382 have no PR from our
-fork. Publishing stays an owner gate.
+Storybook #37355, #37373 and #37382 have no PR from our fork. Open Design
+#9481 is open as #9490. Pushing or replying stays an owner gate.
 
 ## PR body drafts
 
@@ -44,7 +44,7 @@ fork. Publishing stays an owner gate.
 | [#37377](https://github.com/storybookjs/storybook/issues/37377) | [storybook-37377-pr-body.md](storybook-37377-pr-body.md) | [#37488](https://github.com/storybookjs/storybook/pull/37488) |
 | [#37381](https://github.com/storybookjs/storybook/issues/37381) | [storybook-37381-pr-body.md](storybook-37381-pr-body.md) | [#37487](https://github.com/storybookjs/storybook/pull/37487) |
 | [#3251](https://github.com/software-mansion/TypeGPU/issues/3251) | [typegpu-3251-pr-body.md](typegpu-3251-pr-body.md) | local only — [packet](typegpu-3251-pr.md) |
-| [#9481](https://github.com/nexu-io/open-design/issues/9481) | [open-design-9481-pr-body.md](open-design-9481-pr-body.md) | local only — branch `fix/design-files-tab-close-pr1`, one commit `fdc80b8`, not pushed |
+| [#9481](https://github.com/nexu-io/open-design/issues/9481) | [open-design-9481-pr-body.md](open-design-9481-pr-body.md) | [#9490](https://github.com/nexu-io/open-design/pull/9490) |
 
 Status values: `triaged`, `ready for code`, `local commit`, `in progress`,
 `PR open`, `blocked`, `merged`, `closed not merged`.
