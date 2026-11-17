@@ -11,7 +11,8 @@
 
 ## Live PR state (verified at publication)
 
-- OPEN, MERGEABLE, `maintainerCanModify: true`, not a draft.
+- OPEN, MERGEABLE, `maintainerCanModify: true`, draft (wrong at publication —
+  see the 2026-11-17 re-check below).
 - One commit, two files: `file-inputs.ts` +13/−2, `file-inputs.test.ts`
   +27/+0. No CLA workflow or PR template in `.github/`.
 - Cross-referenced on issue #1971; zero reviews, zero comments.
@@ -72,7 +73,7 @@ wire contract changes.
 ## Exact diff
 
 2 files, +38/-2. Verified with `git diff main...HEAD`.
-Machine-readable copy: `issues/argent-1971.patch`.
+Machine-readable copy: `issues/argent/argent-1971.patch`.
 
 - `packages/argent-tools-client/src/file-inputs.ts` — hold the stream, destroy
   it in the `fetch` catch before rethrowing.
@@ -93,3 +94,65 @@ Machine-readable copy: `issues/argent-1971.patch`.
 No CLA workflow or PR template found in the repo's `.github/` or
 `CONTRIBUTING.md` as of 2026-11-16. CI workflows present include lint, knip,
 format, unit-tests, lockfile and repo-hygiene.
+
+## Re-check 2026-11-17
+
+- **Merge blocker:** live API reports `isDraft: true` and
+  `mergeStateStatus: BLOCKED`, contradicting this record's "not a draft" line.
+  A draft cannot merge. Check runs show only CodeRabbit `skipped`; the six fork
+  workflows remain `action_required`. Zero reviews, zero comments, no requested
+  reviewer.
+- Gates re-run on this branch after rebuild: targeted 26/26, package 326 pass +
+  1 skip, build/knip/typecheck:tests/lint all exit 0. This is the smallest of the
+  two diffs: 2 files, +38/−2, one commit, one concern.
+- Checkout was switched back to `fix/upload-stream-fd-leak` and rebuilt so the
+  argent clone is left in a consistent state; `git status` clean.
+
+## Proposed body restructure (2026-11-17, not posted)
+
+Merged-outsider pattern; knip claim corrected to the unbuilt tree CONTRIBUTING
+requires; AI-assistance line added (parity with #2001 and merged precedent).
+Posting needs a fresh owner yes.
+
+```md
+Fixes #1971
+
+## Summary
+
+`uploadTar` now keeps the `createReadStream(tarPath)` request body in a local
+and destroys it when `fetch` rejects before reading it. The success path is
+unchanged. The cleanup runs only on the rejection path; calling `destroy()` on
+a stream undici already closed is a no-op.
+
+## Why
+
+When a tool-server is down, `fetch` rejects with `ECONNREFUSED` before undici
+reads the request body. Nothing destroyed the stream, so its fd stayed open
+after `uploadFile` deleted the temp archive in `finally`. Each failed upload
+leaked one fd in the long-lived MCP or CLI client. The reporter measured
+`/dev/fd` going from 16 to 36 over 20 refused uploads.
+
+This applies to every negotiated archive format (`gzip` and `zstd`): the
+upload body is streamed from a file the same way in each case.
+
+## Testing
+
+- Regression test: stub `fetch` to capture `init.body` and reject; the captured
+  stream's `destroyed === true` with the fix. It fails on unmodified source
+  (`destroyed === false`).
+- Reporter-style repro after fix: 20 refused uploads grew `/dev/fd` by 3, not
+  20.
+- `npm test -w @argent/tools-client`: 22 files, 326 passed, 1 skipped.
+- Rebased onto current `main` (#1299). `npm run build`; `npx tsc --build
+  --clean && npm run knip` (unbuilt tree per CONTRIBUTING): clean;
+  `npm run typecheck:tests -w @argent/tools-client` and `npm run lint`: pass.
+  8 GB lint heap.
+- Verified on the exact pushed tree 2026-11-17.
+
+## Risks
+
+None known. No public API or wire contract changes.
+
+AI assistance: Claude (via OpenCode) wrote the fix and regression test; the
+gate results above are from commands run on this branch.
+```

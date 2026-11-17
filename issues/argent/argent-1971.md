@@ -32,10 +32,16 @@ In `~/Desktop/argent`:
 
 ```bash
 npm install
-npx vitest run test/file-inputs.test.ts -w @argent/tools-client
+CI=true npm exec -w @argent/tools-client -- vitest run test/file-inputs.test.ts
 npm run build
-npm run lint -- --max-warnings 0
+NODE_OPTIONS=--max-old-space-size=8192 npm run lint
 ```
+
+Two traps in the older form, both hit on 2026-11-17: `-w` after `vitest run`
+is vitest's `--watch`, so the command passes but never exits; and `@argent/archive`
+dist is branch-coupled, so switching between the #2001 and #2002 branches
+without `npm run build` gives a false failure. Rebuild on the branch under test
+before gating.
 
 Red first: the new test must fail with `destroyed === false` on unmodified
 source. Green after the fix. Then the full package suite.
