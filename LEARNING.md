@@ -34,3 +34,16 @@ A changed mind is a new line marking the old one superseded, never an edit.
   link` users. Fix shape (proposed in-flight): archives always take the hard
   ceiling, single files cap at the declared size. Local fast paths (same-machine
   reads) mask this class of bug — only the cross-machine path exercises it.
+- 2026-11-17 — Looper (`nettee` on open-design, `runner=reviewer · agent=codex`
+  per the review footer) is an LLM-driven repo reader, not a test runner or a
+  diff-skimmer: it re-reads the whole PR plus the surrounding source on every
+  push ("Re-reads the PR on every new commit") and posts inline threads until
+  none are actionable. It caught the #9490 persistence gap by tracing the
+  web→daemon→normalizer path the PR never showed. It verifies by inspection
+  when dependencies are absent ("The focused test run could not execute in
+  this prepared worktree… coherent on inspection") and approves accordingly —
+  CI plus local green is still the executable proof. Review output is
+  machine-checkable: outcome=blocking/clean lives in an HTML comment, and the
+  review auto-re-fires on push. Implication: make the full data path visible
+  in the PR (route/handler/normalizer, not just the diff's happy path) and
+  never claim an end-to-end property the diff doesn't visibly wire.

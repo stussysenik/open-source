@@ -27,3 +27,7 @@
   `issues/storybook/storybook-37355.md`.
 
 Check open PRs before claiming. Never build on a green you did not watch print.
+- Open Design #9487 — GET /api/runs rebuilds every strategy projection and
+  telemetry on every 4-second poll. Implemented locally on
+  `fix/runs-status-strategy-cache` at `3f8b1e8` (settled-task memoization,
+  revision-keyed); see `issues/open-design/open-design-9487.md`. Not pushed.

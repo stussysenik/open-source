@@ -207,6 +207,14 @@
 - Delivery split: upstream wants one concern per PR, so the three commits can
   become three isolated PRs; none may say `Fixes #9481` until all asks are
   accepted. Publishing needs the owner's explicit yes and message.
+- Open Design #9487: first slice implemented locally 2026-11-17 — settled
+  strategy projections + delivery telemetry memoized per
+  (taskExecutionId, revision, runId) in `statusWithStrategyTask`; running
+  tasks never cached. Branch `fix/runs-status-strategy-cache` at `3f8b1e8`,
+  red-first 2 fails → green 2/2, adjacent suites 10/10 files (57 tests),
+  typecheck + guard exit 0. List bound, awaiting-input index and #9488 stay
+  out (separate concerns). Not pushed; record in
+  `issues/open-design/open-design-9487.md`.
 - PR #9490 published with the owner's explicit yes. Merging, replying and any
   follow-up PR stay owner gates.
 - Re-verified 2026-11-16 on `fix/sidebar-pinned`: targeted shortcut test 1 pass,

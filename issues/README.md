@@ -50,6 +50,7 @@ Related: [#2521](https://github.com/software-mansion/TypeGPU/issues/2521)
 | Issue | State (2026-11-17) | PR | Record |
 |---|---|---|---|
 | [#9481](https://github.com/nexu-io/open-design/issues/9481) | open; nettee APPROVED 2026-11-17 | [#9490](https://github.com/nexu-io/open-design/pull/9490) (ours; CI green, merge pending owner) | [open-design/open-design-9481.md](open-design/open-design-9481.md) |
+| [#9487](https://github.com/nexu-io/open-design/issues/9487) | implemented locally 2026-11-17, not pushed | — | [open-design/open-design-9487.md](open-design/open-design-9487.md) |
 
 ## software-mansion/argent — records flat, pending concurrent track
 

@@ -784,3 +784,23 @@ marking the old one superseded.
   review); body still says `Fix for #9271` and keeps the `One concern, three
   files` item; both edits + a CodeRabbit retrigger are owner-gated. No remote
   change made.
+- 2026-11-17 — Argent #2001 review fix (hubgan CHANGES_REQUESTED, review
+  5936794708): archives now cap at the 2 GiB ceiling, never at `size` (the
+  folder's stat entry, 320 bytes for a real 8.9 MB Instruments trace — the
+  exact reported breakage). RED test failed on unfixed source; GREEN after;
+  client bundle 53/53, tool-server artifacts 11/11. Docker on this machine is
+  unusable (Colima VM: `/bin/bash: Input/output error`; root disk 99% full),
+  so the link repro ran as a loopback wire: real `ArtifactStore.register()`
+  (size 320, archive tar.gz) + real streaming route code + real 8.9 MB
+  `xctrace` bundle; client materialized `traceFile: null` before the fix and
+  a byte-identical extracted bundle after (`diff -r` clean), via gzip and via
+  zstd on merged state (origin/main + patch, 55/55 tests). Local main was
+  stale (a047edbb2, pre-#1299); its dist mismatch caused the earlier test
+  failures — rebuilt. No commits, no push, no reply to the review yet.
+- 2026-11-17 — Open Design #9487 (perf, QzMicro's 0.27.1 arm64 NAS report):
+  implemented slice 1 on `fix/runs-status-strategy-cache` at `3f8b1e8` —
+  settled strategy projections + delivery telemetry memoized per
+  (taskExecutionId, revision, runId); running tasks never cached. Red-first 2
+  fails, green 2/2, adjacent suites 10 files/57 tests, typecheck+guard exit 0.
+  Not pushed; PR scope deliberately excludes the list bound and the
+  awaiting-input index. Details in `issues/open-design/open-design-9487.md`.
