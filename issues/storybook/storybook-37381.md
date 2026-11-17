@@ -1,6 +1,6 @@
 # Storybook #37381 → PR #37487 — story-sort-to-main error names the wrong file
 
-Status: PR #37487 open on `next`, waiting on review. 2026-11-16.
+Status: PR #37487 open on `next`, review round 1 (bot) addressed locally, commit `c6974e7`, unpushed — owner's word required to push. 2026-11-17.
 Issue: https://github.com/storybookjs/storybook/issues/37381
 PR: https://github.com/storybookjs/storybook/pull/37487
 Repo: `storybookjs/storybook`. Base branch: `next`. Head:
@@ -19,6 +19,33 @@ Fork `stussysenik/storybook` created, branch pushed, PR #37487 opened against
 `next`. PR draft and owner commands: `issues/storybook/storybook-37381-pr.md`, body at
 `issues/storybook/storybook-37381-pr-body.md`, polished to the Storybook template in
 `docs/storybook-pr-conventions.md`. Local draft only; live body unchanged.
+
+## Review round 1 — 2026-11-17 (bot: architecture + code quality, review 5938111639)
+
+Head `5afe1b7` → `c6974e7 CLI: Name the preview file for non-static storySort`. Both blocking items
+and the optional suggestions addressed; nothing pushed — publishing gate applies.
+
+- Blocking 1: `previewConfigPath` dropped from `StorySortToMainOptions` and from the `check` result;
+  `transform` reads it off `TransformOptions` (`Omit<CheckOptions,'files'|'requested'>`), type-checks
+  as the bot predicted (`file` arg of `fail` is optional).
+- Blocking 2: every preview-side problem is decided in `check`
+  (`firstProblem(preview) ?? static-readable message`); the main hook keeps only main-side checks
+  and calls `fail(previewProblem, previewConfigPath)`. New test: non-static `storySort`
+  (`storySort: someVariable`) asserts the preview path in the message.
+- Copy: `See <MIGRATION.md#…>` dropped from the error (the runner prints the fix `link` after a failed
+  automigrate and the multiselect hint repeats it); wording is now
+  `Cannot automigrate storySort from <preview path>` so the main-path prefix reads unambiguously.
+- Tests: preview-block failure now asserted with `toEqual` + `stringContaining(\`from ${previewConfigPath}:\`)`;
+  negative check — main-side "already defines storySorts" failure does not contain the preview path;
+  #37381 fixture (computed key inside `parameters` next to `options`) pinned as a success case —
+  scratch run of five variants (undeclared/declared/imported computed key) all move clean today.
+- Evidence: targeted 78/78, automigrate 757/757, `oxfmt`, `oxlint`, `tsc --noEmit` exit 0. Full-repo
+  vitest shows failures in `@storybook/react` resolveComponents (10, verified on base `5afe1b7`),
+  `@storybook/sveltekit` dev-public-env (3, verified on base), `core` component-path / resolve-meta-component
+  (2–3, identical counts with and without this diff) — pre-existing, unrelated to the fix.
+- Bot stage 3 (runtime verification) has not run; it starts after blocking items are addressed —
+  that needs this branch pushed, plus replies in the four review threads (not posted — owner gate).
+- `expectUntouched` main-hook expectations unchanged: `expectUntouched` still sees main-prefixed failures.
 
 ## Live PR status — 2026-11-16 (after creation)
 
