@@ -24,3 +24,9 @@ Read at session start. Owner corrections land here, one dated line each.
   reload, round-trips) from layer-only tests — drive the real HTTP route and
   read the value back, and red-run that test against the unpatched handler
   before pushing.
+- 2026-11-17 — The 2026-11-16 "all cross-referenced PRs closed" check on
+  Paradev #9039 used the issue timeline and missed open PR #9130 ("Fixes #9039"
+  in the body, open since 2026-10-30) — the #9489 failure mode repeated one day
+  later. Only the open-PR body/title reference map counts as "no open PR";
+  re-run it immediately before publishing, and announce intent on the issue
+  before building.

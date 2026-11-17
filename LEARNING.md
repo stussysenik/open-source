@@ -20,3 +20,10 @@ A changed mind is a new line marking the old one superseded, never an edit.
   was broken. Unit tests on inner layers cannot see a dropped field at the
   HTTP seam — every new API-boundary field needs a route-level PUT/GET
   round-trip test.
+- 2026-11-17 — Upstream-idiomatic process identity on Paradev is launch-id based
+  (`SUPERSET_AGENT_LAUNCH_ID="<pid>-<epoch>"`, wrappers export it before exec).
+  PR #9850 (fixing #9683) reads it via the existing procfs/`ps -E` env readers
+  and cross-checks PID reuse with /proc btime+starttime (Darwin: `ps lstart`),
+  −30 s/+5 s tolerance, NaN → pid-only match. Process-name matching is the
+  fallback, not the primary. An announced claimant on the issue ("I'd like to
+  take this one") is who maintainers expect the PR from.

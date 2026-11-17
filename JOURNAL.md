@@ -765,3 +765,9 @@ marking the old one superseded.
   `#6698` and `#9288` still unclaimed with no upstream PR — highest remaining
   impact × mergeability. The 2026-11-16 "no open PR" claims in the #9683/#9039
   records were corrected in place; pre-move entries there updated accordingly.
+- 2026-11-17 — Learning doc written at `docs/research/2026-11-17-paradev-9850-9130-learning.md`:
+  how `pravinireri` (PR #9850) and `ganeshmshetty` (PR #9130) beat our duplicate
+  fixes for #9683/#9039, the contribution-policy evidence (fork PRs welcome,
+  CLA once, `REVIEW_REQUIRED` gate, outsider merges daily), and the three asks
+  that were missed (body/title map, issue-intent announcement, launch-id
+  identity over name matching). Not pushed; local learning only.
