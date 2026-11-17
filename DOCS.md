@@ -2,6 +2,7 @@
 
 ## Active
 
+- opencode #63541 (`Delete popup disappears when I attempt to hover the mouse over it`) selected 2026-11-17 from the bot-reproduced, unclaimed shortlist; owner approved claiming. It is a Firefox-only stacking-order bug: the Delete-session dialog stays in the DOM and receives clicks, but the app panels paint over it (2.2.7 and `dev` `1a85993`). Bot's `firefox-dialog-zorder.mjs` reproduces it headed under X on Linux. Claim comment drafted, awaiting owner post; no clone, no code yet. Conventions: `docs/opencode-conventions.md`. Research: `docs/research/2026-11-17-opencode-high-mergeability.md`.
 - TypeGPU #3251 (`fix: Array to array conversion`) fixed locally 2026-11-16,
   PR unpublished. Open since 2026-10-21, `bug` + `good first issue`. The
   maintainer decision is throw, not convert: iwoplaza closed #3302 (convert)
@@ -230,6 +231,14 @@
 - Issue records: `issues/` — `paradev-9271.md`, `open-design-9481.md`.
 - Process, verification gates, and three review passes: `docs/process.md`.
 - Matrix in `targets/matrix.md` is a record, no longer the gating decision.
+- OpenCode (anomalyco/opencode): evaluated 2026-11-17, still WATCH, no clone
+  and no claim made. No CLA, no labeled starter issues, and the only
+  maintainer-authored open issue (#64384) is claimed by its own PR #64385 —
+  so rank by bot-reproduced + unclaimed + small instead. Top unclaimed:
+  #63541, #64405, #64420, #63613. Linux is not a work cohort
+  (`label:linux` = 0 open); #63541/#64405 qualify on their own signals.
+  Full ranked shortlist and gate details:
+  `docs/research/2026-11-17-opencode-high-mergeability.md`.
 - Tooling: stay on this OpenCode setup. No second agent runtime.
 
 ## Tasks

@@ -133,10 +133,9 @@ repo whose conventions we hadn't studied:
    (`docs/<repo>-conventions.md` or its `docs/research/` precedent; clone-side
    `.opencode/skills/<repo>-maintainer-conventions/SKILL.md`).
 2. It must be current: re-derived from that repo's ~30 most recently merged
-   community PRs (see `~/.agents/skills/oss-repo-conventions/SKILL.md` § Refresh
-   protocol). If the mine is older than 14 days — or doesn't exist — run the
-   mine first. Picking up a repo for the first time means the mine IS the
-   first task.
+   community PRs (protocol: `docs/oss-playbook.md` §2). If the mine is older
+   than 14 days — or doesn't exist — run the mine first. Picking up a repo for
+   the first time means the mine IS the first task.
 3. Extract and check off, per repo: hard gates (CI checks that block),
    title/body shape, who reviews, what they flag, merge method (merge vs
    squash), maintainer-only labels, fork CI rules.
