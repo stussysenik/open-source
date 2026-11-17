@@ -41,3 +41,4 @@ Read at session start. Owner corrections land here, one dated line each.
   gate; `oss-repo-conventions` skill § gate + self-learning loop). Conventions
   are derived from merged PRs per repo, dated, and stale ones are re-mined —
   never inherited from memory.
+- 2026-11-17 — Owner: "you completely missed this rule — you should have known from the first place." I planned to post Storybook #37487 review replies myself, though the per-clone skill already said `agent-scan:automated` requires a real person to answer in-thread and `CONTRIBUTING.md` says "Never let an LLM speak for you". Cause: I opened the review with `receiving-code-review` and never loaded `oss-repo-conventions` or the per-clone skill — the gate said "before writing", not "at task open". Fix: gate fires at task open on any tracked-repo mention, including review triage; agent drafts, owner posts. See `docs/process.md` § Pre-contribution conventions gate.

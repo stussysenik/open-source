@@ -140,7 +140,10 @@ repo whose conventions we hadn't studied:
 3. Extract and check off, per repo: hard gates (CI checks that block),
    title/body shape, who reviews, what they flag, merge method (merge vs
    squash), maintainer-only labels, fork CI rules.
-4. Only then branch. A PR opened without this gate is refused here.
+4. Check the live PR labels before any response plan: `agent-scan:automated`
+   means a real person must answer in-thread within 3 days; the agent drafts,
+   the owner posts. Never let an LLM speak for the author.
+5. Only then branch. A PR opened without this gate is refused here.
 
 The rule exists because reviews are learned, not inherited: `docs/research/`
 holds the evidence; `tasks/lessons.md` carries the corrections; the skills
