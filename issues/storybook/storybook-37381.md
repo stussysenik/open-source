@@ -1,6 +1,6 @@
 # Storybook #37381 → PR #37487 — story-sort-to-main error names the wrong file
 
-Status: PR #37487 open on `next`, review round 1 (bot) addressed locally, commit `c6974e7`, unpushed — owner's word required to push. 2026-11-17.
+Status: PR #37487 open on `next`, review round 1 (bot) addressed in `c6974e7`, pushed to `stussysenik:fix/story-sort-error-file` 2026-11-17; bot re-review pending, author to post the replies.
 Issue: https://github.com/storybookjs/storybook/issues/37381
 PR: https://github.com/storybookjs/storybook/pull/37487
 Repo: `storybookjs/storybook`. Base branch: `next`. Head:
@@ -23,7 +23,7 @@ Fork `stussysenik/storybook` created, branch pushed, PR #37487 opened against
 ## Review round 1 — 2026-11-17 (bot: architecture + code quality, review 5938111639)
 
 Head `5afe1b7` → `c6974e7 CLI: Name the preview file for non-static storySort`. Both blocking items
-and the optional suggestions addressed; nothing pushed — publishing gate applies.
+and the optional suggestions addressed; pushed to the fork 2026-11-17 after owner approval. Replies are drafted for the author to post; the agent does not post in this repo.
 
 - Blocking 1: `previewConfigPath` dropped from `StorySortToMainOptions` and from the `check` result;
   `transform` reads it off `TransformOptions` (`Omit<CheckOptions,'files'|'requested'>`), type-checks
@@ -43,8 +43,9 @@ and the optional suggestions addressed; nothing pushed — publishing gate appli
   vitest shows failures in `@storybook/react` resolveComponents (10, verified on base `5afe1b7`),
   `@storybook/sveltekit` dev-public-env (3, verified on base), `core` component-path / resolve-meta-component
   (2–3, identical counts with and without this diff) — pre-existing, unrelated to the fix.
-- Bot stage 3 (runtime verification) has not run; it starts after blocking items are addressed —
-  that needs this branch pushed, plus replies in the four review threads (not posted — owner gate).
+- Bot stage 3 (runtime verification) has not run; the branch was pushed 2026-11-17, stage 1 re-runs
+  and stage 3 is pending. The author posts the four thread replies plus the triage evidence comment;
+  `agent-scan:automated` requires a real person to answer in-thread.
 - `expectUntouched` main-hook expectations unchanged: `expectUntouched` still sees main-prefixed failures.
 
 ## Live PR status — 2026-11-16 (after creation)
