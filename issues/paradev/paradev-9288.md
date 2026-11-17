@@ -112,3 +112,7 @@ parser state; older snapshots are sanitized without a reply.
 
 - 2026-11-17 — Re-verified against all 739 open PRs (title/body map):
   still no open PR references #9288. Complementary to #6698; both ready.
+
+## Lifecycle checklist
+
+- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 4 — Publish (local commit 3896a3a51, unpublished).

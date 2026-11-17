@@ -75,3 +75,7 @@ scan feeding `awaitingInput*`, and #9488's per-run projection cost.
   question (why not run.updatedAt) — answer: `setDeliverableValidation`
   mutates the run without bumping `updatedAt`, and settlement revisions do
   not imply a run write.
+
+## Checklist
+
+- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 4 — Publish (implemented + verified locally 2026-11-17 at 3f8b1e8; PR not opened; publishing is owner-gated).

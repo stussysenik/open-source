@@ -1,4 +1,4 @@
-# Paradev #9271 — Pinned section hides when Projects collapses
+# Paradev #9271 → PR #9821 — Pinned section hides when Projects collapses
 
 Status: PR #9821 open, waiting on human maintainer review. 2026-11-16.
 Opened: 2026-11-02 upstream. Record created: 2026-11-16.
@@ -206,3 +206,7 @@ https://github.com/ParadevAI/Paradev/pull/9821
 Owner-only body edits still pending: `Fix for #9271` → `Fixes #9271`, and
 `One concern, three files` → the upstream CLA item, unticked. Upstream format:
 `docs/paradev-conventions.md`.
+
+## Lifecycle checklist
+
+- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 5 — Review (PR #9821 open; CLA PASS; waiting on maintainer; body edits pending owner).

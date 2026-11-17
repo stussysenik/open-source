@@ -1,4 +1,4 @@
-# Open Design #9481 — Design Files tab cannot be closed
+# Open Design #9481 → PR #9490 — Design Files tab cannot be closed
 
 Status: PR open — [#9490](https://github.com/nexu-io/open-design/pull/9490)
 (`fix/design-files-tab-close-pr1`, commits `fdc80b8` + `087f401`, 8 files,
@@ -166,3 +166,7 @@ The three commits are ordered so they can be split into three isolated PRs if
 the owner prefers; publishing any of them needs an explicit yes, and none may
 claim `Fixes #9481` until all four asks are accepted. Since 2026-11-17 the
 closability slice is open as PR #9490; the other two commits remain local.
+
+## Checklist
+
+- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 5 — Review (PR #9490 open; nettee APPROVED; CI green; merge waits on owner + merge-party).

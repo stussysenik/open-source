@@ -1,4 +1,4 @@
-# Storybook #37381 — story-sort-to-main error names the wrong file
+# Storybook #37381 → PR #37487 — story-sort-to-main error names the wrong file
 
 Status: PR #37487 open on `next`, waiting on review. 2026-11-16.
 Issue: https://github.com/storybookjs/storybook/issues/37381
@@ -218,3 +218,7 @@ watching it print.
   this one" comments. None on this issue at last check, but re-read comments.
 - `sev:S4` means low urgency: a maintainer could deprioritize. The 4-day
   precedent for an equivalent small CLI message fix is the counter-evidence.
+
+## Checklist
+
+- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 5 — Review (PR #37487 open on next; waiting on valentinpalkovic/ndelangen; labels ask pending).

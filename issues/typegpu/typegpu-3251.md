@@ -1,4 +1,4 @@
-# TypeGPU #3251 — Array to array conversion silently emits invalid WGSL
+# TypeGPU #3251 → PR #3389 — Array to array conversion silently emits invalid WGSL
 
 Status: PR open as #3389. 2026-11-17.
 PR: https://github.com/software-mansion/TypeGPU/pull/3389
@@ -218,3 +218,7 @@ Revisit when:
 5. Browser/`test:gpu` remains unverified — if a WebGPU runtime becomes
    available, run `pnpm test:browser` once and close that axis, not just
    trust the reasoning.
+
+## Checklist
+
+- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 5 — Review (PR #3389 open; waiting on iwoplaza; never self-close on bot-only silence).

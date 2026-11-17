@@ -92,3 +92,7 @@ its length so the seq anchors stay valid.
   still no open PR references #6698. Highest impact × mergeability of the
   finished paradev work: severe user-visible bug, length-preserving sanitizer,
   6/6 new tests, host-service 2925 pass.
+
+## Lifecycle checklist
+
+- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 4 — Publish (local commit 5dc64843e, unpublished).

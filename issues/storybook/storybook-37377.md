@@ -1,4 +1,4 @@
-# Storybook #37377 — false TypeScript 7 automigration warning
+# Storybook #37377 → PR #37488 — false TypeScript 7 automigration warning
 
 Status: PR #37488 open on `next`, waiting on review. 2026-11-16.
 Issue: https://github.com/storybookjs/storybook/issues/37377
@@ -111,3 +111,7 @@ the fix. `a4102a2 CLI: Use app TypeScript before root declarations` on
 errors in untouched files. PR body updated to say both findings are addressed.
 Greptile retrigger accepted with HTTP 200, review still pending at check time.
 Review map: `issues/storybook/storybook-branches.md`.
+
+## Checklist
+
+- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 5 — Review (PR #37488 open on next; waiting on valentinpalkovic/ndelangen; labels ask pending).

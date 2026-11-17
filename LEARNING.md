@@ -103,3 +103,4 @@ A changed mind is a new line marking the old one superseded, never an edit.
   invariant stated), truth (boundary repro or explicit unverified). The mine
   cannot teach runtime facts — it teaches how to review the class; asking it
   for the answer is a category error.
+- 2026-11-17 — One fact one home applies to checklists too: a shared lifecycle contract in `issues/CHECKLIST.md` with a one-line pointer per record beats 14 drifting copies; pointer sections go by `## Lifecycle checklist` when a record already owns a `## Checklist` heading for the PR body.

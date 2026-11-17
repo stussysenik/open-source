@@ -136,3 +136,7 @@ No fork branch, push or PR. Owner gate applies.
   (`fix(port-scanner): do not list or close ports that an agent process owns`,
   "Fixes #9683"). Verified against all 739 open PRs (title/body map).
   The local `fix/chat-port-agent-guard` branch duplicates it; do not publish.
+
+## Checklist
+
+- Lifecycle contract: `../CHECKLIST.md`. Current step: Closed, not taken (superseded 2026-11-17 — claimed upstream; see activity log).

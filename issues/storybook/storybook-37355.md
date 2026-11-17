@@ -62,3 +62,7 @@ root `package.json` and received an options object with only `skipInstall` and
 
 PR body: `issues/storybook/storybook-37355-pr-body.md`.
 Review map: `issues/storybook/storybook-branches.md`.
+
+## Checklist
+
+- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 4 — Publish (implemented + verified locally 2026-11-16; publishing is owner-gated).

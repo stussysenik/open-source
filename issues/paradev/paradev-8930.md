@@ -39,3 +39,7 @@ addressed. This PR fixes the confirmed Markdown half only; keep #8930 open.
   issue ("I'd like to work on this if no one else is") with a plan matching
   the triage note. The local `fix/markdown-scroll-restore` branch is ready;
   shipping it races a claimant. Owner decides whether to ship anyway.
+
+## Checklist
+
+- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 0 — Triage hold (sharmis-tp claimed upstream 2026-11-04; local commit fa620737e stays unpublished while claimed).

@@ -24,3 +24,7 @@ The earlier "no open PR" check used the issue timeline's `cross-referenced`
 events and missed #9489. The reliable check is the body/title reference map
 built from all open PRs via the API (`gh api repos/.../pulls?state=open`),
 extracting `#<number>` from each title and body. Use that from now on.
+
+## Checklist
+
+- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 1 — Environment (blocked by open upstream PR #9489; local branch c2e6a7a20 unpublished).

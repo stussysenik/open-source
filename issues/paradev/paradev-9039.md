@@ -37,3 +37,7 @@ active tab.
   `fix/changes-open-target` branch duplicates #9130; do not publish. The earlier
   "all cross-referenced PRs closed" check missed #9130 — timeline checks miss
   body-only and reopened links; use the open-PR body/title map only.
+
+## Checklist
+
+- Lifecycle contract: `../CHECKLIST.md`. Current step: Closed, not taken (superseded — upstream #9130 fixes it; our local attempt eca8284c0 marked duplicate).

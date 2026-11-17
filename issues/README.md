@@ -1,6 +1,8 @@
 # Issues — rundown by repo
 
-Links only, per repo. Live upstream state verified 2026-11-17 against all open
+Links only, per repo — this page is also the PR map: every table pairs the
+issue with its PR and record (search `#2001` and you land on argent #1969).
+Live upstream state verified 2026-11-17 against all open
 issues and all 739 open PRs (title/body reference map). Records moved into
 per-repo folders 2026-11-17 (argent moved the same day); pre-move paths in
 `JOURNAL.md` are historical.
@@ -76,3 +78,7 @@ Status values: `triaged`, `ready for code`, `local commit`, `in progress`,
 
 Issue records are append-only in their activity log. The links above are the
 fast path; each record keeps its own dated log.
+
+Every record carries a lifecycle checklist pointer to
+[CHECKLIST.md](CHECKLIST.md), the single home of the triage → fix → gates →
+publish → review → close contract and the per-repo gate quick reference.
