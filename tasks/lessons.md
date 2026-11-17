@@ -30,3 +30,14 @@ Read at session start. Owner corrections land here, one dated line each.
   later. Only the open-PR body/title reference map counts as "no open PR";
   re-run it immediately before publishing, and announce intent on the issue
   before building.
+- 2026-11-17 — hubgan (Argent #2001 review) caught a regression my own PR shipped:
+  I constrained by a wire field (`size`) without reading its producer
+  (`ArtifactStore.register()` — a directory's stat entry, not the archive body).
+  Lesson: read the producer of every wire field before constraining by it;
+  audit the fixture space; cross-machine repro first — `docs/research/2026-11-17-swe-learning-argent-2001.md`.
+- 2026-11-17 — Owner: "before contributing you should always heavily study
+  past closed PRs and their review." Correction accepted and codified: the
+  pre-contribution gate (`docs/process.md` § Pre-contribution conventions
+  gate; `oss-repo-conventions` skill § gate + self-learning loop). Conventions
+  are derived from merged PRs per repo, dated, and stale ones are re-mined —
+  never inherited from memory.

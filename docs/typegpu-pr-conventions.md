@@ -16,6 +16,9 @@ Structural facts:
 2. No CLA gate found. No CLA workflow in `.github/workflows`, no CLA check in
    `gh pr checks 3378 --repo software-mansion/TypeGPU` or `gh pr checks 3252`.
 3. No required headings. Bodies are free-form prose; headings are optional.
+4. Merge method is squash everywhere, including releases — tags point at
+   1-parent Continuous-Releases bump commits (e.g. `v0.12.10` → `(#3328)`);
+   no merge or rebase merges observed anywhere in the sample (2026-11-17 mine).
 
 ## Hard gates (checked by the repo, not by taste)
 
@@ -38,27 +41,30 @@ Structural facts:
 5. CI checks observed on merged [#3378](https://github.com/software-mansion/TypeGPU/pull/3378):
    `Continuous Releases`, `build-and-publish`, `build-and-test` (5 jobs),
    `pullfrog`, `resolution-time`, `treeshake-test` (`gh pr checks 3378`).
-6. A human approval is needed. Bots only COMMENT: `copilot-pull-request-reviewer[bot]`
-   and `pullfrog[bot]`. Human APPROVED on [#3252](https://github.com/software-mansion/TypeGPU/pull/3252)
-   (cieplypolar, iwoplaza), [#3317](https://github.com/software-mansion/TypeGPU/pull/3317)
-   (cieplypolar, iwoplaza), [#3378](https://github.com/software-mansion/TypeGPU/pull/3378)
-   (iwoplaza), [#3307](https://github.com/software-mansion/TypeGPU/pull/3307)
-   (iwoplaza, aleksanderkatan, reczkok). Source: `gh api repos/software-mansion/TypeGPU/pulls/<n>/reviews`.
+6. A human approval is the norm. 26/27 recent community merges had ≥1 human
+   APPROVED (17/27 ≥2 distinct approvers); iwoplaza merges nearly all of them.
+   Exception observed 2026-11-17: #3265 merged with zero human approvals
+   (Copilot COMMENT only + an "Looks good!" issue comment). Treat the human
+   approval as required; expect the long tail — 6/27 waited ≥14 d, driven by
+   reviewer latency, not size. Source: 2026-11-17 merged-PR mine
+   (`docs/research/2026-11-17-typegpu-merged-prs-raw.md`).
 
 ## Title convention
 
 1. Conventional-commit prefix + colon + space + **Capitalized** sentence-case
-   summary. Prefixes observed in merged titles: `fix`, `feat`, `chore`, `docs`,
-   `refactor`, `test`, `perf`, `impr`, `bump` (merged-PR list via `gh api
-   repos/software-mansion/TypeGPU/pulls?state=closed&sort=updated`). `impr` is
-   TypeGPU's own "improvement" prefix.
+   summary. Prefixes observed in merged titles: `fix` (16/27), `feat` (5/27),
+   `chore` (2/27), `docs`, `perf`, `dev` (#2746, `dev: add fast-unit test
+   scripts …`). `impr` is TypeGPU's own "improvement" prefix. One merged title
+   carried no prefix at all: #2470 `@typegpu/geometry Improve line rendering
+   APIs`.
 2. Scope in parentheses between prefix and colon, no space after prefix:
    `fix(@typegpu/react): Always call \`use\` …` (#3378),
    `fix(tgpu-gen): Sort structs …` (#3317), `chore(@typegpu/prune): Add a build`
    (#3355), `feat(unplugin-typegpu): …` (#3009). Scoped packages use `@typegpu/x`,
    tools use a bare name (`tgpu-gen`, `unplugin-typegpu`).
-3. No issue number in the title. No merged title in the 100-PR sample carries one.
-   Both failed #3251 attempts deviated: [#3302](https://github.com/software-mansion/TypeGPU/pull/3302)
+3. No issue number in the title — as a rule, not a law. One merged title
+   carried one: #3168 `feat(@typegpu/sdf): … (#3063)`. Both failed #3251
+   attempts deviated: [#3302](https://github.com/software-mansion/TypeGPU/pull/3302)
    used a lowercase summary, [#3323](https://github.com/software-mansion/TypeGPU/pull/3323)
    appended ` (#3251)`.
 4. Issue titles follow the same shape: [#3251](https://github.com/software-mansion/TypeGPU/issues/3251)
@@ -212,6 +218,41 @@ Churn-prone / fatal:
    passed CI, yet closed itself after 8 days of bot-only review.
 3. Title deviations (#3302 lowercase; #3323 appended `#3251`).
 4. No red-first proof or no scope note — both present in the accepted #3252.
+
+## Evidence from merged community PRs (mined 2026-11-17)
+
+27 merged community PRs inspected (author ≠ org member/bot; `vende11s`
+excluded as SM work per bio; raw report:
+`docs/research/2026-11-17-typegpu-merged-prs-raw.md`). 417 PRs merged since
+2026-05-21 — community volume is real but small.
+
+- **Squash everywhere**, releases included (`v0.12.10` → 1-parent `(#3328)`).
+- **26/27 had ≥1 human APPROVED** (17/27 ≥2 distinct approvers); iwoplaza was
+  the merge actor on 24/27. #3265 (2026-10-23) merged with zero human reviews.
+- **CHANGES_REQUESTED is not a hard block.** #3168: cieplypolar CR'd with
+  inline `suggestion` blocks, author disagreed (zero-angle gradient), fixed
+  everything else, aleksanderkatan and iwoplaza APPROVED, merged — cieplypolar
+  never re-approved. #3307: held by a maintainer's own "Let's wait with this a
+  bit, we accidentally introduced some weird behavior" + snapshot mismatches;
+  resolved in 14 d.
+- **Small single-purpose PRs merge in <1 d** when unblocked: #3142 `fix:
+  support for-of over by-value array arguments` (0.2 d), #2558 (0.3 d), #3265
+  (0.5 d), #2996 red-first body (0.8 d), #2746 `dev:` prefix (1.0 d).
+- **Median open ≈ 3.0 d**; the long tail is maintainer latency, not size —
+  #2691 +436/-0 open 119 d (merged by aleksanderkatan), #2933 80.6 d
+  (conflicts), #2622 62.1 d, #2907 39.5 d, #2470 39.6 d, #2964 30.3 d.
+  6/27 waited ≥14 d. Size is no blocker (#3168 +263/-1, #2470 +271/-150).
+- **Merged-title distribution**: fix 16, feat 5, chore 2, docs 1, perf 1, dev 1
+  (#2746), one no-prefix (#2470). Issue refs in titles happen (#3168 `(#3063)`).
+- **Bots review within minutes** (Copilot +2–9 m, pullfrog +3–34 m), COMMENT
+  forever, never gate. Answer with a fix SHA in-thread; bots then stop.
+- **Maintainers pause community PRs during their own regressions** (#3307
+  hold). Don't take a hold as rejection; wait or nudge once.
+- **Maintainers amend/can-edit**: CONTRIBUTING asks for "Allow edits from
+  maintainers"; keep it on.
+- **Fastest accepted shape**: root-cause-first body + `Closes|Fixes #N` on the
+  closer line + exact commands and pass counts + red-first proof (#2996,
+  #3142, #3252) + AI line if AI was used (#3200 GPT-6.1 Sol merged).
 
 ## Checklist for OUR #3251 PR
 

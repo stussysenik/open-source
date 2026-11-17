@@ -121,3 +121,27 @@ ticked. A green you did not watch print is not done.
 - Red gate: repair and rerun; never suppress it.
 - Scope creep: open a second issue instead of widening the PR.
 - Changed mind: new dated journal entry marking the old decision superseded.
+
+## Pre-contribution conventions gate
+
+Before any commit, PR, review reply, or issue comment in a tracked target
+(argent, paradev, open-design, storybook, typegpu), the contributor must pass
+this gate — written after #2001 shipped a regression a reviewer found from a
+repo whose conventions we hadn't studied:
+
+1. Read the repo's conventions doc and per-clone skill
+   (`docs/<repo>-conventions.md` or its `docs/research/` precedent; clone-side
+   `.opencode/skills/<repo>-maintainer-conventions/SKILL.md`).
+2. It must be current: re-derived from that repo's ~30 most recently merged
+   community PRs (see `~/.agents/skills/oss-repo-conventions/SKILL.md` § Refresh
+   protocol). If the mine is older than 14 days — or doesn't exist — run the
+   mine first. Picking up a repo for the first time means the mine IS the
+   first task.
+3. Extract and check off, per repo: hard gates (CI checks that block),
+   title/body shape, who reviews, what they flag, merge method (merge vs
+   squash), maintainer-only labels, fork CI rules.
+4. Only then branch. A PR opened without this gate is refused here.
+
+The rule exists because reviews are learned, not inherited: `docs/research/`
+holds the evidence; `tasks/lessons.md` carries the corrections; the skills
+carry the index. None of it loads itself — the gate does.

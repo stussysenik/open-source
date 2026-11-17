@@ -138,3 +138,40 @@ git fixtures fail at `git update-ref` status 129.
 2. Issues #9271, PRs #6871, #9317, #9821, #9807, #9822, #9815.
 3. GitHub REST docs, "Update a pull request" — `state: open` reopens.
 4. Read on 2026-11-16. Recheck before relying on anything time-sensitive.
+
+## Evidence from merged community PRs (mined 2026-11-17)
+
+30 most recent merged community PRs (CONTRIBUTOR, span 2026-09-25→2026-11-16;
+raw report: `docs/research/2026-11-17-paradev-merged-prs-raw.md`). Merge
+volume is high (~2500 in 120 days) but community merges are rare.
+
+- **30/30 squash-merged**; commit subject = PR title + ` (#n)`.
+- **23/30 merged with zero human review.** Bots triage (CodeRabbit/cubic/
+  greptile-apps); 6/30 had human APPROVED, all from maintainers (Kitenite ×4,
+  saddlepaddle ×2). One CHANGES_REQUESTED (saddlepaddle on #9651: "should be
+  an API fix, not a CLI fallback") → author split the API fix into #9699,
+  stacked, both merged same-day.
+- **Median turnaround 13.2h**; approval → merge in minutes. No SLA; slow PRs
+  sat with unanswered changes-requested.
+- **Size is no blocker**: median +112/4 files; +10186 and +21798 merged.
+- **Zero labels on all 30** — labels are not how this repo gates community PRs.
+- **CI red is blocking**: saddlepaddle's review starts from CI failures
+  ("The first two are why CI is red" — lint + `no-snapshot-fields-for-queries`).
+  Fix CI before asking for review.
+- **Maintainer reflexes**: Kitenite = verify tests fail-without/pass-with,
+  approve. saddlepaddle = architecture fit (API vs CLI fallback), snapshot
+  guards (`resolveGithubRepo` over allowlist), UX copy with parameters, exact
+  copy implementation.
+- **Author style that merges**: "Thanks for the reviews. Addressed in `<sha>`"
+  + per-bot point-by-point fixes with file:line. Reasoned pushback does not
+  block merge (#9439, #8102) — keep it short and data-backed. Stacked PRs are
+  accepted when scope is the problem.
+- **Screenshots strongly expected** (CONTRIBUTING: before/after for bug fixes;
+  faster review); 9829 included "See difference." images, 9439 included 4.
+- **Maintainers amend community branches in place** (8102) — hence
+  "Allow edits from maintainers" materially speeds review.
+- **CLA**: comment-sign once per account; `CLAAssistant` present on ~20/30
+  merges since Oct 26 — 3 merged with it FAILURE (9169, 9502, 9503), cause
+  unverified. Stay green anyway; we don't gamble on maintainer override.
+- **Local dev** needs a Paradev workspace + `./.paradev/setup.local.sh` +
+  `bun run dev`; no Neon/third-party credentials needed.

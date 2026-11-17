@@ -804,3 +804,141 @@ marking the old one superseded.
   fails, green 2/2, adjacent suites 10 files/57 tests, typecheck+guard exit 0.
   Not pushed; PR scope deliberately excludes the list bound and the
   awaiting-input index. Details in `issues/open-design/open-design-9487.md`.
+- 2026-11-17 — Argent #2001 Docker check done for real: the dead VM was worked
+  around with a scratch `colima` profile (`repro`, aarch64, 3 GiB disk) — now
+  deleted; default profile and `colima` docker context restored. Inside
+  node:24-alpine, the real origin/main transport route streamed a real 8.9 MB
+  Instruments `.trace` (registered by the real `ArtifactStore.register()`,
+  declared size 320 bytes) to the client over colima port-forward. Branch
+  client (the PR's code): extracted trace byte-identical to source (`diff -r`
+  clean). Merged-state client (origin/main + fix, sends zstd Accept): same,
+  zstd body 1,085,029 B vs gzip 2,311,723 B. Scratch dir ~/argent-wire-repro
+  removed. Still not covered: `native-profiler-stop` against a live iOS
+  simulator inside a Linux container (xctrace is macOS-only) — the download
+  path is identical regardless of how the bundle is produced.
+- 2026-11-17 — Wrote `docs/research/2026-11-17-swe-learning-argent-2001.md`:
+  an ELI19 manual for OSS delivery aimed at argent-shaped work — reproduce the
+  reporter's world before claiming "fixed", the three artifact code paths
+  (local in-place / cache download / durable save), the pre-push checklist,
+  and the honest-gaps rule for reply culture. Nothing published.
+- 2026-11-17 — Distilled the Argent #2001 review failure into durable memory:
+  new section in `docs/research/2026-11-17-swe-learning-argent-2001.md`
+  ("Finding what the reviewer finds — before they do"), one LEARNING.md line,
+  one tasks/lessons.md line, and one §16 index row in ULTIMATE.md
+  (`wire-contract` entry, verified against the §17 agent-append grant).
+  RULES.md already carried `reviewer-think-first` (owner-pasted today) —
+  untouched.
+- 2026-11-17 — Made OSS-target knowledge "hot": wrote repo-scoped skills for all
+  five tracked clones (`.opencode/skills/<repo>-maintainer-conventions/SKILL.md`,
+  untracked; cold-storage no more when cwd is the clone), plus a global skill
+  `oss-repo-conventions` in `~/.agents/skills/` that the harness loaded into
+  this very session. ULTIMATE.md §15 would gain a pointer line if the owner
+  approves the exact diff proposed in chat; RULES.md stays owner-edited.
+- 2026-11-17 — Added the "Refresh protocol" to `~/.agents/skills/oss-repo-conventions/SKILL.md`:
+  the mining ritual (merged-PR sweep, gh commands, extraction, skill rewrite,
+  staleness signals). Skills are hot (loaded), not self-learning — freshness is
+  a deliberate pass; paradev and open-design raw mines are running for the
+  first full refresh.
+- 2026-11-17 — Codified the self-learning loop as an enforcement gate, not a
+  vibe: `docs/process.md` gained "Pre-contribution conventions gate" (4 steps,
+  refuses PRs opened without current per-repo mining); `oss-repo-conventions`
+  skill gained the OBSERVE → ENCODE → ENFORCE → PRUNE loop and a mandatory
+  pre-contribution gate section. Pending: the two background mines
+  (paradev, open-design) feed the first full refresh; ULTIMATE.md §15 pointer
+  still needs owner yes.
+- 2026-11-17 — Added `ULTIMATE.md` §18 "The external-repo gate" (commit
+  `26331cd` in ~/Desktop/ULTIMATE.md, ahead 3, unpushed): existing repos are
+  guest roles inside proven processes — mined merged PRs are the spec,
+  reviewer-think-first is the loop, self-learning is a gate not a daemon.
+  Also sharpened `oss-repo-conventions` skill's why-block; ULTIMATE.md edit is
+  subject to owner veto (owner directed the placement this turn).
+- 2026-11-17 — Paradev merged-PR mine completed (30 community PRs, raw report
+  `docs/research/2026-11-17-paradev-merged-prs-raw.md`). Distilled into
+  `docs/paradev-conventions.md` (evidence section, dated), the paradev clone
+  skill (hard facts), LEARNING.md. Open-design mine still pending.
+- 2026-11-17 — Wrote `docs/oss-playbook.md`: the universal, lasting OSS
+  contribution playbook (§1–11: gate, first-hour landing, change rules, the
+  L0–L6 verification ladder, universal code-quality floor, repo classes and
+  signature gates, reviewer-reply protocol, learning propagation, time budgets,
+  anti-patterns). Wired hot: global skill now points at it; ULTIMATE.md §18
+  canonical-home line updated and committed as `a6fed12`. Paradev refresh
+  (mine 2026-11-17) already distilled; open-design mine pending.
+- 2026-11-17 — Autopsy of argent #2001 ("wasn't it obvious?"): all six signals
+  that would have caught the regression existed in-repo before the PR cut,
+  incl. the client file's own `size/mtime are meaningless for a dir` comment
+  100 lines above the edit; the defect was missing integration, not missing
+  data. Forensic table appended to the swe-learning doc.
+- 2026-11-17 — Playbook sweep of the target shortlist (`docs/research/2026-11-17-playbook-sweep-shortlist.md`):
+  onlook reject reaffirmed (dormant ~4 months); fumadocs ADOPTED as next target (pjborowiecki #3856/#3857 merged 11-14); openui HOLD (author_association unverified); penpot and opencode WATCH (open lanes, CLA/CI check first); redux-devtools REJECT (maintainer-only cadence); the five tracked repos unchanged. Three merged-PR mines launched (argent, typegpu, storybook); open-design mine still running.
+- 2026-11-17 — Argent records moved into `issues/argent/` per owner ask; the
+  concurrent track's uncommitted edits rode along (`git mv`, no content
+  change). Living docs swept to the new paths; pre-move paths in this journal
+  stay historical. Enforced the layout as a contract: `docs/structure.md`
+  § Enforcement (one home per file type; new top-level/`docs/` subfolder needs
+  owner yes; mechanical `git ls-files | cut -d/ -f1 | sort | uniq -c` check —
+  run, clean), README Layout updated, AGENTS.md gained the layout delta.
+  Tracked-tree violations on disk right now: none. Strays: `server.log`
+  (untracked, offer for deletion) and owner's `RULES.md` (hands-off).
+- 2026-11-17 — TypeGPU merged-PR mine completed (27 community PRs; 417 merged
+  since 2026-05-21; raw report `docs/research/2026-11-17-typegpu-merged-prs-raw.md`).
+  Distilled into `docs/typegpu-pr-conventions.md` (squash-everywhere, gate-6
+  exception, title exceptions incl. `dev:` and #3168's issue ref, new dated
+  evidence section) and the typegpu clone skill; LEARNING.md updated.
+  Argent and storybook mines + staff-eng/OSS materials research still running;
+  open-design mine still pending since earlier.
+- 2026-11-17 — Argent merged-PR mine completed (30 community PRs; raw report
+  `docs/research/2026-11-17-argent-merged-prs-raw.md`). Encoded as the new
+  `docs/argent-pr-conventions.md` (the missing instance doc — merge mechanics,
+  measurement-first review culture, per-type bars, fork action_required
+  reality) and the argent clone skill; LEARNING.md updated. Playbook §7 row
+  still to tighten from these facts.
+- 2026-11-17 — Open-design mine encoded as the new `docs/open-design-conventions.md`
+  (squash-on-merge, merge queue, lefarcen triage → Looper pool review →
+  ivy-ting/AmyShang-alt QA gate; QA queue is the bottleneck; template sections
+  mandatory; ~one blocking edge per PR, answer with repro + fix SHA;
+  skip-validation only for docs/test/i18n); the open-design clone skill and
+  LEARNING.md updated. Raw report: `docs/research/2026-11-17-open-design-merged-prs-raw.md`.
+- 2026-11-17 — Staff-eng/OSS canonical materials research completed
+  (`docs/research/2026-11-17-staff-eng-oss-materials.md`, 25 sources fetched).
+  Deltas folded into `docs/oss-playbook.md`: contributor-poker framing (§1),
+  watch-before-work + Community Standards checklist (§2/§3), docs-in-patch +
+  self-contained description + over-engineering (§4), trivial-for-maintainer
+  repro (§5), why-not-what comments (§6), LLM-policy repo class row (§7),
+  no-force-push/one-bump-no-@-mention (§8), re-invited-contributor crediting
+  (§9), ≤3-day reframed as our stop-loss (§10), undefended-AI anti-pattern
+  (§11). No playbook fact removed; all additions trace to S-numbers in the
+  research file.
+- 2026-11-17 — Storybook merged-PR mine completed (30 most recent community
+  merges; 1003 merged in 120 d, ~12% community; raw report
+  `docs/research/2026-11-17-storybook-merged-prs-raw.md`). Encoded into
+  `docs/storybook-pr-conventions.md` (new dated evidence section — merge
+  commits confirmed 47/47, three-stage review bot, reviewer panel, Danger
+  bypass behavior, label asks) and the storybook clone skill; LEARNING.md
+  updated. Every tracked repo's conventions are now backed by a fresh mine:
+  paradev, typegpu, open-design, argent, storybook.
+- 2026-11-17 — Owner asked for the staff-eng/OSS sources as a human
+  literature-review packet and named the gap in the mining stance: it was
+  quantitative, not qualitative. Added `docs/oss-reading-guide.md`:
+  ordered human reading path (23 sources, core/staff/review/OSS-mechanics/
+  LLM-era groups) plus the per-repo causal synthesis (argent
+  hardware-truth, open-design QA batching, paradev CI-CLA-trust pipeline,
+  typegpu single-maintainer taste, storybook scale-forced process, and the
+  cross-repo pattern: every gate prices which diff gets human attention).
+  Playbook §2 now requires verbatim review-thread reading before numbers.
+  OSS-materials research doc stays the agent-facing gap analysis.
+- 2026-11-17 — Owner: mine all tracked repos for review-first-thinking — the
+  maintainer's budget per repo, the failures that were preventable, and what
+  "we're helping always" means mechanically. Added
+  `docs/reviewer-think-first.md` (five repos, each with budget / preventable
+  cases from the mines and our own arc / pre-review checklist / reply shape)
+  plus the universal preventability table and the six-point help protocol;
+  fuma/opencode/penpot explicitly parked as unmined. Wired as the §8 companion
+  of `docs/oss-playbook.md`; reading guide cross-linked; LEARNING.md updated.
+- 2026-11-17 — Owner asked to go deeper into the #2001 preventable claim.
+  Wrote `docs/research/2026-11-17-argent-2001-shadow-review.md`: arc
+  reconstruction, per-signal failure reasons, the shadow mine (what argent's
+  30 merged + closed PRs would have taught — #783's measurement demand,
+  #843's hardware truth, #1439's release-reality check, #954's sweep — and
+  what they cannot: runtime facts live in source and on hardware, not in PR
+  history), the six-item missing-knowledge inventory, and the now-binding
+  three-leg protocol (posture / fact / truth) wired into the playbook.

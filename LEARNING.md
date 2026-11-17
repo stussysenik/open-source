@@ -47,3 +47,59 @@ A changed mind is a new line marking the old one superseded, never an edit.
   review auto-re-fires on push. Implication: make the full data path visible
   in the PR (route/handler/normalizer, not just the diff's happy path) and
   never claim an end-to-end property the diff doesn't visibly wire.
+- 2026-11-17 — A green suite proves nothing about the class of bug that lives
+  at a machine boundary; PR #2001 was 321/321 green with the regression in it.
+  Verify at the seam (wire, filesystem, network), not at the nearest
+  convenient layer; a test file with only one value per dimension (every
+  archive fixture at `size: 0`) is a coverage hole hiding in plain sight.
+  Fix shape: archives take the hard ceiling, single files cap at the declared
+  size; the full lesson is in `docs/research/2026-11-17-swe-learning-argent-2001.md`.
+- 2026-11-17 — Before contributing to a target OSS repo, the contributor must
+  heavily study that repo's merged PRs and review threads — the reviewer's
+  reflexes are the repo's actual rules. Study is evidence, not taste: mine the
+  ~30 most recent merged community PRs, extract gates/reviewers/merge method/
+  body shape, date it, re-mine within 14 days, and refuse to open a PR without
+  it (`docs/process.md` § Pre-contribution conventions gate).
+- 2026-11-17 — ParadevAI/Paradev community merges: squash-only; 23/30 recent
+  community PRs merged with zero human review; CI red is the real gate
+  (saddlepaddle reviews CI first); size is no blocker (+10k/+21k merged);
+  screenshots measurably faster reviews; zero labels on all 30 — labels are a
+  Storybook thing, not Paradev; split scope problems into stacked PRs
+  (#9651 → #9699); reasoned pushback doesn't block merge.
+- 2026-11-17 — TypeGPU merges: squash everywhere (releases too); 26/27 recent
+  community PRs needed ≥1 human APPROVED (iwoplaza merges ~all); #3265 merged
+  with zero human approvals; CHANGES_REQUESTED is not a block (#3168 merged
+  with cieplypolar's CR standing); long tail = maintainer latency, not size;
+  small root-cause + red-first + exact-counts PRs merge in <1 d;
+  maintainers hold community PRs during their own regressions (#3307).
+- 2026-11-17 — Argent merges: squash 30/30, zero labels, no CLA/template; hubgan/filip131311/latekvo carry the merges; measurement-first reviews (devices, bytes, argv); docs same-PR or "no docs needed" line; first-time forks sit at action_required until a maintainer approves CI once; docs-accuracy nits block; maintainers fix forward on branches.
+- 2026-11-17 — Staff-eng/OSS canonicals converge on: disclosure-required for tool-generated content, undefended AI output gets rejected without detailed review (kernel/Zig/curl), contributor-poker — maintainers bet on the person, earn re-merge; docs same patch (Django/kernel); never force-push after review starts; one polite bump after a week, no @-mention; our ≤3-day budget is a stop-loss, not repo expectation.
+- 2026-11-17 — Storybook: merge commits always (47/47); reviewers are
+  valentinpalkovic + ndelangen (shilman/yannbf/brendonco zero); new
+  storybook-contribution-review[bot] runs Architecture→code-quality→Runtime
+  verification per push and can flip APPROVED→CHANGES_REQUESTED on CI red
+  (#36754); qa/manual-testing/title Danger failures bypass by maintainer
+  discretion (9/30); ask for `bug` + qa label — authors can't self-apply
+  (#37044); `review:verified` is maintainer-applied; agent-scan:automated
+  does NOT block; CI is the real gate; CLI community bugfixes merge in 2–39h.
+- 2026-11-17 — Owner correction: the merged-PR mine must be qualitative first —
+  why the process is shaped this way, economics of maintainer attention —
+  with numbers only as navigation. Verbatim review threads (5–10 per repo)
+  are mandatory reading before analysis; the "why" synthesis now lives in
+  `docs/oss-reading-guide.md` (human packet) and is enforced in playbook §2.
+- 2026-11-17 — Reviewer-think-first, per repo: every tracked repo has a
+  documented maintainer-attention budget (argent=hardware truth, paradev=CI
+  as review, typegpu=one maintainer's taste, storybook=process-replaced
+  judgment, open-design=batched QA after deep review) plus the preventable
+  failures that reached them and the pre-review checklist that absorbs the
+  cost we can absorb (`docs/reviewer-think-first.md`). We're helping always
+  = arrive with the reviewer's first ten minutes already spent.
+- 2026-11-17 — #2001 deep dive (`docs/research/2026-11-17-argent-2001-shadow-review.md`):
+  the miss was not missing data — six in-repo signals existed; it was missing
+  *posture* (never read the mined argent review culture: hubgan demands
+  measurement), missing *fact* (never read `register()`), missing *truth*
+  (never ran the wire path). The three-leg protocol: posture (mine + 5–10
+  verbatim review threads), fact (producer check, callers enumerated,
+  invariant stated), truth (boundary repro or explicit unverified). The mine
+  cannot teach runtime facts — it teaches how to review the class; asking it
+  for the answer is a category error.

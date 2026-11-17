@@ -20,3 +20,11 @@ excluding bots, dependency bumps, and org members. Measured 2026-11-16.
 - `mistralai/mistral-vibe` — no community PRs.
 - `shadcn-ui/ui` 1477h, `radix-ui/primitives` 828h, `nuxt/nuxt` 472h,
   `mui/material-ui` 139h — too slow to be worth the ramp.
+
+## Playbook sweep 2026-11-17
+
+Applied the §2/§7/§10 gates to every candidate. onlook reject reaffirmed.
+Adopted fumadocs as the next target (needs its own mine before first PR).
+Held openui (author_association check needed). penpot and opencode moved to
+WATCH (open lanes, verify CLA/CI first). Details and sources:
+`docs/research/2026-11-17-playbook-sweep-shortlist.md`.

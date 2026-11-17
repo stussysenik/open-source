@@ -531,3 +531,53 @@ The `agent-scan:automated` label cannot be changed by a body edit.
 
 Non-body gap: add one label `bug` and one QA label; Danger currently fails both
 checks ([37487](https://github.com/storybookjs/storybook/pull/37487#issuecomment-6928309434)).
+
+## Evidence from merged community PRs (mined 2026-11-17)
+
+Refresh of this doc against the 30 most recent merged community PRs
+(span 2026-09-08→2026-11-16; raw report:
+`docs/research/2026-11-17-storybook-merged-prs-raw.md`). 1003 merged PRs in
+the window, ~12% community (122); our two open PRs sit inside the
+`agent-scan:automated` bucket, which merged 5/30 — the label is not
+merge-blocking.
+
+- **Merge = merge commit, 47/47 detail-fetched.** Never squash.
+- **Reviewers who actually review**: `valentinpalkovic` 22/30, `ndelangen` 5/30,
+  `jonniebigodes` 2/30 (docs), `storybook-contribution-review[bot]` 2/30,
+  `Sidnioulz` 1, `kylegach` 1. `shilman`/`yannbf`/`brendonco`: zero reviews —
+  route to valentinpalkovic/ndelangen.
+- **NEW gate — three-stage review bot** (`storybook-contribution-review[bot]`):
+  Architecture → Thermo-nuclear code-quality → Runtime verification, as
+  APPROVED/CHANGES_REQUESTED. Restarts from stage 1 per push; **can flip
+  APPROVED→CHANGES_REQUESTED post-approval** when CI goes red (#36754).
+  Fork PRs hit it automatically; expect every push to be a fresh cycle.
+- **`review:verified` on 28/30** — maintainer-applied at merge; do not ask for
+  it. Ask for `bug` + `qa:skip`/`qa:needed` instead (authors can't apply
+  labels — #37044 verbatim; maintainers applied post-open).
+- **9/30 merged with red Danger** — qa-label ×4, `#### Manual testing` ×3,
+  title ×1, one post-hoc qa; title failures bypass freely. Danger is a
+  maintainer-discretion signal, not a hard block.
+- **CI is the real gate** — the review bot blocks on `typescript-validation`
+  alone (#36754); `circleci-completion` red = not mergeable regardless of
+  approvals. Fork PRs may carry red CI from unrelated jobs; ask before
+  chasing sandbox-job reds (e.g. `next-js-latest` useRouter — the bot itself
+  flagged it as unrelated).
+- **CHANGES_REQUESTED loops (4 in 47)** all resolve via additive commits +
+  re-review; nobody argued a finding down. #36231 ran 52 days (largest loop,
+  Sidnioulz), #36754 ran 4 rounds.
+- **Danger manual-testing for first-timers**: the three-stage bot can run the
+  reproduction itself and post results — wait for it, don't bypass.
+- **Maintainers push onto external branches** (#37288, #37044, #37348 verified
+  via commits API) — small fixes may arrive pre-patched by maintainers.
+- **CLI community bugfix cadence ≈ weekly**; 6 concrete analogues merged
+  (#37394, #37443, #37380, #37348, #37374, #36384) — ≤147 LOC, one
+  change-type label, maintainer-approved, merge commit; ours (#37487/#37488)
+  match this shape. Median created→merged 66h; fast cohort 2–39h when
+  valentinpalkovic picks it up.
+- **Labels at merge**: `ci:*` 30/30; exactly one change-type (bug 18, docs 5,
+  build 3); `qa:` skip 19 / needed 7 / none 4; `agent-scan` human 19 /
+  automated 5 / none 4.
+- **No CLA/DCO** anywhere in the 47-PR sample.
+- **AI contribution rule stands**: disclose the tool; fully AI-generated PRs
+  closed after 3 days without a real person. We disclose OpenCode; a human
+  (owner) answers in-thread — that is the rule's letter and spirit.
