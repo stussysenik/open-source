@@ -116,3 +116,15 @@ parser state; older snapshots are sanitized without a reply.
 ## Lifecycle checklist
 
 - Lifecycle contract: `../CHECKLIST.md`. Current step: Step 4 — Publish (local commit 3896a3a51, unpublished).
+
+## Published
+
+- 2026-11-17 — Verified against current upstream `main` (`0f39bae78`, post-#9875):
+
+  branch cherry-picks clean; `bun run lint` 0; `bun run typecheck` 42/42;
+  `bun test packages/pty-daemon` — 202 pass / 3 `PTY tree kill` timeouts; the
+  same three timeouts and 8 unhandled `ENOENT`/`trustd` errors appear on a
+  clean `main` run (189 pass). No regression; the 13 new tests are the delta.
+  Fork branch already carried the commit (`3896a3a51`); no upstream PR
+  cross-references the issue. Approved by owner; published as PR #9888,
+  maintainer edits on, CLA pass. Step 4 complete.

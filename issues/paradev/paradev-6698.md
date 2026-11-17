@@ -96,3 +96,13 @@ its length so the seq anchors stay valid.
 ## Lifecycle checklist
 
 - Lifecycle contract: `../CHECKLIST.md`. Current step: Step 4 — Publish (local commit 5dc64843e, unpublished).
+
+## Published
+
+- 2026-11-17 — Verified against current upstream `main` (`0f39bae78`, post-#9875):
+
+  branch cherry-picks clean; `bun run lint` 0; `bun run typecheck` 42/42;
+  `bun test packages/host-service` 2925 pass / 0 fail. Fork branch already
+  carried the commit (`5dc64843e`); no upstream PR cross-references the issue.
+  Approved by owner; published as PR #9887, maintainer edits on, CLA pass.
+  Step 4 complete.

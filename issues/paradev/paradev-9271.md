@@ -210,3 +210,21 @@ Owner-only body edits still pending: `Fix for #9271` → `Fixes #9271`, and
 ## Lifecycle checklist
 
 - Lifecycle contract: `../CHECKLIST.md`. Current step: Step 5 — Review (PR #9821 open; CLA PASS; waiting on maintainer; body edits pending owner).
+
+## Paste-ready #9821 follow-up (owner posts; agent must not)
+
+Body edits, then a retrigger comment:
+
+1. Replace `Fix for #9271` with `Fixes #9271`.
+2. Replace the stale `One concern, three files` checklist line with the
+   upstream CLA item: `- [x] I have signed the CLA`. Checked is honest here:
+   you signed on 2026-11-16 (CLAAssistant PASS, and your signature comment at
+   2026-11-16T18:08). If you would rather mirror the unticked-CLA merges
+   precedent (#9481 merged with the box unticked), leave it unticked — either
+   is accepted upstream; the stale invented line is the only real defect.
+3. Comment: `@coderabbitai review` to re-run CodeRabbit on the current head.
+
+Do not edit the PR yourself as an agent; paste both in your own words.
+
+Why: the shown red is the `completed/cancelled` run from 2026-11-16T15:19,
+when the PR was closed mid-review; reopening at 18:08 did not re-trigger it.

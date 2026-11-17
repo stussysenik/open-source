@@ -53,14 +53,19 @@
   `agent-scan:automated`, so a real person must respond within 3 days or it
   auto-closes. Owner acts: respond on the PR, get the two labels applied, reply
   to human review. Records: `issues/storybook/storybook-37381*.md`.
-- Code-ready local PRs, none pushed or submitted:
-  - `Paradev #9288` → branch `fix/daemon-identity-replies` @ `3896a3a51`.
-    Late tmux identification replies typed into the pane. Daemon answers at
-    the PTY source and strips them from replay. Draft body and the #6698
-    relationship in `issues/paradev/paradev-9288.md`.
-  - `Paradev #6698` → branch `fix/replay-query-sanitize` @ `5dc64843e`.
-    Best merge odds of the new work: no open PR, severe replayed-query bug,
-    pure length-preserving sanitizer. Draft body in `issues/paradev/paradev-6698.md`.
+- LIVE: Paradev PR #9887 `fix(terminal): silence replayed queries` (#6698),
+  published 2026-11-17, open, MERGEABLE, maintainer edits on, CLA pass.
+  Verified against current upstream `main` (`0f39bae78`): cherry-pick clean,
+  lint 0, typecheck 42/42, host-service 2925 pass / 0 fail.
+  Record: `issues/paradev/paradev-6698.md`.
+- LIVE: Paradev PR #9888 `fix(pty-daemon): answer identity queries early`
+  (#9288), published 2026-11-17, open, MERGEABLE, maintainer edits on, CLA
+  pass. Verified against current `main`: cherry-pick clean, lint 0,
+  typecheck 42/42, daemon suite 202 pass + 13 new tests; the 3 `PTY tree
+  kill` timeouts and 8 unhandled ENOENT/trustd errors reproduce identically
+  on clean `main` (189 pass) — no regression.
+  Record: `issues/paradev/paradev-9288.md`.
+- Code-ready local PR, not yet pushed or submitted:
   - `Paradev #8930` → branch `fix/markdown-scroll-restore` @ `fa620737e`.
     Upstream: claimed by `sharmis-tp` on the issue 2026-11-04, no upstream PR
     yet (checked 2026-11-17 against all open PRs). Highest remaining merge

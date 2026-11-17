@@ -952,3 +952,15 @@ marking the old one superseded.
 - 2026-11-17 — Storybook #37381 → PR #37487 review round 1 (bot, architecture + code quality) addressed locally on `fix/story-sort-error-file` @ `c6974e7` (2 blocking items: `previewConfigPath` now read from `TransformOptions`; all preview-side problems decided in `check` incl. the non-static `storySort` case; copy: `from <preview>` wording, `See MIGRATION` dropped; tests: whole-failure `toEqual` + preview-path stringContaining, main-side negative, #37381 computed-in-parameters fixture pinned as success — shape scratch-verified 5 variants). Gates: 78/78 targeted, 757/757 automigrate, fmt/lint/tsc exit 0. Branch unpushed — publishing gate. GitHub review-thread replies drafted, not posted. See `issues/storybook/storybook-37381.md`.
 - 2026-11-17 — Owner caught that I planned to author Storybook #37487 review replies myself; `agent-scan:automated` + `CONTRIBUTING.md` require a real person to answer in-thread. Fixed the gate itself: `oss-repo-conventions` now fires at task open on any tracked-repo mention (including review triage) and states "agent drafts, owner posts"; per-clone Storybook skill and `docs/process.md` carry the same hard rule; correction in `tasks/lessons.md`. No GitHub posts, no fork push. See `issues/storybook/storybook-37381.md`.
 - 2026-11-17 — Owner approved publishing: pushed `a6ce54a fix(process): gate human replies` to `origin/main` and `c6974e7 CLI: Name the preview file for non-static storySort` to `stussysenik/storybook` `fix/story-sort-error-file` (fork head verified at c6974e7). PR #37487 reply drafts handed to owner — author posts, agent does not. Issue record updated. See `issues/storybook/storybook-37381.md`.
+- 2026-11-17 — Owner approved publishing the two ready Paradev work items.
+  Both branches turned out to be already pushed to the fork at `5dc64843e`
+  and `3896a3a51` (verified `git ls-remote`), so publishing was open–PR only.
+  Verified each against current upstream `main` (`0f39bae78`): both cherry-pick
+  clean (post-#9875 v1 desktop deletion does not touch them); #6698 lint 0,
+  typecheck 42/42, host-service 2925 pass; #9288 lint 0, typecheck 42/42,
+  daemon 202 pass + 13 new tests; clean-`main` control run reproduces the 3
+  `PTY tree kill` timeouts and 8 ENOENT/trustd unhandled errors (189 pass), so
+  no regression. Published PR #9887 and #9888 with maintainer edits on,
+  CLA pass. No reviewer replies posted; `#9821` body edits + CodeRabbit
+  retrigger were drafted at `issues/paradev/paradev-9271.md` for the owner to
+  paste. #8930 stays parked behind sharmis-tp's claim.

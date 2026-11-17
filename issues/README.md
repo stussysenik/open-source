@@ -11,8 +11,8 @@ per-repo folders 2026-11-17 (argent moved the same day); pre-move paths in
 
 | Issue | State (2026-11-17) | PR | Record |
 |---|---|---|---|
-| [#6698](https://github.com/ParadevAI/Paradev/issues/6698) | open, unclaimed, no upstream PR | — | [paradev/paradev-6698.md](paradev/paradev-6698.md) |
-| [#9288](https://github.com/ParadevAI/Paradev/issues/9288) | open, unclaimed, no upstream PR | — | [paradev/paradev-9288.md](paradev/paradev-9288.md) |
+| [#6698](https://github.com/ParadevAI/Paradev/issues/6698) | open; PR #9887 (ours), maintainer edits on | [#9887](https://github.com/ParadevAI/Paradev/pull/9887) | [paradev/paradev-6698.md](paradev/paradev-6698.md) |
+| [#9288](https://github.com/ParadevAI/Paradev/issues/9288) | open; PR #9888 (ours), maintainer edits on, complementary to #6698 | [#9888](https://github.com/ParadevAI/Paradev/pull/9888) | [paradev/paradev-9288.md](paradev/paradev-9288.md) |
 | [#8930](https://github.com/ParadevAI/Paradev/issues/8930) | open; claimed by sharmis-tp 2026-11-04, no PR yet | — | [paradev/paradev-8930.md](paradev/paradev-8930.md) |
 | [#9039](https://github.com/ParadevAI/Paradev/issues/9039) | open; open PR #9130 fixes it; #9052 removes the setting | [#9130](https://github.com/ParadevAI/Paradev/pull/9130) (not ours) | [paradev/paradev-9039.md](paradev/paradev-9039.md) |
 | [#9683](https://github.com/ParadevAI/Paradev/issues/9683) | open; open PR #9850 fixes it | [#9850](https://github.com/ParadevAI/Paradev/pull/9850) (not ours) | [paradev/paradev-9683.md](paradev/paradev-9683.md) |
@@ -20,9 +20,7 @@ per-repo folders 2026-11-17 (argent moved the same day); pre-move paths in
 | [#4987](https://github.com/ParadevAI/Paradev/issues/4987) | open; blocked | [#9489](https://github.com/ParadevAI/Paradev/pull/9489) (not ours, fixes it) | [paradev/paradev-4987-blocked.md](paradev/paradev-4987-blocked.md) |
 | [#9669](https://github.com/ParadevAI/Paradev/issues/9669) | open, deferred | — | no record yet |
 
-Our local commits, unpublished: #6698 `5dc64843e`, #9288 `3896a3a51`, #8930
-`fa620737e`. Duplicates, do not publish: `eca8284c0` (#9039) and `b47c70fbc`
-(#9683). PR body drafts live inside each record.
+Our published PRs: #6698 → [#9887](https://github.com/ParadevAI/Paradev/pull/9887), #9288 → [#9888](https://github.com/ParadevAI/Paradev/pull/9888), both 2026-11-17. Still local: #8930 `fa620737e`. Duplicates, do not publish: `eca8284c0` (#9039) and `b47c70fbc` (#9683). PR body drafts live inside each record.
 
 ## storybookjs/storybook
 
