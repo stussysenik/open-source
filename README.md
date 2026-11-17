@@ -23,7 +23,7 @@ carries deltas only.
 - `docs/problem-solution.md` — dated campaign context and progress
 - `docs/structure.md` — current layout and the multi-project shape
 - `issues/` — one record per issue, sorted into a per-repo folder (`paradev/`,
-  `storybook/`, `typegpu/`, `open-design/`, `argent/` pending), with `README.md`
+  `storybook/`, `typegpu/`, `open-design/`, `argent/`), with `README.md`
   as the link-only rundown per repo
 - `notes/` — owner-written markdown, hands-off
 - `targets/shortlist.md` — selected and rejected repos

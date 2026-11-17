@@ -85,7 +85,7 @@
   `readCapped` with a declared-size cap (2 GiB ceiling for size-0 bundles).
   Gates green: 52/52 targeted, 321 pass + 1 skip, build/knip/typecheck/lint
   PASS; 300 MB repro now streams 2 MB. Body and follow-up loop:
-  `issues/argent-1969-pr.md`. Record: `issues/argent-1969.md`. No reviewer
+  `issues/argent/argent-1969-pr.md`. Record: `issues/argent/argent-1969.md`. No reviewer
   replies without a fresh owner yes.
 - LIVE: Argent PR #2002 (issue #1971), published 2026-11-16, open, MERGEABLE.
   Fork `stussysenik/argent`, branch `fix/upload-stream-fd-leak` at `63858cbb`;
@@ -93,8 +93,8 @@
   archive's read stream when `fetch` rejects before reading it. Rebased onto
   `main` `9256fe2` (#1299) before push; RED re-confirmed, 26/26 targeted,
   326 pass + 1 skip, build/knip/typecheck/lint PASS, fd repro +3 not +20.
-  Body, live state and follow-up loop: `issues/argent-1971-pr.md`. Record:
-  `issues/argent-1971.md`. No reviewer replies without a fresh owner yes.
+  Body, live state and follow-up loop: `issues/argent/argent-1971-pr.md`. Record:
+  `issues/argent/argent-1971.md`. No reviewer replies without a fresh owner yes.
   Six fork-PR CI runs are `action_required` — maintainer must approve them;
   same state on PR #2001. All PR-controlled gates are green locally.
 - LIVE: Paradev PR #9821 — body still carries two pending owner edits
@@ -119,7 +119,7 @@
 - Argent gates re-run 2026-11-17 on their exact branches: #2001 52/52 targeted,
   321 pass + 1 skip, RED re-proved; #2002 26/26 targeted, 326 pass + 1 skip;
   build/knip/typecheck:tests/lint exit 0 on both. Corrected the `-w` watch-mode
-  command and the branch-coupled dist rebuild note in `issues/argent-1971.md`.
+  command and the branch-coupled dist rebuild note in `issues/argent/argent-1971.md`.
   Both diffs are 2 files, one commit, one concern; #2001 still merges cleanly
   with upstream #1299. No code change.
 - Argent review pass 2026-11-17: knip re-run on the unbuilt tree CONTRIBUTING
@@ -128,7 +128,7 @@
   pattern derived from 11 outsider PRs: conventional-commit title, `Fixes #n`
   first line, `## Summary` + `## Why` + `## Testing` with red/green numbers,
   AI-assistance line, no template/CLA. Bodies restructured to that pattern as
-  drafts in `issues/argent-*-pr.md` (#2002 gained the AI line it was missing);
+  drafts in `issues/argent/*-pr.md` (#2002 gained the AI line it was missing);
   not posted. Rebase of #2001 onto #1299 offered as an option — both PRs are
   still drafts with `mergeStateStatus: BLOCKED`. No remote change without a
   fresh owner yes.
@@ -284,3 +284,8 @@
 - 2026-11-16 — Fork-PR CI runs need maintainer approval (6 `action_required`); report, cannot self-approve. [ ]
 - 2026-11-17 — Re-verify paradev candidates against all 739 open PRs (title/body reference map): #9683 → PR #9850 (pravinireri, fixes it); #9039 → PR #9130 (ganeshmshetty, fixes it) plus #9052 removing the setting; #8930 claimed by sharmis-tp, no PR yet; #6698/#9288 unclaimed. [x]
 - 2026-11-17 — Sort issue records into per-repo folders under `issues/`; argent deferred (concurrent track owns the dirty files). [x]
+- 2026-11-17 — Argent records moved into `issues/argent/` (`git mv`, edits
+  preserved); path sweep done in DOCS/README/`issues/README`/mocks/structure;
+  folder contract enforced: `docs/structure.md` gained § Enforcement (one home
+  per file type, mechanical `git ls-files` check, journal-moves rule), AGENTS.md
+  gained the layout delta. Supersedes the "argent deferred" line above. [x]

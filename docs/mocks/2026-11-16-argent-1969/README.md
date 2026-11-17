@@ -1,7 +1,7 @@
 # Argent issue #1969 — cache-path artifact buffers whole response
 
 Treatment date: 2026-11-16 · Status: fix published as Argent PR #2001, open, MERGEABLE
-Canonical record: `issues/argent-1969.md` · PR body: `issues/argent-1969-pr.md` · Issue: https://github.com/software-mansion/argent/issues/1969
+Canonical record: `issues/argent/argent-1969.md` · PR body: `issues/argent/argent-1969-pr.md` · Issue: https://github.com/software-mansion/argent/issues/1969
 
 ## Problem
 
@@ -75,7 +75,7 @@ Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
 
 ## Links
 
-- Canonical record: `issues/argent-1969.md`
-- PR body: `issues/argent-1969-pr.md`
+- Canonical record: `issues/argent/argent-1969.md`
+- PR body: `issues/argent/argent-1969-pr.md`
 - Issue: https://github.com/software-mansion/argent/issues/1969
 - PR: https://github.com/software-mansion/argent/pull/2001

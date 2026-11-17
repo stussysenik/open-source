@@ -2,8 +2,8 @@
 
 Links only, per repo. Live upstream state verified 2026-11-17 against all open
 issues and all 739 open PRs (title/body reference map). Records moved into
-per-repo folders 2026-11-17; argent records stay flat until the concurrent
-track lands its edits. Pre-move paths in `JOURNAL.md` are historical.
+per-repo folders 2026-11-17 (argent moved the same day); pre-move paths in
+`JOURNAL.md` are historical.
 
 ## ParadevAI/Paradev
 
@@ -52,16 +52,12 @@ Related: [#2521](https://github.com/software-mansion/TypeGPU/issues/2521)
 | [#9481](https://github.com/nexu-io/open-design/issues/9481) | open; nettee APPROVED 2026-11-17 | [#9490](https://github.com/nexu-io/open-design/pull/9490) (ours; CI green, merge pending owner) | [open-design/open-design-9481.md](open-design/open-design-9481.md) |
 | [#9487](https://github.com/nexu-io/open-design/issues/9487) | implemented locally 2026-11-17, not pushed | — | [open-design/open-design-9487.md](open-design/open-design-9487.md) |
 
-## software-mansion/argent — records flat, pending concurrent track
+## software-mansion/argent
 
 | Issue | State (2026-11-17) | PR | Record |
 |---|---|---|---|
-| [#1969](https://github.com/software-mansion/argent/issues/1969) | open; hubgan CHANGES_REQUESTED 2026-11-17 (trace-download regression) | [#2001](https://github.com/software-mansion/argent/pull/2001) (ours; fix in flight locally) | [argent-1969.md](argent-1969.md) |
-| [#1971](https://github.com/software-mansion/argent/issues/1971) | open; PR still draft | [#2002](https://github.com/software-mansion/argent/pull/2002) (ours; ready-for-review pending owner) | [argent-1971.md](argent-1971.md) |
-
-Move to `issues/argent/` once the argent track commits:
-`git mv issues/argent-*.md issues/argent-*.patch issues/argent/` + the path
-sweep in `DOCS.md`/`docs/`.
+| [#1969](https://github.com/software-mansion/argent/issues/1969) | open; hubgan CHANGES_REQUESTED 2026-11-17 (trace-download regression) | [#2001](https://github.com/software-mansion/argent/pull/2001) (ours; fix in flight locally) | [argent/argent-1969.md](argent/argent-1969.md) |
+| [#1971](https://github.com/software-mansion/argent/issues/1971) | open; PR still draft | [#2002](https://github.com/software-mansion/argent/pull/2002) (ours; ready-for-review pending owner) | [argent/argent-1971.md](argent/argent-1971.md) |
 
 ## PR body drafts
 

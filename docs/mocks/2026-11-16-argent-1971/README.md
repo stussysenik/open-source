@@ -1,7 +1,7 @@
 # Argent issue #1971 — failed upload leaks archive read stream fd
 
 Treatment date: 2026-11-16 · Status: fix local, unsubmitted
-Canonical record: `issues/argent-1971.md` · PR packet: `issues/argent-1971-pr.md` · Issue: https://github.com/software-mansion/argent/issues/1971
+Canonical record: `issues/argent/argent-1971.md` · PR packet: `issues/argent/argent-1971-pr.md` · Issue: https://github.com/software-mansion/argent/issues/1971
 
 ## Problem
 
@@ -70,6 +70,6 @@ Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
 
 ## Links
 
-- Canonical record: `issues/argent-1971.md`
-- PR packet: `issues/argent-1971-pr.md`
+- Canonical record: `issues/argent/argent-1971.md`
+- PR packet: `issues/argent/argent-1971-pr.md`
 - Issue: https://github.com/software-mansion/argent/issues/1971

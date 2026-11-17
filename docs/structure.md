@@ -25,7 +25,7 @@ open-source/
     storybook/           storybook records + branch/PR map
     typegpu/             typegpu-3251 record, body draft, packet
     open-design/         open-design-9481 record + PR body
-    argent/              pending — records stay flat under issues/ until the argent track lands
+    argent/              argent records + patches (1969, 1971)
   targets/               research data, never copied target code
   tasks/lessons.md       corrections, read at session start
   notes/                 owner-written markdown, hands-off
@@ -81,6 +81,30 @@ the README. Colour marks state only; the chrome is monochrome.
 The exemplar is `docs/mocks/2026-11-16-paradev-9683/` — match it before adding
 a new folder. Mocks are throwaway: they are never imported by product code, and
 undo is deleting the folder.
+
+## Enforcement
+
+The tree above is the contract — these rules make it one:
+
+- **Every file type has exactly one home.** Issue records + patches →
+  `issues/<repo>/`. Process and reasoning → `docs/`. Measured data →
+  `targets/`. Corrections → `tasks/lessons.md`. Owner notes → `notes/`
+  (hands-off). Root carries the six roles only: README, DOCS, JOURNAL,
+  LEARNING, AGENTS, RULES, plus `.gitignore`.
+- **A new top-level entry or `docs/` subfolder needs owner yes.** A new
+  per-repo `issues/` folder does not — it follows the existing pattern.
+- **Before any change, `git status --short`.** Strays at the root (e.g.
+  `server.log`) are offered for deletion or the right folder — never
+  silently committed.
+- **Check the contract mechanically:**
+  `git ls-files | cut -d/ -f1 | sort | uniq -c`
+  and compare against the allowed set above. A file outside it is a defect
+  in the commit that landed it.
+- **Folder moves are journal moves:** `git mv`, path sweep in the living
+  docs (README, DOCS, `issues/README.md`, `docs/mocks/*`), one JOURNAL
+  line; `JOURNAL.md`'s historical paths stay as written.
+- **This file and `README.md`'s Layout section drift → defect.** Layout
+  changes edit both in the same commit.
 
 ## If a second project appears
 

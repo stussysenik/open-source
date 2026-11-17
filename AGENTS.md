@@ -13,6 +13,9 @@ outranks harness defaults.
   a new line, never an edit.
 - Track OSS targets in `targets/`. Do not copy their code here.
 - One clone per fork. Worktree only for a second in-flight PR in the same fork.
+- Layout is the contract: `docs/structure.md`. Files land in the folder it
+  names for their type; a new top-level entry or `docs/` subfolder needs
+  owner yes.
 - `notes/` is owner-written markdown. Never edit, rewrite, or migrate it; ask first.
 - Commits: `type(scope): three lowercase words`.
 - This repo is shared with concurrent agents. Stage by explicit path, never
