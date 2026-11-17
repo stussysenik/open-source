@@ -979,3 +979,4 @@ marking the old one superseded.
   test logs were left in the session temp dir; the load-bearing numbers are
   in the records and the PR bodies. CodeRabbit review bodies appended by
   both bots (cubic + CodeRabbit summaries live on the PRs).
+- 2026-11-17 — Owner call after the sync question: `RULES.md` (539B draft list of agent/review rules) committed at repo root as-is, owner waiving the new-top-level-entry gate in `docs/structure.md`; `server.log` (failed `node server.mjs` MODULE_NOT_FOUND run, no unique content) deleted at owner request.
