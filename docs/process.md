@@ -68,6 +68,12 @@ output; no claim without it.
 If a gate is red: read stderr, backtrack, repair, rerun. A red gate is never
 handed off. Never bypass the compiler or silence it with `any`.
 
+Any new field on a shared API contract ships with a route-level round-trip
+test (PUT then GET through the real HTTP handler), red-run against the
+unpatched route first. Layer-only tests (db helper, client store) cannot see a
+field dropped at the HTTP seam — open-design PR #9490 lost
+`designFilesTabHidden` there while every local gate was green.
+
 ## Review protocol
 
 R1 — self-review. Read the whole diff as if it came from someone else. Check:

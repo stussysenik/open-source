@@ -742,3 +742,9 @@ marking the old one superseded.
   branch and updated the PR body. `review=CHANGES_REQUESTED` still; awaiting
   re-review and green CI (`approve`, `route` pending). Record:
   `issues/open-design-9481.md`.
+- 2026-11-17 — Extracted the #9490 lesson: the `designFilesTabHidden` flag
+  was green at web and db layers but dropped by the tabs PUT route handler
+  (`nettee`/Looper caught it). Added the rule to `docs/process.md` (route-level
+  round-trip test for any new API-contract field, red-run on the unpatched
+  route), logged it in `LEARNING.md` and `tasks/lessons.md`, and corrected the
+  stale #9481 row in `docs/structure.md`.

@@ -18,3 +18,9 @@ Read at session start. Owner corrections land here, one dated line each.
   TypeGPU files into my commit. Stage explicit paths only; if a shared file like
   `JOURNAL.md` also holds their lines, stage a HEAD-plus-my-line version by path
   and restore the live file afterward. I split the mixed commit.
+- 2026-11-17 — I declared PR #9490 "review-ready" and green while the actual
+  persistence path was untested end-to-end; a Looper reviewer caught the
+  dropped route field. Never claim an end-to-end property (persists, survives
+  reload, round-trips) from layer-only tests — drive the real HTTP route and
+  read the value back, and red-run that test against the unpatched handler
+  before pushing.

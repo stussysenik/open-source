@@ -35,7 +35,7 @@ open-source/
 |---|---|---|---|
 | Campaign ledger | `~/Desktop/open-source` | `main` | docs, issues, evidence |
 | Paradev #9271 | `~/Desktop/paradev` | `fix/sidebar-pinned` | code at `240aca093`, no PR |
-| Open Design #9481 | `~/Desktop/open-design` | `fix/design-files-tab-close` | all four asks, commits `fdc80b8`/`cbc073f`/`ecd30e5`, no fork or PR |
+| Open Design #9481 | `~/Desktop/open-design` | `fix/design-files-tab-close-pr1` | PR [#9490](https://github.com/nexu-io/open-design/pull/9490) open, commits `fdc80b8`+`087f401`; perf/exclusion commits local |
 | Storybook #37381 | `~/Desktop/storybook` | `fix/story-sort-error-file` | PR #37487 open on `next`, fork `stussysenik/storybook` |
 | Storybook #37377 | `~/Desktop/storybook` | `fix/storybook-37377-ts-declared-version` | PR #37488 open on `next`, same fork |
 | TypeGPU #3251 | `~/Desktop/typegpu` | `fix/array-type-mismatch` @ `f878d81` | PR #3389 open, source + built suites green, issue fully fixed |

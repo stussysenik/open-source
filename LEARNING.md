@@ -12,3 +12,11 @@ A changed mind is a new line marking the old one superseded, never an edit.
   only review was 3/5 on `36200fa`, and its inline P1s stayed visible after a
   code fix pushed as `a4102a2` because the new review had not posted yet. Fix the
   diff, push, then retrigger; a body rewrite cannot raise the score.
+- 2026-11-17 — A field that crosses layers (web `saveTabs` → daemon `PUT
+  /api/projects/:id/tabs` → `setTabs` → `normalizeProjectTabsState` → DB)
+  is only as persisted as the weakest forwarding seam. On PR #9490 the web and
+  db layers were green, yet the route handler destructured `tabs`, `active`,
+  `browserTabs` and silently dropped `designFilesTabHidden`; reload persistence
+  was broken. Unit tests on inner layers cannot see a dropped field at the
+  HTTP seam — every new API-boundary field needs a route-level PUT/GET
+  round-trip test.
