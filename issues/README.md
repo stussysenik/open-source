@@ -59,6 +59,12 @@ Related: [#2521](https://github.com/software-mansion/TypeGPU/issues/2521)
 | [#1969](https://github.com/software-mansion/argent/issues/1969) | open; hubgan CHANGES_REQUESTED 2026-11-17 (trace-download regression) | [#2001](https://github.com/software-mansion/argent/pull/2001) (ours; fix in flight locally) | [argent/argent-1969.md](argent/argent-1969.md) |
 | [#1971](https://github.com/software-mansion/argent/issues/1971) | open; PR still draft | [#2002](https://github.com/software-mansion/argent/pull/2002) (ours; ready-for-review pending owner) | [argent/argent-1971.md](argent/argent-1971.md) |
 
+## anomalyco/opencode
+
+| Issue | State (2026-11-17) | PR | Record |
+|---|---|---|---|
+| [#63541](https://github.com/anomalyco/opencode/issues/63541) | bot-reproduced, unclaimed; local candidate fix, Linux visual verification pending; claim draft awaiting owner | — | [opencode/opencode-63541.md](opencode/opencode-63541.md) |
+
 ## PR body drafts
 
 | Issue | Draft | PR |
