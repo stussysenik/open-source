@@ -1,8 +1,7 @@
 # Paradev #9288 — late identification replies land in tmux as typed input
 
 - Issue: https://github.com/ParadevAI/Paradev/issues/9288
-- State at check: open, unclaimed, no open PR references it (verified against
-  all 500 open PRs via the API body/title reference map).
+- State: open, unclaimed, no open PR references it (re-verified 2026-11-17 against all 739 open PRs).
 - Signal: full reproduction with byte-level trace and a bot triage that names
   the exact fix pattern. Severe: every TUI under `tmux attach` gets junk in its
   input line.
@@ -108,3 +107,8 @@ parser state; older snapshots are sanitized without a reply.
 - [ ] "Allow edits from maintainers" is checked on fork PRs
 - [ ] I have signed the CLA
 ```
+
+## Activity
+
+- 2026-11-17 — Re-verified against all 739 open PRs (title/body map):
+  still no open PR references #9288. Complementary to #6698; both ready.

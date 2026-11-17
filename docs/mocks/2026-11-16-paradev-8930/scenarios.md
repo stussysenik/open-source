@@ -80,7 +80,7 @@ restore fires before content settles, so the position drifts.
 **After:** Unchanged. This fix covers markdown preview only. The upstream
 issue stays open until the diff-view half is addressed.
 
-**Evidence:** Scope note in the canonical record `issues/paradev-8930.md`;
+**Evidence:** Scope note in the canonical record `issues/paradev/paradev-8930.md`;
 no test or commit in this fix touches the diff-view path.
 
 ## Boundaries

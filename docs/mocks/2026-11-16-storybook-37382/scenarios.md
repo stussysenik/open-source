@@ -24,7 +24,7 @@ only in that terminal output.
 `Storybook skills on Angular projects` section. `skills: cancelled` and the
 `return false` are unchanged.
 
-**Evidence:** `skills.ts:56-59`; `issues/storybook-37382-pr-body.md:28-32`;
+**Evidence:** `skills.ts:56-59`; `issues/storybook/storybook-37382-pr-body.md:28-32`;
 red assertion 1/21 → green 21/21.
 
 ## S2 — Migration guide states the requirement
@@ -43,8 +43,8 @@ nothing to open.
 **After:** The section is listed in the TOC and states that Storybook skills on
 Angular projects need `@storybook/angular-vite`.
 
-**Evidence:** `issues/storybook-branches.md:54-64`;
-`issues/storybook-37382-pr-body.md:9-11`.
+**Evidence:** `issues/storybook/storybook-branches.md:54-64`;
+`issues/storybook/storybook-37382-pr-body.md:9-11`.
 
 ## S3 — Cancellation outcome stays the same
 
@@ -62,7 +62,7 @@ the warning text.
 **After:** Same status and same absence of a lock file. The reason is now also
 in `MIGRATION.md`, so it survives the session.
 
-**Evidence:** `issues/storybook-37382-pr-body.md:28-30`; manual testing steps 1-2.
+**Evidence:** `issues/storybook/storybook-37382-pr-body.md:28-30`; manual testing steps 1-2.
 
 ## S4 — Supported Angular path is untouched
 

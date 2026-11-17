@@ -1,7 +1,7 @@
 # Storybook issue #37373 — defaultViewport removed with no automigration
 
 Treatment date: 2026-11-16 · Status: fix local, unsubmitted
-Canonical record: `issues/storybook-branches.md` (section 2) · Issue: https://github.com/storybookjs/storybook/issues/37373
+Canonical record: `issues/storybook/storybook-branches.md` (section 2) · Issue: https://github.com/storybookjs/storybook/issues/37373
 
 ## Problem
 
@@ -34,7 +34,7 @@ local branch `fix/storybook-37373-default-viewport`, based on pristine `next` at
 
 Files that cannot be edited safely, for example a spread inside `viewport`, are
 reported as failures and left untouched. Manual testing steps:
-`issues/storybook-37373-pr-body.md:25-38`. AI assistance disclosed there:
+`issues/storybook/storybook-37373-pr-body.md:25-38`. AI assistance disclosed there:
 Claude (via OpenCode) wrote the fix and regression tests; a human reviewed the
 diff and gates.
 
@@ -42,10 +42,10 @@ diff and gates.
 
 | # | Scenario | Before | After | Evidence |
 |---|---|---|---|---|
-| S1 | Preview config key | Survives upgrade, no warning | Removed from `.storybook/preview.ts`; `docs` sibling intact | `issues/storybook-37373-pr-body.md:27-30` |
+| S1 | Preview config key | Survives upgrade, no warning | Removed from `.storybook/preview.ts`; `docs` sibling intact | `issues/storybook/storybook-37373-pr-body.md:27-30` |
 | S2 | CSF meta and story keys | Both survive | Removed from meta and story objects | red stub test 3/3 → green 3/3 |
-| S3 | Guide pointer | No signal in report | Links `MIGRATION.md:968` globals replacement | `MIGRATION.md:968-980`, `issues/storybook-37373-pr-body.md:36` |
-| S4 | Unsafe edit | Silent, unchanged | Reported as failure, unchanged | `issues/storybook-37373-pr-body.md:31` |
+| S3 | Guide pointer | No signal in report | Links `MIGRATION.md:968` globals replacement | `MIGRATION.md:968-980`, `issues/storybook/storybook-37373-pr-body.md:36` |
+| S4 | Unsafe edit | Silent, unchanged | Reported as failure, unchanged | `issues/storybook/storybook-37373-pr-body.md:31` |
 
 Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
 
@@ -55,7 +55,7 @@ Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
 - `yarn test code/lib/cli-storybook/src/automigrate/fixes/remove-default-viewport.test.ts` — 3 pass.
 - `yarn test code/lib/cli-storybook/src/automigrate` — 756 pass / 39 files.
 - `yarn fmt:check`, `yarn lint`, `./node_modules/.bin/tsc --noEmit -p code/lib/cli-storybook/tsconfig.json` — exit 0.
-- Manual testing drafted at `issues/storybook-37373-pr-body.md:25-38` (4 steps): removal from preview, meta and story; sibling parameters intact; spread file reported and unchanged.
+- Manual testing drafted at `issues/storybook/storybook-37373-pr-body.md:25-38` (4 steps): removal from preview, meta and story; sibling parameters intact; spread file reported and unchanged.
 
 ## Named gaps
 
@@ -73,7 +73,7 @@ Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
 
 ## Links
 
-- Canonical record: `issues/storybook-branches.md` (section 2)
-- PR body: `issues/storybook-37373-pr-body.md`
+- Canonical record: `issues/storybook/storybook-branches.md` (section 2)
+- PR body: `issues/storybook/storybook-37373-pr-body.md`
 - Process and gates: `docs/process.md`
 - Review protocol: `docs/process.md` (R1/R2/R3)

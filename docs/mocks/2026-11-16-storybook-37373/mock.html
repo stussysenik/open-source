@@ -79,7 +79,7 @@ a{color:var(--accent)}
       <dt>Commit</dt><dd><code>30e910d</code></dd>
       <dt>Files</dt><dd>3 · +120/−0</dd>
       <dt>Gates</dt><dd>3/3 + 756 pass</dd>
-      <dt>Record</dt><dd><code>issues/storybook-branches.md §2</code></dd>
+      <dt>Record</dt><dd><code>issues/storybook/storybook-branches.md §2</code></dd>
     </dl>
     <p class="note">Named gap: local only, no fork or PR; publishing is an owner gate. Files with a spread in viewport are reported and left untouched.</p>
   </div>
@@ -143,7 +143,7 @@ const scenarios = [
       <div class="process"><span class="pid">disk</span><span class="name">preview.ts bytes</span><span class="cap">unchanged in both builds</span></div>`;
     },
     verdict(mode) { return mode === "after"
-      ? ["good", "FIXED — unsafe file reported, left untouched.", "Manual testing step 4 in issues/storybook-37373-pr-body.md."]
+      ? ["good", "FIXED — unsafe file reported, left untouched.", "Manual testing step 4 in issues/storybook/storybook-37373-pr-body.md."]
       : ["bad", "BUG — unsafe file also silent.", "No fix, no report entry."]; }
   }
 ];

@@ -24,7 +24,7 @@ it, so the dead parameter looks supported.
 `parameters.viewport.defaultViewport`. `parameters.docs` and every sibling stay
 byte-identical.
 
-**Evidence:** `issues/storybook-37373-pr-body.md:27-30`; red stub test failed
+**Evidence:** `issues/storybook/storybook-37373-pr-body.md:27-30`; red stub test failed
 3/3 before the fix, green 3/3 after.
 
 ## S2 — CSF meta and story parameters
@@ -64,7 +64,7 @@ pointer to the documented replacement.
 MIGRATION.md is unchanged by this branch; the checklist item is already checked
 in the PR body.
 
-**Evidence:** `MIGRATION.md:968-980`; `issues/storybook-37373-pr-body.md:36`.
+**Evidence:** `MIGRATION.md:968-980`; `issues/storybook/storybook-37373-pr-body.md:36`.
 
 ## S4 — Unsafe edit is reported, not applied
 
@@ -83,7 +83,7 @@ from the object cannot be proven safe.
 **After:** The file is listed as a failure with the reason; its bytes are
 unchanged. A human decides the edit.
 
-**Evidence:** `issues/storybook-37373-pr-body.md:31`; manual testing step 4.
+**Evidence:** `issues/storybook/storybook-37373-pr-body.md:31`; manual testing step 4.
 
 ## Boundaries
 

@@ -84,7 +84,7 @@ disclosure to name the actual assistant. Cross-reference confirmed on issue
 #37377. Checks at creation: Danger JS, agentscan, Greptile pending;
 get-branch and get-parameters pass; CircleCI skips fork PRs.
 
-PR body: `issues/storybook-37377-pr-body.md`, polished to the Storybook template
+PR body: `issues/storybook/storybook-37377-pr-body.md`, polished to the Storybook template
 in `docs/storybook-pr-conventions.md`.
 
 ## P1 remediation plan (2026-11-16)
@@ -110,4 +110,4 @@ the fix. `a4102a2 CLI: Use app TypeScript before root declarations` on
 1048/1048, fmt/lint/CLI tsc exit 0; core tsc still has the same 16 pre-existing
 errors in untouched files. PR body updated to say both findings are addressed.
 Greptile retrigger accepted with HTTP 200, review still pending at check time.
-Review map: `issues/storybook-branches.md`.
+Review map: `issues/storybook/storybook-branches.md`.

@@ -1,7 +1,7 @@
 # Storybook issue #37377 — false TypeScript 7 warning
 
 Treatment date: 2026-11-16 · Status: fix local, Storybook PR #37488 open on `next`, review pending
-Canonical record: `issues/storybook-37377.md` · Issue: https://github.com/storybookjs/storybook/issues/37377
+Canonical record: `issues/storybook/storybook-37377.md` · Issue: https://github.com/storybookjs/storybook/issues/37377
 
 ## Problem
 
@@ -71,7 +71,7 @@ Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
 
 ## Links
 
-- Canonical record: `issues/storybook-37377.md`
-- PR body: `issues/storybook-37377-pr-body.md`
+- Canonical record: `issues/storybook/storybook-37377.md`
+- PR body: `issues/storybook/storybook-37377-pr-body.md`
 - Process and gates: `docs/process.md`
 - Review protocol: `docs/process.md` (R1/R2/R3)

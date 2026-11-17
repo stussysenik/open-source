@@ -1,7 +1,7 @@
 # Paradev #9271 — Pinned hides when Projects collapses
 
 Treatment date: 2026-11-16 · Status: fix local at `240aca093`; PR closed on owner request, no open PR
-Canonical record: `issues/paradev-9271.md` · Issue: https://github.com/ParadevAI/Paradev/issues/9271
+Canonical record: `issues/paradev/paradev-9271.md` · Issue: https://github.com/ParadevAI/Paradev/issues/9271
 
 ## Problem
 
@@ -122,7 +122,7 @@ Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
 
 ## Links
 
-- Canonical record: `issues/paradev-9271.md`
+- Canonical record: `issues/paradev/paradev-9271.md`
 - Detailed review brief: `docs/reviews/2026-11-16-paradev-9271.md`
 - Process and review gates: `docs/process.md`
 - Decoupling reference: commit `961cb5a01` (Paradev PR #6871)

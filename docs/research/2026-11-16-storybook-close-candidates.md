@@ -64,7 +64,7 @@ catalog. A second catalog installs TypeScript 7.0.2 elsewhere in the monorepo.
 warned about TypeScript 7. Fix: an opt-in `preferDeclared` mode that resolves the
 project's declared range (catalog-aware), used by the docgen version helper.
 Branch `fix/storybook-37377-ts-declared-version` at `36200fa`; gates and evidence in
-`issues/storybook-37377.md`.
+`issues/storybook/storybook-37377.md`.
 
 ## Outcome for #37355 (implemented 2026-11-16)
 
@@ -74,7 +74,7 @@ plugin landed in the nested package the upgrade started from. The root config
 then imported a package it could not resolve. Fix: pass the nearest `package.json`
 to the config file as `packageJsonInfo`; branch
 `fix/storybook-37355-eslint-plugin-package` at `67eeb1c`, gates and evidence in
-`issues/storybook-37355.md`.
+`issues/storybook/storybook-37355.md`.
 
 ## Candidates checked and rejected this pass
 

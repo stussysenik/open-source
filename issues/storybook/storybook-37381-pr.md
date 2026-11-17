@@ -102,7 +102,7 @@ git push -u fork fix/story-sort-error-file
 gh pr create --repo storybookjs/storybook --base next \
   --head stussysenik:fix/story-sort-error-file \
   --title "CLI: Name the preview file in storySort migration error" \
-  --body-file /Users/s3nik/Desktop/open-source/issues/storybook-37381-pr-body.md
+  --body-file /Users/s3nik/Desktop/open-source/issues/storybook/storybook-37381-pr-body.md
 ```
 
 Publishing is an owner gate: no fork, push or PR was made by the agent.

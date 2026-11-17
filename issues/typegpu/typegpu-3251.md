@@ -8,7 +8,7 @@ Repo: `software-mansion/TypeGPU`. Base branch: `main` `4faaec9`. Clone
 `~/Desktop/typegpu`, branch `fix/array-type-mismatch`, commits `2a6d0e4` + `f878d81`.
 Fork `stussysenik/TypeGPU`, branch pushed, PR #3389 open. No reviewer requested,
 by owner decision. "Allow edits from maintainers" enabled. No issue comment.
-Body: `issues/typegpu-3251-pr-body.md`. Packet: `issues/typegpu-3251-pr.md`.
+Body: `issues/typegpu/typegpu-3251-pr-body.md`. Packet: `issues/typegpu/typegpu-3251-pr.md`.
 
 ## Why this issue is still open
 
@@ -149,7 +149,7 @@ each is a gate for our version:
 - 2026-11-16 — Deepened the failure analysis into the six-link chain: undecided
   behavior at filing, five-round bot review churn, the hidden module-cycle trap,
   bots that cannot approve, the author's self-close, and the #2521/#3307
-  confounders. Full verification guide lives in `issues/typegpu-3251-pr.md`.
+  confounders. Full verification guide lives in `issues/typegpu/typegpu-3251-pr.md`.
 - 2026-11-16 — Closed the last test hole: added direct `getBestConversion`
   checks for separately created atomic element schemas and for length mismatch.
   Also corrected the red-proof command to use `git show main:` so it works after

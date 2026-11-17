@@ -35,7 +35,7 @@ The "Expected behavior" section contains **four** asks, not three:
    displayed."
 
 Local `fdc80b8` ships ask 1 only. Asks 2, 3 and 4 are unimplemented.
-Internal record: `/Users/s3nik/Desktop/open-source/issues/open-design-9481.md`;
+Internal record: `/Users/s3nik/Desktop/open-source/issues/open-design/open-design-9481.md`;
 technical consequence:
 `/Users/s3nik/Desktop/open-source/docs/research/2026-11-16-9481-technical-trace.md`.
 

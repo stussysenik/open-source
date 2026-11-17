@@ -1,7 +1,7 @@
 # Storybook issue #37355 — eslintPlugin installs in the wrong package
 
 Treatment date: 2026-11-16 · Status: fix local, verified, waiting on owner to publish
-Canonical record: `issues/storybook-37355.md` · Issue: https://github.com/storybookjs/storybook/issues/37355
+Canonical record: `issues/storybook/storybook-37355.md` · Issue: https://github.com/storybookjs/storybook/issues/37355
 
 ## Problem
 
@@ -74,8 +74,8 @@ Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
 
 ## Links
 
-- Canonical record: `issues/storybook-37355.md`
-- PR body: `issues/storybook-37355-pr-body.md`
-- Review map: `issues/storybook-branches.md`
+- Canonical record: `issues/storybook/storybook-37355.md`
+- PR body: `issues/storybook/storybook-37355-pr-body.md`
+- Review map: `issues/storybook/storybook-branches.md`
 - Process and gates: `docs/process.md`
 - Review protocol: `docs/process.md` (R1/R2/R3)

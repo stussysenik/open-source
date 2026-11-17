@@ -1,7 +1,7 @@
 # Paradev issue #9039 — Changes open target ignored for per-file clicks
 
 Treatment date: 2026-11-16 · Status: fix local, unsubmitted
-Canonical record: `issues/paradev-9039.md` · Issue: https://github.com/ParadevAI/Paradev/issues/9039
+Canonical record: `issues/paradev/paradev-9039.md` · Issue: https://github.com/ParadevAI/Paradev/issues/9039
 
 ## Problem
 
@@ -67,6 +67,6 @@ Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
 
 ## Links
 
-- Canonical record: `issues/paradev-9039.md`
+- Canonical record: `issues/paradev/paradev-9039.md`
 - Process and gates: `docs/process.md`
 - Review protocol: `docs/process.md` (R1/R2/R3)

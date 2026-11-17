@@ -748,3 +748,20 @@ marking the old one superseded.
   round-trip test for any new API-contract field, red-run on the unpatched
   route), logged it in `LEARNING.md` and `tasks/lessons.md`, and corrected the
   stale #9481 row in `docs/structure.md`.
+- 2026-11-17 — Issue records sorted into per-repo folders under `issues/`
+  (`paradev/`, `storybook/`, `typegpu/`, `open-design/`); `issues/README.md`
+  rewritten as the link-only per-repo rundown. Argent records stay flat: the
+  argent track has uncommitted edits to `argent-*-pr.md`/`argent-1971.md`, so
+  the move waits for that track to land (one track per commit). Pre-move paths
+  in older journal entries are historical; current paths live in `issues/README.md`.
+- 2026-11-17 — Live re-check of every targeted upstream issue against all 739
+  open PRs (title/body reference map, the reliable method from the #9489 lesson):
+  `Paradev #9683` → open PR #9850 by pravinireri (2026-11-16, claims the issue,
+  same launch-id approach as our local `b47c70fbc`) — our branch is now a
+  duplicate, do not publish. `Paradev #9039` → open PR #9130 by ganeshmshetty
+  (2026-10-30, "Fixes #9039") — our `eca8284c0` duplicates it; the issue-timeline
+  check had missed it, repeating the #9489 failure mode. `Paradev #8930` →
+  claimed by sharmis-tp on the issue 2026-11-04, no upstream PR yet.
+  `#6698` and `#9288` still unclaimed with no upstream PR — highest remaining
+  impact × mergeability. The 2026-11-16 "no open PR" claims in the #9683/#9039
+  records were corrected in place; pre-move entries there updated accordingly.

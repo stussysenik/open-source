@@ -1,7 +1,7 @@
 # TypeGPU #3251 — PR packet (published)
 
 State: PR #3389 OPEN, 2026-11-17. Owner approved publishing without a reviewer
-request. Body: `issues/typegpu-3251-pr-body.md`. Standard:
+request. Body: `issues/typegpu/typegpu-3251-pr-body.md`. Standard:
 `docs/typegpu-pr-conventions.md`.
 PR: https://github.com/software-mansion/TypeGPU/pull/3389
 
@@ -135,7 +135,7 @@ git push fork fix/array-type-mismatch
 gh pr create --repo software-mansion/TypeGPU \
   --base main --head stussysenik:fix/array-type-mismatch \
   --title "fix: Throw on incompatible array types" \
-  --body-file ../open-source/issues/typegpu-3251-pr-body.md
+  --body-file ../open-source/issues/typegpu/typegpu-3251-pr-body.md
 ```
 
 Enable "Allow edits from maintainers" at creation. Verify the first line is

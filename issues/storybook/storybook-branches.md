@@ -32,9 +32,9 @@ Cause: the preview problem is thrown from the `kind:['main']` hook, and the
 pipeline attributes failures to the executing hook's file.
 
 Fix: keep the early throw for atomicity, name `previewConfigPath` in the
-message and link the migration guide. Full record: `issues/storybook-37381.md`.
-PR body: `issues/storybook-37381-pr-body.md`. Owner commands:
-`issues/storybook-37381-pr.md`.
+message and link the migration guide. Full record: `issues/storybook/storybook-37381.md`.
+PR body: `issues/storybook/storybook-37381-pr-body.md`. Owner commands:
+`issues/storybook/storybook-37381-pr.md`.
 
 Gates: red 1/75 before source fix; green 75/75 after; automigrate 754/754;
 fmt, lint, tsc exit 0.
@@ -49,7 +49,7 @@ and reports files it cannot edit safely. Stub test failed 3/3 before the fix;
 green 3/3 after. Automigrate 756/756; fmt, lint, tsc exit 0.
 
 PR title: `CLI: Automigrate the removed defaultViewport parameter`
-PR body: `issues/storybook-37373-pr-body.md`
+PR body: `issues/storybook/storybook-37373-pr-body.md`
 
 ## 3. `docs/storybook-37382-skills-requirement` — #37382
 
@@ -61,7 +61,7 @@ to it. Red: 1/21 test failure before the link; green 21/21 after. Automigrate
 753/753; fmt, lint, tsc exit 0.
 
 PR title: `Docs: Document the Angular requirement for skills`
-PR body: `issues/storybook-37382-pr-body.md`
+PR body: `issues/storybook/storybook-37382-pr-body.md`
 
 ## 4. `fix/storybook-37377-ts-declared-version` — #37377
 
@@ -72,14 +72,14 @@ monorepo belonged to another catalog.
 Fix: `getDeclaredVersionSpecifier(name, { preferDeclared: true })` resolves the
 project's declared range (including pnpm catalogs) instead of an installed copy; the
 docgen version helper opts in. Default behavior for other callers is unchanged.
-Full record: `issues/storybook-37377.md`.
+Full record: `issues/storybook/storybook-37377.md`.
 
 Gates: automigration test red `{ version: '7.0.2' }` → green `null`; catalog test red
 `7.0.2` → green `6.0.2`; both 70/70 after. Automigrate + js-package-manager 1046/1046;
 fmt, lint, CLI tsc exit 0. Core tsc has six pre-existing errors, identical on `next`.
 
 PR title: `CLI: Use the declared TypeScript version for docgen checks`
-PR body: `issues/storybook-37377-pr-body.md`
+PR body: `issues/storybook/storybook-37377-pr-body.md`
 
 ## 5. `fix/storybook-37355-eslint-plugin-package` — #37355
 
@@ -90,13 +90,13 @@ package but installed `eslint-plugin-storybook` into the current package's
 Fix: resolve the nearest `package.json` to the discovered config file and pass
 it as `packageJsonInfo` to `addDependencies`, following the existing idiom at
 `util.ts:574`. Falls back to `primaryPackageJson` when none is found. No other
-fix or core helper changed. Full record: `issues/storybook-37355.md`.
+fix or core helper changed. Full record: `issues/storybook/storybook-37355.md`.
 
 Gates: run test red (no `packageJsonInfo` in the call) → green; 4/4 after.
 Automigrate + core eslintPlugin 799/799; fmt, lint, CLI tsc exit 0.
 
 PR title: `CLI: Install the ESLint plugin beside its config`
-PR body: `issues/storybook-37355-pr-body.md`
+PR body: `issues/storybook/storybook-37355-pr-body.md`
 
 ## Publishing (owner gate)
 

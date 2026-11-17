@@ -56,7 +56,7 @@ CLA Assistant passes.
 
 `CONTRIBUTING.md` states the real upstream rule: "One change per PR." There is
 no upstream "three files" rule. `one concern, three files` is our house ceiling
-for #9271, defined in `issues/paradev-9271.md`; never present it as upstream
+for #9271, defined in `issues/paradev/paradev-9271.md`; never present it as upstream
 format.
 
 Hard rules:

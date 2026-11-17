@@ -3,8 +3,8 @@
 - Issue: https://github.com/ParadevAI/Paradev/issues/9683
 - State: open, `bug`, created 2026-11-12, author `distroinfinity`
 - Signal: Kitenite commented 2026-11-12 with a detailed brief headed
-  "Additional technical context for whoever picks this up". No open PR, no
-  cross-referenced PR, unassigned. Strongest acceptance signal found so far.
+  "Additional technical context for whoever picks this up".
+  Superseded 2026-11-17: claimed upstream (see activity log).
 
 ## Problem
 
@@ -128,3 +128,11 @@ possible, implement the abstract guard from the brief with synthetic-tree tests
 and name the gap in the PR body.
 
 No fork branch, push or PR. Owner gate applies.
+
+## Activity
+
+- 2026-11-17 — pravinireri commented on the issue 2026-11-16T23:23
+  ("I'd like to take this one") and opened PR #9850 2026-11-16T23:23
+  (`fix(port-scanner): do not list or close ports that an agent process owns`,
+  "Fixes #9683"). Verified against all 739 open PRs (title/body map).
+  The local `fix/chat-port-agent-guard` branch duplicates it; do not publish.

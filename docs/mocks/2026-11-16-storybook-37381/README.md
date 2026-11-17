@@ -1,7 +1,7 @@
 # Storybook issue #37381 — storySort error names the wrong file
 
 Treatment date: 2026-11-16 · Status: fix local, Storybook PR #37487 open on `next`, review pending
-Canonical record: `issues/storybook-37381.md` · Issue: https://github.com/storybookjs/storybook/issues/37381
+Canonical record: `issues/storybook/storybook-37381.md` · Issue: https://github.com/storybookjs/storybook/issues/37381
 
 ## Problem
 
@@ -80,8 +80,8 @@ Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
 
 ## Links
 
-- Canonical record: `issues/storybook-37381.md`
-- PR body: `issues/storybook-37381-pr-body.md`
-- Owner commands: `issues/storybook-37381-pr.md`
+- Canonical record: `issues/storybook/storybook-37381.md`
+- PR body: `issues/storybook/storybook-37381-pr-body.md`
+- Owner commands: `issues/storybook/storybook-37381-pr.md`
 - Process and gates: `docs/process.md`
 - Review protocol: `docs/process.md` (R1/R2/R3)

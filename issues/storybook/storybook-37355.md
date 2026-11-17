@@ -60,5 +60,5 @@ Red proof: the new test expected `packageJsonInfo.packageJsonPath` to be the
 root `package.json` and received an options object with only `skipInstall` and
 `type`.
 
-PR body: `issues/storybook-37355-pr-body.md`.
-Review map: `issues/storybook-branches.md`.
+PR body: `issues/storybook/storybook-37355-pr-body.md`.
+Review map: `issues/storybook/storybook-branches.md`.

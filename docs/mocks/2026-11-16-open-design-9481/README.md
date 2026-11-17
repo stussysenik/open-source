@@ -1,7 +1,7 @@
 # Open Design #9481 — Design Files tab cannot be closed
 
 Treatment date: 2026-11-16 · Status: all four asks fixed locally; no fork, push or PR
-Canonical record: `issues/open-design-9481.md` · Issue: https://github.com/nexu-io/open-design/issues/9481
+Canonical record: `issues/open-design/open-design-9481.md` · Issue: https://github.com/nexu-io/open-design/issues/9481
 
 ## Problem
 
@@ -122,7 +122,7 @@ Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
 
 ## Links
 
-- Canonical record: `issues/open-design-9481.md`
+- Canonical record: `issues/open-design/open-design-9481.md`
 - Review brief: `docs/reviews/2026-11-16-open-design-9481.md`
 - Process and review gates: `docs/process.md`
 - Target rationale: `docs/decisions/ADR-002.md`

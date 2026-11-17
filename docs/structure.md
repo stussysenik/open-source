@@ -19,10 +19,13 @@ open-source/
     mocks/
       README.md          index of all treatments
       <date>-<repo>-<n>/ one folder per open issue
-  issues/                one record per issue, Linear-style
-    README.md            index and status legend
-    paradev-9271.md      code ready, PR awaits owner
-    open-design-9481.md  fix on branch, tests and build green
+  issues/                one record per issue, Linear-style, per-repo folders
+    README.md            link-only rundown, grouped per repo
+    paradev/             paradev records (9271, 6698, 9288, 8930, 9039, 9683, 4987)
+    storybook/           storybook records + branch/PR map
+    typegpu/             typegpu-3251 record, body draft, packet
+    open-design/         open-design-9481 record + PR body
+    argent/              pending — records stay flat under issues/ until the argent track lands
   targets/               research data, never copied target code
   tasks/lessons.md       corrections, read at session start
   notes/                 owner-written markdown, hands-off

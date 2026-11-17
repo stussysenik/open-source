@@ -20,8 +20,8 @@ flowchart TD
   low severity. Example: #37377 and #37381.
 - Check open PRs with the body/title reference map over all open PRs. Issue
   timeline `cross-referenced` events miss body-only links. Record:
-  `issues/paradev-4987-blocked.md`.
-- Write `issues/storybook-<n>.md` before touching code, with issue URL, signal,
+  `issues/paradev/paradev-4987-blocked.md`.
+- Write `issues/storybook/storybook-<n>.md` before touching code, with issue URL, signal,
   repro commit, and the target branch (`next` for bugfixes).
 
 ## 2. Red first
@@ -63,5 +63,5 @@ flowchart TD
   and a human applied `qa:skip`.
 - `agent-scan:automated` needs a real person to reply in-thread within 3 days.
   Ask for the two labels in that same reply.
-- Close the loop: update `issues/storybook-<n>.md`, add one journal line, and
+- Close the loop: update `issues/storybook/storybook-<n>.md`, add one journal line, and
   put durable new knowledge in `LEARNING.md`, not in the journal.

@@ -1,7 +1,7 @@
 # Paradev issue #8930 — markdown preview loses scroll on tab switch
 
 Treatment date: 2026-11-16 · Status: fix local, unsubmitted
-Canonical record: `issues/paradev-8930.md` · Issue: https://github.com/ParadevAI/Paradev/issues/8930
+Canonical record: `issues/paradev/paradev-8930.md` · Issue: https://github.com/ParadevAI/Paradev/issues/8930
 
 ## Problem
 
@@ -67,6 +67,6 @@ Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
 
 ## Links
 
-- Canonical record: `issues/paradev-8930.md`
+- Canonical record: `issues/paradev/paradev-8930.md`
 - Process and gates: `docs/process.md`
 - Review protocol: `docs/process.md` (R1/R2/R3)

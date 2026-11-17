@@ -17,7 +17,7 @@
   built-package run caught and fixed a symbol-mixing test bug; review fixes
   closed the implicit-pointer fallback and the nested-literal gap (mismatched
   lengths always throw). No named gap remains in the behavior of this fix.
-  Body and packet in `issues/typegpu-3251*`.
+  Body and packet in `issues/typegpu/typegpu-3251*`.
   Standard: `docs/typegpu-pr-conventions.md`. Published 11-17: PR #3389 open
   on software-mansion/TypeGPU, no reviewer requested by owner decision,
   maintainer edits on, no issue comment. Watch `build-and-test` and bots.
@@ -36,7 +36,7 @@
   cross-reference confirmed. Danger JS, agentscan, get-branch, get-parameters
   pass; aggregate Danger fails only on the two maintainer-only label checks.
   Owner acts: respond within 3 days, prompt maintainer for `bug`/`qa:skip`,
-  reply to human review. Record: `issues/storybook-37377.md`.
+  reply to human review. Record: `issues/storybook/storybook-37377.md`.
 - LIVE: Storybook PR #37487 `CLI: Name the preview file in storySort migration
   error` opened 2026-11-16 on `stussysenik:fix/story-sort-error-file` → `next`.
   Closes Storybook #37381. Two files +24/−6, all gates re-verified green before
@@ -47,25 +47,33 @@
   human); I fixed the `#### Manual testing` heading fail. Bot tagged the PR
   `agent-scan:automated`, so a real person must respond within 3 days or it
   auto-closes. Owner acts: respond on the PR, get the two labels applied, reply
-  to human review. Records: `issues/storybook-37381*.md`.
+  to human review. Records: `issues/storybook/storybook-37381*.md`.
 - Code-ready local PRs, none pushed or submitted:
   - `Paradev #9288` → branch `fix/daemon-identity-replies` @ `3896a3a51`.
     Late tmux identification replies typed into the pane. Daemon answers at
     the PTY source and strips them from replay. Draft body and the #6698
-    relationship in `issues/paradev-9288.md`.
+    relationship in `issues/paradev/paradev-9288.md`.
   - `Paradev #6698` → branch `fix/replay-query-sanitize` @ `5dc64843e`.
     Best merge odds of the new work: no open PR, severe replayed-query bug,
-    pure length-preserving sanitizer. Draft body in `issues/paradev-6698.md`.
-  - `Paradev #9683` → branch `fix/chat-port-agent-guard` @ `b47c70fbc`.
+    pure length-preserving sanitizer. Draft body in `issues/paradev/paradev-6698.md`.
   - `Paradev #8930` → branch `fix/markdown-scroll-restore` @ `fa620737e`.
-  - `Paradev #9039` → branch `fix/changes-open-target` @ `eca8284c0`.
+    Upstream: claimed by `sharmis-tp` on the issue 2026-11-04, no upstream PR
+    yet (checked 2026-11-17 against all open PRs). Highest remaining merge
+    odds with #6698 and #9288.
   - `Paradev #9271` → PR #9821, submitted and waiting.
   All local branches are off pristine `db5c02dd6`. Records in
-  `issues/paradev-9683.md`, `issues/paradev-8930.md`,
-  `issues/paradev-9039.md`, `issues/paradev-6698.md`.
+  `issues/paradev/paradev-9683.md`, `issues/paradev/paradev-8930.md`,
+  `issues/paradev/paradev-9039.md`, `issues/paradev/paradev-6698.md`.
+- Do not publish: `fix/chat-port-agent-guard` @ `b47c70fbc` for #9683.
+  Open PR #9850 by `pravinireri` (2026-11-16) fixes #9683; the issue comment
+  names the launch-id approach. `sharmis-tp` claimed #8930 2026-11-04 (no PR
+  yet). `fix/changes-open-target` @ `eca8284c0` for #9039 duplicates open PR
+  #9130 by `ganeshmshetty` (2026-10-30, "Fixes #9039"); open PR #9052 removes
+  the `changesOpenTarget` setting entirely. Both verified 2026-11-17 against
+  all 739 open PRs (title/body reference map), not the issue timeline.
 - Do not publish: `fix/wrapper-self-symlink-recursion` @ `c2e6a7a20` for
   #4987. Open PR #9489 already fixes it more broadly, with green checks.
-  Record and the reliable open-PR check: `issues/paradev-4987-blocked.md`.
+  Record and the reliable open-PR check: `issues/paradev/paradev-4987-blocked.md`.
 - LIVE: Argent PR #2001 (issue #1969), published 2026-11-16, open, MERGEABLE.
   Fork `stussysenik/argent`, branch `fix/cache-artifact-size-cap` at `4469c6c`;
   maintainer edits on, issue cross-referenced. Cache-path artifact reads now use
@@ -138,21 +146,23 @@
   - `Paradev PR #9481` → Bruno-rose's, fixes #9462, green, unrelated to us.
   - `open-design issue #9481` → our second track, local only, unpublished.
   Always write repo + kind + number. A bare "#9481" is a defect.
-- Active target: Paradev issue #9683. Root cause confirmed in code; red tests
-  then fix implemented and committed at `b47c70fbc` on local branch
-  `fix/chat-port-agent-guard`. Gates green: port-scanner 112/112, chat-v3
-  100/100, typecheck 42/42, lint 0. Three files, 130 insertions. No push, no PR.
-  Live ACP repro and Windows verification remain named gaps. Record:
-  `issues/paradev-9683.md`.
-- Cred strategy (2026-11-16): ship the two code-ready PRs before starting a new
-  build. Upstream says small PRs get reviewed in hours; #9683 has the strongest
-  signal but is a six-to-eight-file build and a bad vehicle for fast cred. Treat
-  it as a deliberate separate bet. Contributors cannot close issues — a merged
-  PR with "Fixes #n" does that.
-- Next-target research (2026-11-16), ranked: (1) #9683 — Kitenite wrote an
-  explicit "whoever picks this up" brief, no open PR, core desktop; heavy
-  (process-tree guards, cross-platform, live repro not yet done); (2) #9608 —
-  Kitenite said "I'm down for this", but it is a feature needing an approach.
+- Active target (2026-11-17): Paradev issue #6698 — highest impact × mergeability
+  of the finished work: no upstream PR, severe replayed-query bug, pure
+  length-preserving sanitizer, 6/6 new tests, host-service 2925 pass, e2e flake
+  pre-existing. Body draft ready in `issues/paradev/paradev-6698.md`. #9288 is
+  the complementary twin (daemon-source identity answers, 13/13 new tests).
+  #9683 is no longer ours to ship: upstream PR #9850 landed first.
+- Cred strategy (2026-11-16, superseded in part 2026-11-17): ship the
+  code-ready PRs before starting a new build. #9683 was the strongest signal
+  but is claimed upstream (PR #9850); #6698 and #9288 carry the fast-cred
+  strategy now. Contributors cannot close issues — a merged PR with
+  "Fixes #n" does that.
+- Next-target research (2026-11-16, superseded in part 2026-11-17): #9683 was
+  ranked (1) — Kitenite's "whoever picks this up" brief, no open PR at the time.
+  It is now claimed upstream (PR #9850, 2026-11-16) and is off our list.
+  Remaining ranked: (1) #6698, (2) #9288, (3) #8930 (claimed by sharmis-tp, no
+  PR yet — beat them to it or pick another), (4) #9608 — Kitenite said "I'm down
+  for this", but it is a feature needing an approach.
 - Rejected from the Kitenite-commented set: #6004 root cause 1 already merged
   in #6006; #5767 reverted in #5837; #4827 fixed in #4832; #2516 already fixed
   in main (`git.ts:625-674` honors the tracking remote); #7490 blocked on an
@@ -163,14 +173,14 @@
   `nettee` (Looper) requested changes; the tabs PUT handler now forwards
   `designFilesTabHidden` and route-level regression tests cover it.
   Awaiting re-review and green CI. Body in
-  `issues/open-design-9481-pr-body.md`. Perf and exclusion commits remain
+  `issues/open-design/open-design-9481-pr-body.md`. Perf and exclusion commits remain
   local on `fix/design-files-tab-close`.
 - Open Design #9481: all four asks implemented on `fix/design-files-tab-close`
   in three commits — `fdc80b8` closable+persisted, `cbc073f` capped list rows,
   `ecd30e5` deferred loading and folder exclusion. Final gates green: 391 web
   tests, 5 daemon tests, three typechecks, guard, i18n, web build. Real app
   proved zero file reads while hidden, one on reopen, 48-of-500 rows, and
-  persisted folder exclusion. Full record in `issues/open-design-9481.md` and
+  persisted folder exclusion. Full record in `issues/open-design/open-design-9481.md` and
   `docs/mocks/2026-11-16-open-design-9481/`. PR #9490 carries the closability
   slice since 2026-11-17; the other two commits remain local.
 - Delivery split: upstream wants one concern per PR, so the three commits can
@@ -243,3 +253,5 @@
 - 2026-11-16 — TypeGPU #3251: publish with explicit owner yes, request iwoplaza, never self-close. [ ]
 - 2026-11-16 — Watch PR #2002 CI and maintainer review; reply only with owner yes. [ ]
 - 2026-11-16 — Fork-PR CI runs need maintainer approval (6 `action_required`); report, cannot self-approve. [ ]
+- 2026-11-17 — Re-verify paradev candidates against all 739 open PRs (title/body reference map): #9683 → PR #9850 (pravinireri, fixes it); #9039 → PR #9130 (ganeshmshetty, fixes it) plus #9052 removing the setting; #8930 claimed by sharmis-tp, no PR yet; #6698/#9288 unclaimed. [x]
+- 2026-11-17 — Sort issue records into per-repo folders under `issues/`; argent deferred (concurrent track owns the dirty files). [x]

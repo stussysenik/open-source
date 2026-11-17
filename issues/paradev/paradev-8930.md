@@ -1,7 +1,7 @@
 # Paradev #8930 — Markdown preview loses scroll position
 
 - Issue: https://github.com/ParadevAI/Paradev/issues/8930
-- State: open, unassigned, no PR cross-reference at check time.
+- State: open; sharmis-tp claimed 2026-11-04 on the issue; no upstream PR as of 2026-11-17.
 - Signal: bot triage confirms the gap in code; no maintainer comment.
 
 ## Root cause
@@ -31,3 +31,11 @@ container and never calls `getPaneScrollState` / `savePaneScrollState`, unlike
 
 The diff-view half of #8930 (one-shot restore before content settles) is not
 addressed. This PR fixes the confirmed Markdown half only; keep #8930 open.
+
+## Activity
+
+- 2026-11-17 — Re-verified against all 739 open PRs (title/body map): no
+  open PR references #8930. `sharmis-tp` commented 2026-11-04T11:08 on the
+  issue ("I'd like to work on this if no one else is") with a plan matching
+  the triage note. The local `fix/markdown-scroll-restore` branch is ready;
+  shipping it races a claimant. Owner decides whether to ship anyway.

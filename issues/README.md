@@ -1,54 +1,81 @@
-# Issues
+# Issues — rundown by repo
 
-One file per issue, kept like a Linear ticket: links, context, dated activity,
-decision, outcome. This is the record to reopen when you come back later.
-Every PR link below is paired with the issue it closes. PR body drafts bind
-their issue in the first line with `Closes #n`.
+Links only, per repo. Live upstream state verified 2026-11-17 against all open
+issues and all 739 open PRs (title/body reference map). Records moved into
+per-repo folders 2026-11-17; argent records stay flat until the concurrent
+track lands its edits. Pre-move paths in `JOURNAL.md` are historical.
 
-| ID | Repo | Title | Status | Issue | PR | Record |
-|---|---|---|---|---|---|---|
-| 9271 | `ParadevAI/Paradev` | Pinned section hides when Projects collapses | PR open | [issue](https://github.com/ParadevAI/Paradev/issues/9271) | [#9821](https://github.com/ParadevAI/Paradev/pull/9821) | [paradev-9271.md](paradev-9271.md) |
-| 6698 | `ParadevAI/Paradev` | Replayed terminal queries type junk into the shell | local commit | [issue](https://github.com/ParadevAI/Paradev/issues/6698) | — | [paradev-6698.md](paradev-6698.md) |
-| 9288 | `ParadevAI/Paradev` | Late identification replies land in tmux as typed input | local commit | [issue](https://github.com/ParadevAI/Paradev/issues/9288) | — | [paradev-9288.md](paradev-9288.md) |
-| 9683 | `ParadevAI/Paradev` | Close all ports kills chat sessions | local commit | [issue](https://github.com/ParadevAI/Paradev/issues/9683) | — | [paradev-9683.md](paradev-9683.md) |
-| 8930 | `ParadevAI/Paradev` | Markdown preview loses scroll position | local commit | [issue](https://github.com/ParadevAI/Paradev/issues/8930) | — | [paradev-8930.md](paradev-8930.md) |
-| 9039 | `ParadevAI/Paradev` | Changes sidebar file click ignores open target | local commit | [issue](https://github.com/ParadevAI/Paradev/issues/9039) | — | [paradev-9039.md](paradev-9039.md) |
-| 4987 | `ParadevAI/Paradev` | Agent wrappers resolve themselves as the real binary | blocked | [issue](https://github.com/ParadevAI/Paradev/issues/4987) | [#9489](https://github.com/ParadevAI/Paradev/pull/9489) (upstream, not ours) | [paradev-4987-blocked.md](paradev-4987-blocked.md) |
-| 9669 | `ParadevAI/Paradev` | Wrapped or truncated link does not work | deferred | [issue](https://github.com/ParadevAI/Paradev/issues/9669) | — | link only, no record yet |
-| 37377 | `storybookjs/storybook` | CLI uses the declared TypeScript version for docgen | PR open | [issue](https://github.com/storybookjs/storybook/issues/37377) | [#37488](https://github.com/storybookjs/storybook/pull/37488) | [storybook-37377.md](storybook-37377.md) |
-| 37381 | `storybookjs/storybook` | storySort migration error names the preview file | PR open | [issue](https://github.com/storybookjs/storybook/issues/37381) | [#37487](https://github.com/storybookjs/storybook/pull/37487) | [storybook-37381.md](storybook-37381.md) |
-| 37355 | `storybookjs/storybook` | eslintPlugin installs the plugin in the wrong package | local commit | [issue](https://github.com/storybookjs/storybook/issues/37355) | — | [storybook-37355.md](storybook-37355.md) |
-| 1969 | `software-mansion/argent` | Cache-path artifact buffers the whole response | PR open | [issue](https://github.com/software-mansion/argent/issues/1969) | [#2001](https://github.com/software-mansion/argent/pull/2001) | [argent-1969.md](argent-1969.md) |
-| 1971 | `software-mansion/argent` | Failed upload leaks the archive read stream fd | PR open | [issue](https://github.com/software-mansion/argent/issues/1971) | [#2002](https://github.com/software-mansion/argent/pull/2002) | [argent-1971.md](argent-1971.md) |
-| 9481 | `open-design` | Design Files tab cannot be closed | PR open #9490 | [issue](https://github.com/nexu-io/open-design/issues/9481) | [#9490](https://github.com/nexu-io/open-design/pull/9490) | [open-design-9481.md](open-design-9481.md) |
-| 3251 | `software-mansion/TypeGPU` | Array to array conversion emits invalid WGSL | local commit | [issue](https://github.com/software-mansion/TypeGPU/issues/3251) | — | [typegpu-3251.md](typegpu-3251.md) |
+## ParadevAI/Paradev
 
-Related to TypeGPU #3251: [#2521](https://github.com/software-mansion/TypeGPU/issues/2521)
-`fix: Array casts` — same root cause, still open. Keep both linked in any PR.
+| Issue | State (2026-11-17) | PR | Record |
+|---|---|---|---|
+| [#6698](https://github.com/ParadevAI/Paradev/issues/6698) | open, unclaimed, no upstream PR | — | [paradev/paradev-6698.md](paradev/paradev-6698.md) |
+| [#9288](https://github.com/ParadevAI/Paradev/issues/9288) | open, unclaimed, no upstream PR | — | [paradev/paradev-9288.md](paradev/paradev-9288.md) |
+| [#8930](https://github.com/ParadevAI/Paradev/issues/8930) | open; claimed by sharmis-tp 2026-11-04, no PR yet | — | [paradev/paradev-8930.md](paradev/paradev-8930.md) |
+| [#9039](https://github.com/ParadevAI/Paradev/issues/9039) | open; open PR #9130 fixes it; #9052 removes the setting | [#9130](https://github.com/ParadevAI/Paradev/pull/9130) (not ours) | [paradev/paradev-9039.md](paradev/paradev-9039.md) |
+| [#9683](https://github.com/ParadevAI/Paradev/issues/9683) | open; open PR #9850 fixes it | [#9850](https://github.com/ParadevAI/Paradev/pull/9850) (not ours) | [paradev/paradev-9683.md](paradev/paradev-9683.md) |
+| [#9271](https://github.com/ParadevAI/Paradev/issues/9271) | open | [#9821](https://github.com/ParadevAI/Paradev/pull/9821) (ours) | [paradev/paradev-9271.md](paradev/paradev-9271.md) |
+| [#4987](https://github.com/ParadevAI/Paradev/issues/4987) | open; blocked | [#9489](https://github.com/ParadevAI/Paradev/pull/9489) (not ours, fixes it) | [paradev/paradev-4987-blocked.md](paradev/paradev-4987-blocked.md) |
+| [#9669](https://github.com/ParadevAI/Paradev/issues/9669) | open, deferred | — | no record yet |
 
-Prior attempts at #3251: [#3302](https://github.com/software-mansion/TypeGPU/pull/3302)
-(wrong approach, maintainer-closed) and
-[#3323](https://github.com/software-mansion/TypeGPU/pull/3323) (correct
-throw-based fix, closed by its own author after bot-only review).
+Our local commits, unpublished: #6698 `5dc64843e`, #9288 `3896a3a51`, #8930
+`fa620737e`. Duplicates, do not publish: `eca8284c0` (#9039) and `b47c70fbc`
+(#9683). PR body drafts live inside each record.
 
-Storybook #37355, #37373 and #37382 have no PR from our fork. Open Design
-#9481 is open as #9490. Pushing or replying stays an owner gate.
+## storybookjs/storybook
+
+| Issue | State (2026-11-17) | PR | Record |
+|---|---|---|---|
+| [#37377](https://github.com/storybookjs/storybook/issues/37377) | open | [#37488](https://github.com/storybookjs/storybook/pull/37488) (ours) | [storybook/storybook-37377.md](storybook/storybook-37377.md) |
+| [#37381](https://github.com/storybookjs/storybook/issues/37381) | open | [#37487](https://github.com/storybookjs/storybook/pull/37487) (ours) | [storybook/storybook-37381.md](storybook/storybook-37381.md) |
+| [#37355](https://github.com/storybookjs/storybook/issues/37355) | open; no upstream PR | — | [storybook/storybook-37355.md](storybook/storybook-37355.md) |
+| [#37373](https://github.com/storybookjs/storybook/issues/37373) | open; no upstream PR; local draft only | — | [storybook-37373-pr-body.md](storybook/storybook-37373-pr-body.md) |
+| [#37382](https://github.com/storybookjs/storybook/issues/37382) | open; no upstream PR; local draft only | — | [storybook-37382-pr-body.md](storybook/storybook-37382-pr-body.md) |
+
+Branch/PR map: [storybook-branches.md](storybook/storybook-branches.md).
+
+## software-mansion/TypeGPU
+
+| Issue | State (2026-11-17) | PR | Record |
+|---|---|---|---|
+| [#3251](https://github.com/software-mansion/TypeGPU/issues/3251) | open | [#3389](https://github.com/software-mansion/TypeGPU/pull/3389) (ours) | [typegpu/typegpu-3251.md](typegpu/typegpu-3251.md) |
+
+Related: [#2521](https://github.com/software-mansion/TypeGPU/issues/2521)
+(same root cause, still open). Prior attempts:
+[#3302](https://github.com/software-mansion/TypeGPU/pull/3302) (maintainer-closed),
+[#3323](https://github.com/software-mansion/TypeGPU/pull/3323) (author-closed).
+
+## nexu-io/open-design
+
+| Issue | State (2026-11-17) | PR | Record |
+|---|---|---|---|
+| [#9481](https://github.com/nexu-io/open-design/issues/9481) | open | [#9490](https://github.com/nexu-io/open-design/pull/9490) (ours) | [open-design/open-design-9481.md](open-design/open-design-9481.md) |
+
+## software-mansion/argent — records flat, pending concurrent track
+
+| Issue | State (2026-11-17) | PR | Record |
+|---|---|---|---|
+| [#1969](https://github.com/software-mansion/argent/issues/1969) | open | [#2001](https://github.com/software-mansion/argent/pull/2001) (ours; draft, CI action_required) | [argent-1969.md](argent-1969.md) |
+| [#1971](https://github.com/software-mansion/argent/issues/1971) | open | [#2002](https://github.com/software-mansion/argent/pull/2002) (ours; draft, CI action_required) | [argent-1971.md](argent-1971.md) |
+
+Move to `issues/argent/` once the argent track commits:
+`git mv issues/argent-*.md issues/argent-*.patch issues/argent/` + the path
+sweep in `DOCS.md`/`docs/`.
 
 ## PR body drafts
 
 | Issue | Draft | PR |
 |---|---|---|
-| [#37373](https://github.com/storybookjs/storybook/issues/37373) | [storybook-37373-pr-body.md](storybook-37373-pr-body.md) | local only |
-| [#37382](https://github.com/storybookjs/storybook/issues/37382) | [storybook-37382-pr-body.md](storybook-37382-pr-body.md) | local only |
-| [#37355](https://github.com/storybookjs/storybook/issues/37355) | [storybook-37355-pr-body.md](storybook-37355-pr-body.md) | local only |
-| [#37377](https://github.com/storybookjs/storybook/issues/37377) | [storybook-37377-pr-body.md](storybook-37377-pr-body.md) | [#37488](https://github.com/storybookjs/storybook/pull/37488) |
-| [#37381](https://github.com/storybookjs/storybook/issues/37381) | [storybook-37381-pr-body.md](storybook-37381-pr-body.md) | [#37487](https://github.com/storybookjs/storybook/pull/37487) |
-| [#3251](https://github.com/software-mansion/TypeGPU/issues/3251) | [typegpu-3251-pr-body.md](typegpu-3251-pr-body.md) | local only — [packet](typegpu-3251-pr.md) |
-| [#9481](https://github.com/nexu-io/open-design/issues/9481) | [open-design-9481-pr-body.md](open-design-9481-pr-body.md) | [#9490](https://github.com/nexu-io/open-design/pull/9490) |
+| [#37373](https://github.com/storybookjs/storybook/issues/37373) | [storybook/storybook-37373-pr-body.md](storybook/storybook-37373-pr-body.md) | local only |
+| [#37382](https://github.com/storybookjs/storybook/issues/37382) | [storybook/storybook-37382-pr-body.md](storybook/storybook-37382-pr-body.md) | local only |
+| [#37355](https://github.com/storybookjs/storybook/issues/37355) | [storybook-37355-pr-body.md](storybook/storybook-37355-pr-body.md) | local only |
+| [#37377](https://github.com/storybookjs/storybook/issues/37377) | [storybook-37377-pr-body.md](storybook/storybook-37377-pr-body.md) | [#37488](https://github.com/storybookjs/storybook/pull/37488) |
+| [#37381](https://github.com/storybookjs/storybook/issues/37381) | [storybook-37381-pr-body.md](storybook/storybook-37381-pr-body.md) | [#37487](https://github.com/storybookjs/storybook/pull/37487) |
+| [#3251](https://github.com/software-mansion/TypeGPU/issues/3251) | [typegpu/typegpu-3251-pr-body.md](typegpu/typegpu-3251-pr-body.md) | local only — [packet](typegpu/typegpu-3251-pr.md) |
+| [#9481](https://github.com/nexu-io/open-design/issues/9481) | [open-design-9481-pr-body.md](open-design/open-design-9481-pr-body.md) | [#9490](https://github.com/nexu-io/open-design/pull/9490) |
 
 Status values: `triaged`, `ready for code`, `local commit`, `in progress`,
 `PR open`, `blocked`, `merged`, `closed not merged`.
 
-Issue records are append-only in their activity log. The status field and the
-links at the top are mutable views. A changed mind is a new dated activity line
-that marks the old one superseded.
+Issue records are append-only in their activity log. The links above are the
+fast path; each record keeps its own dated log.

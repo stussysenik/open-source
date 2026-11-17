@@ -1,7 +1,7 @@
 # Storybook issue #37382 — Angular skills requirement undocumented
 
 Treatment date: 2026-11-16 · Status: docs fix local, unsubmitted
-Canonical record: `issues/storybook-branches.md` (section 3) · Issue: https://github.com/storybookjs/storybook/issues/37382
+Canonical record: `issues/storybook/storybook-branches.md` (section 3) · Issue: https://github.com/storybookjs/storybook/issues/37382
 
 ## Problem
 
@@ -32,7 +32,7 @@ branch `docs/storybook-37382-skills-requirement`, based on pristine `next` at
 - `skills.test.ts` — updated assertion for the linked warning; red 1/21 before
   the link, green 21/21 after.
 
-Manual testing steps: `issues/storybook-37382-pr-body.md:26-32`. AI assistance
+Manual testing steps: `issues/storybook/storybook-37382-pr-body.md:26-32`. AI assistance
 disclosed there: Claude (via OpenCode) wrote the change and regression
 assertion; a human reviewed the diff and gates.
 
@@ -41,8 +41,8 @@ assertion; a human reviewed the diff and gates.
 | # | Scenario | Before | After | Evidence |
 |---|---|---|---|---|
 | S1 | Cancellation warning | Commands only, no reference | Same commands plus guide link | `skills.ts:56-59`, PR body lines 26-32 |
-| S2 | Migration guide section | No section, no TOC entry | New section linked from warning | `issues/storybook-branches.md:54-64` |
-| S3 | Cancellation outcome | `skills: cancelled`, no lock file, reason in terminal only | Same outcome, reason durable in guide | `issues/storybook-37382-pr-body.md:28-30` |
+| S2 | Migration guide section | No section, no TOC entry | New section linked from warning | `issues/storybook/storybook-branches.md:54-64` |
+| S3 | Cancellation outcome | `skills: cancelled`, no lock file, reason in terminal only | Same outcome, reason durable in guide | `issues/storybook/storybook-37382-pr-body.md:28-30` |
 | S4 | Supported Angular path | Skills install | Unchanged — docs fix only | `skills.ts:51-65` |
 
 Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
@@ -53,7 +53,7 @@ Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
 - `yarn test code/lib/cli-storybook/src/automigrate/fixes/skills.test.ts` — 21 pass.
 - `yarn test code/lib/cli-storybook/src/automigrate` — 753 pass / 38 files.
 - `yarn fmt:check`, `yarn lint`, `./node_modules/.bin/tsc --noEmit -p code/lib/cli-storybook/tsconfig.json` — exit 0.
-- Manual testing drafted at `issues/storybook-37382-pr-body.md:26-32` (3 steps): cancelled status, no `skills-lock.json`, warning link lands on the new section.
+- Manual testing drafted at `issues/storybook/storybook-37382-pr-body.md:26-32` (3 steps): cancelled status, no `skills-lock.json`, warning link lands on the new section.
 
 ## Named gaps
 
@@ -71,7 +71,7 @@ Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
 
 ## Links
 
-- Canonical record: `issues/storybook-branches.md` (section 3)
-- PR body: `issues/storybook-37382-pr-body.md`
+- Canonical record: `issues/storybook/storybook-branches.md` (section 3)
+- PR body: `issues/storybook/storybook-37382-pr-body.md`
 - Process and gates: `docs/process.md`
 - Review protocol: `docs/process.md` (R1/R2/R3)

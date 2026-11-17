@@ -1,7 +1,7 @@
 # Paradev #9683 — Close all ports kills chat sessions
 
 Treatment date: 2026-11-16 · Status: fix local, unsubmitted
-Canonical record: `issues/paradev-9683.md` · Issue: https://github.com/ParadevAI/Paradev/issues/9683
+Canonical record: `issues/paradev/paradev-9683.md` · Issue: https://github.com/ParadevAI/Paradev/issues/9683
 
 ## Problem
 
@@ -78,6 +78,6 @@ Full step-by-step: `scenarios.md`. Interactive replay: `mock.html`.
 
 ## Links
 
-- Canonical record: `issues/paradev-9683.md`
+- Canonical record: `issues/paradev/paradev-9683.md`
 - Process and gates: `docs/process.md`
 - Review protocol: `docs/process.md` (R1/R2/R3)

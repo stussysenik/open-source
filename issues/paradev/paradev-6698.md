@@ -1,7 +1,7 @@
 # Paradev #6698 — replayed terminal queries type junk into the shell
 
 - Issue: https://github.com/ParadevAI/Paradev/issues/6698
-- State at check: open, labelled `bug`, unassigned, no open PR references it.
+- State: open, `bug`, unassigned; no open PR references it (re-verified 2026-11-17 against all 739 open PRs).
 - Signal: detailed bot triage with exact code path and a reproduction; no
   maintainer comment. Severe user-visible bug in the core terminal path.
 - Why this target: highest merge odds among unclaimed issues. #9753 is fixed by
@@ -85,3 +85,10 @@ its length so the seq anchors stay valid.
 - [ ] "Allow edits from maintainers" is checked on fork PRs
 - [ ] I have signed the CLA
 ```
+
+## Activity
+
+- 2026-11-17 — Re-verified against all 739 open PRs (title/body map):
+  still no open PR references #6698. Highest impact × mergeability of the
+  finished paradev work: severe user-visible bug, length-preserving sanitizer,
+  6/6 new tests, host-service 2925 pass.
