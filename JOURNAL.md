@@ -964,3 +964,4 @@ marking the old one superseded.
   CLA pass. No reviewer replies posted; `#9821` body edits + CodeRabbit
   retrigger were drafted at `issues/paradev/paradev-9271.md` for the owner to
   paste. #8930 stays parked behind sharmis-tp's claim.
+- 2026-11-17 — Storybook #37377 → PR #37488 review round 1 (bot 5938210043) addressed locally on `fix/storybook-37377-ts-declared-version` @ `1cb1dd5` (blocking S1-1: shared `getDeclaredVersionSpecifier` restored to next plus separate `getNearestDeclaredRange`; S1-2 single docgen read path with declared fallback only for default specifier; S2-1 configDir docgen test rewritten; S2-2 mockReturnValueOnce; Greptile P1 tests targeted at new method). Gates: targeted 66/66, PNPMProxy 33/33, automigrate 755/755, fmt/lint exit 0, CLI tsc 0. Core tsc still has pre-existing untouched-file errors. Branch unpushed — publishing gate. Replies not posted. See `issues/storybook/storybook-37377.md`.

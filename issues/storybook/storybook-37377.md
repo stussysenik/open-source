@@ -1,6 +1,6 @@
 # Storybook #37377 → PR #37488 — false TypeScript 7 automigration warning
 
-Status: PR #37488 open on `next`, waiting on review. 2026-11-16.
+Status: PR #37488 open on `next`, review round 1 (bot) addressed in `1cb1dd5 CLI: Add nearest lookup`, unpushed — owner's word required to push. 2026-11-17.
 Issue: https://github.com/storybookjs/storybook/issues/37377
 PR: https://github.com/storybookjs/storybook/pull/37488
 Base: `next` at `5aea8b6`. Head: `stussysenik:fix/storybook-37377-ts-declared-version`.
@@ -111,6 +111,33 @@ the fix. `a4102a2 CLI: Use app TypeScript before root declarations` on
 errors in untouched files. PR body updated to say both findings are addressed.
 Greptile retrigger accepted with HTTP 200, review still pending at check time.
 Review map: `issues/storybook/storybook-branches.md`.
+
+## Review round 1 — 2026-11-17 (bot review 5938210043, on `a4102a2`)
+
+Head `a4102a2` → `1cb1dd5 CLI: Add nearest lookup`. Blocking item S1-1 and optional
+S1-2/S2-1/S2-2 addressed locally; branch unpushed until owner approval. Replies are
+drafted for the author to post; the agent does not post in this repo.
+
+- S1-1 (blocking): `getDeclaredVersionSpecifier` restored to its `next` signature; a separate
+  `getNearestDeclaredRange(packageName)` now does the nearest-first walk over `packageJsonPaths`
+  (peer → dev → dependencies), calls `getDeclaredRange` and `validRange`. The shared async method
+  has no mode flag and no extra parameter for other callers.
+- S1-2: the default docgen path uses one `readTypeScriptPackageForDocgen({ specifier: effectiveSpecifier })`
+  flow; explicit `docgenSpecifier` keeps its read failure as `undefined`, only the default specifier
+  falls back to the nearest declared constraint.
+- S2-1: test rewritten to mock installed TypeScript 6.0.2 with declared 7.0.2 through `configDir`;
+  fake `installed` flag removed.
+- S2-2: `mockReturnValue` on the docgen spy changed to `mockReturnValueOnce`.
+- Greptile P1 follow-ups: app-first/root fallback behaviour is now covered by the new nearest-range
+  method and the two `PNPMProxy.catalog.test.ts` cases were pointed at it.
+- Test fake for `typescript-7-react-docgen` was missing `getNearestDeclaredRange` after the helper
+  changed; added and re-ran the suite.
+- Verification: dependency-stage targeted 66/66, `PNPMProxy.catalog.test.ts` 33/33, automigrate
+  755/755, fmt/lint exit 0, CLI `tsc --noEmit` exit 0. Full core `tsc --noEmit` still reports
+  pre-existing untouched-file errors; none reference the changed files.
+- Outstanding: Danger still fails on missing `qa:*` label; triage still asks for a TypeScript-6-app /
+  TypeScript-7-root monorepo before/after run and `node -p "require('typescript/package.json').version"`
+  output; branch unpushed, no review replies posted.
 
 ## Checklist
 
