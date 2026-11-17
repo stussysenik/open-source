@@ -771,3 +771,16 @@ marking the old one superseded.
   CLA once, `REVIEW_REQUIRED` gate, outsider merges daily), and the three asks
   that were missed (body/title map, issue-intent announcement, launch-id
   identity over name matching). Not pushed; local learning only.
+- 2026-11-17 — Live re-check of all seven open PRs: open-design #9490 nettee
+  APPROVED T10:58 (all checks green; `UNSTABLE` with zero failing completed
+  checks; merge awaits owner). Argent #2001: hubgan CHANGES_REQUESTED T10:29 —
+  declared-size cap broke iOS trace downloads over `argent link`; fix is in
+  flight in `~/Desktop/argent` (uncommitted). Argent #2002: still draft,
+  REVIEW_REQUIRED. TypeGPU #3389: pullfrog "No blocking issues", BLOCKED =
+  branch protection, not us. Storybook #37487/#37488: Greptile pass; Danger
+  aggregate fails on maintainer-only labels (`bug`/`qa:skip`) — owner must get
+  labels applied; #37488's Greptile run is on the latest head. Paradev #9821:
+  CodeRabbit run on head 240aca09 was `cancelled` at T15:19 (PR closed during
+  review); body still says `Fix for #9271` and keeps the `One concern, three
+  files` item; both edits + a CodeRabbit retrigger are owner-gated. No remote
+  change made.

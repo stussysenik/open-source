@@ -49,14 +49,14 @@ Related: [#2521](https://github.com/software-mansion/TypeGPU/issues/2521)
 
 | Issue | State (2026-11-17) | PR | Record |
 |---|---|---|---|
-| [#9481](https://github.com/nexu-io/open-design/issues/9481) | open | [#9490](https://github.com/nexu-io/open-design/pull/9490) (ours) | [open-design/open-design-9481.md](open-design/open-design-9481.md) |
+| [#9481](https://github.com/nexu-io/open-design/issues/9481) | open; nettee APPROVED 2026-11-17 | [#9490](https://github.com/nexu-io/open-design/pull/9490) (ours; CI green, merge pending owner) | [open-design/open-design-9481.md](open-design/open-design-9481.md) |
 
 ## software-mansion/argent — records flat, pending concurrent track
 
 | Issue | State (2026-11-17) | PR | Record |
 |---|---|---|---|
-| [#1969](https://github.com/software-mansion/argent/issues/1969) | open | [#2001](https://github.com/software-mansion/argent/pull/2001) (ours; draft, CI action_required) | [argent-1969.md](argent-1969.md) |
-| [#1971](https://github.com/software-mansion/argent/issues/1971) | open | [#2002](https://github.com/software-mansion/argent/pull/2002) (ours; draft, CI action_required) | [argent-1971.md](argent-1971.md) |
+| [#1969](https://github.com/software-mansion/argent/issues/1969) | open; hubgan CHANGES_REQUESTED 2026-11-17 (trace-download regression) | [#2001](https://github.com/software-mansion/argent/pull/2001) (ours; fix in flight locally) | [argent-1969.md](argent-1969.md) |
+| [#1971](https://github.com/software-mansion/argent/issues/1971) | open; PR still draft | [#2002](https://github.com/software-mansion/argent/pull/2002) (ours; ready-for-review pending owner) | [argent-1971.md](argent-1971.md) |
 
 Move to `issues/argent/` once the argent track commits:
 `git mv issues/argent-*.md issues/argent-*.patch issues/argent/` + the path

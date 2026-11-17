@@ -21,6 +21,11 @@
   Standard: `docs/typegpu-pr-conventions.md`. Published 11-17: PR #3389 open
   on software-mansion/TypeGPU, no reviewer requested by owner decision,
   maintainer edits on, no issue comment. Watch `build-and-test` and bots.
+  2026-11-17 check: pullfrog (repo bot) pass 6m43s — "No blocking issues — the
+  review follow-ups landed cleanly; one note inline on the permissive array
+  branch". Copilot and pullfrog reviewed; no human review yet;
+  `mergeStateStatus: BLOCKED` = waiting on maintainer review (branch
+  protection), not on us. Nothing to push; wait.
 - Mock treatments complete: 13 folders under `docs/mocks/`, one per open issue.
   Each has README (problem/cause/solution/verification/gaps), four full
   scenarios, a self-contained before/after `mock.html`, and a captured
@@ -92,12 +97,25 @@
   `issues/argent-1971.md`. No reviewer replies without a fresh owner yes.
   Six fork-PR CI runs are `action_required` — maintainer must approve them;
   same state on PR #2001. All PR-controlled gates are green locally.
-- BLOCKED on both Argent PRs (re-check 2026-11-17): live API says `isDraft: true`,
-  `mergeStateStatus: BLOCKED`, CodeRabbit `skipped`, fork workflows still
-  `action_required`, zero human reviews. The "not a draft" claim in both records
-  was wrong. Only a person with write access can mark them ready; no publishing
-  or state change without a fresh owner yes. Records: `issues/argent-1969-pr.md`,
-  `issues/argent-1971-pr.md`.
+- LIVE: Paradev PR #9821 — body still carries two pending owner edits
+  (2026-11-17 re-read): `Fix for #9271` → `Fixes #9271` (else the issue
+  never auto-closes) and the `One concern, three files` checklist item →
+  upstream CLA item, unticked. CodeRabbit on the current head was
+  `completed/cancelled` at 2026-11-16T15:19 (PR closed mid-review) and never
+  re-completed; the red shown is that stale run, not a fresh verdict. Needs a
+  fresh retrigger after the body edits (comment `@coderabbitai review`) —
+  owner yes first. All other checks green; `REVIEW_REQUIRED` by a human.
+- Argent #2001 — hubgan (maintainer) CHANGES_REQUESTED 2026-11-17T10:29:
+  the declared-size cap breaks iOS trace downloads over `argent link`
+  (cross-machine): the server reports a trace *folder's* stat size (a few
+  hundred bytes on macOS), so the client caps the download to a few hundred
+  bytes and drops the multi-MB trace; `traceFile` comes back null with no
+  error. Fix is in flight, uncommitted, in `~/Desktop/argent`
+  (`artifacts.ts` + `.test.ts`: archives always take the hard ceiling).
+  Push, gates, and any reply to hubgan are owner-gated. #2002 still shows
+  `isDraft: true`, `REVIEW_REQUIRED`, CodeRabbit `skipping` — marking ready
+  is the unblocking act, owner yes. Not draft #2001: live API says
+  `isDraft: false` now (earlier "draft" reading is stale).
 - Argent gates re-run 2026-11-17 on their exact branches: #2001 52/52 targeted,
   321 pass + 1 skip, RED re-proved; #2002 26/26 targeted, 326 pass + 1 skip;
   build/knip/typecheck:tests/lint exit 0 on both. Corrected the `-w` watch-mode
@@ -170,9 +188,12 @@
   #7908/#3490/#7926/#8248 await reporter info. #6697 is still open unmerged.
 - Open Design #9481: PR #9490 open — `fix(web): allow closing the Design
   Files tab`, commits `fdc80b8` + `087f401`, maintainer edits enabled.
-  `nettee` (Looper) requested changes; the tabs PUT handler now forwards
-  `designFilesTabHidden` and route-level regression tests cover it.
-  Awaiting re-review and green CI. Body in
+  `nettee` (Looper) had requested changes; the tabs PUT handler now forwards
+  `designFilesTabHidden` and route-level regression tests cover it. On
+  2026-11-17T10:58 nettee APPROVED; every check green (daemon 4/4, web 2/2,
+  Playwright P0, static gate, route, plane `success`); `mergeStateStatus:
+  UNSTABLE` with zero failing completed checks. Merging is the owner's call;
+  perf/exclusion commits remain local per the upstream one-concern split. Body in
   `issues/open-design/open-design-9481-pr-body.md`. Perf and exclusion commits remain
   local on `fix/design-files-tab-close`.
 - Open Design #9481: all four asks implemented on `fix/design-files-tab-close`

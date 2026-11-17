@@ -27,3 +27,10 @@ A changed mind is a new line marking the old one superseded, never an edit.
   −30 s/+5 s tolerance, NaN → pid-only match. Process-name matching is the
   fallback, not the primary. An announced claimant on the issue ("I'd like to
   take this one") is who maintainers expect the PR from.
+- 2026-11-17 — A size cap taken from a declared size is wrong for directory
+  bundles: the wire `size` for a trace folder is the folder's own stat entry
+  (a few hundred bytes on macOS), not the archive body. PR #2001 (argent) capped
+  downloads at it and silently dropped iOS traces for cross-machine `argent
+  link` users. Fix shape (proposed in-flight): archives always take the hard
+  ceiling, single files cap at the declared size. Local fast paths (same-machine
+  reads) mask this class of bug — only the cross-machine path exercises it.
