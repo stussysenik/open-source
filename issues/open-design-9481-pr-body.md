@@ -1,10 +1,3 @@
-<!-- Proposed title: fix(web): allow closing the Design Files tab -->
-<!-- Branch: fix/design-files-tab-close-pr1 · one commit fdc80b8 on base 0701042 -->
-<!-- No Fixes/Closes line: this is one slice of #9481 and the issue stays open. -->
-<!-- Attach real-before.png and real-after-close.png from
-     docs/mocks/2026-11-16-open-design-9481/ when posting. -->
-<!-- Gate numbers and red-first result were re-run on fdc80b8 on 2026-11-17. -->
-
 ## Why
 
 Opening a project auto-opens a Design Files tab with no close control. On large
@@ -38,9 +31,14 @@ tab. Incremental rendering and deferred loading are not in this PR.
 
 ## Screenshots
 
-- `real-before.png` — Design Files tab open with the new close control.
-- `real-after-close.png` — the tab is now a reopen entry, the file panel is gone,
-  and the body shows the existing "Open a file from Design Files" link.
+![Design Files tab with the new close control](https://raw.githubusercontent.com/stussysenik/open-design/pr-assets-9481/.pr-assets/9481/real-before.png)
+
+Design Files tab open with the new close control.
+
+![Design Files tab closed to a reopen entry](https://raw.githubusercontent.com/stussysenik/open-design/pr-assets-9481/.pr-assets/9481/real-after-close.png)
+
+After closing: the tab is a reopen entry, the file panel is gone, and the body
+shows the existing "Open a file from Design Files" link.
 
 The first shot was captured after the fix, so it already shows the new control.
 There is no true pre-fix screenshot.
@@ -57,6 +55,9 @@ There is no true pre-fix screenshot.
   `round-trips a closed Design Files tab`.
 - Daemon persistence: `apps/daemon/tests/project-tabs-state.test.ts` —
   `restores a closed Design Files tab from the daemon tabs state`.
+- Route round-trip: `apps/daemon/tests/project-tabs-route.test.ts` —
+  PUT persists `designFilesTabHidden`, a later PUT with `false` clears it, and a
+  non-boolean value returns 400. Fails on base, passes on this branch.
 - Real app: close, reopen and reload were observed on a local project.
 
 ## Adjacent issues
@@ -71,10 +72,10 @@ The remaining asks in #9481 stay tracked there and are not in this PR:
 
 ## Validation
 
-Fresh run on this branch (commit `fdc80b8`, base `0701042`):
+Fresh run on this branch (commits `fdc80b8` and `087f401`, base `0701042`):
 
 - Web affected suites: 221 passed, 3 skipped (2 files).
-- Daemon affected suite: 3 passed (1 file).
+- Daemon affected suites: 6 passed (2 files).
 - Contracts suite: 919 passed (87 files).
 - `pnpm guard`: exit 0.
 - `pnpm typecheck` (whole workspace): exit 0.

@@ -733,3 +733,12 @@ marking the old one superseded.
   edits on, zero reviewers. CI pending; `quality/plane` reports external
   contributor, prefix optional. `cbc073f`/`ecd30e5` remain local. Record:
   `issues/open-design-9481.md`.
+- 2026-11-17 — Addressed `nettee` (Looper) CHANGES_REQUESTED on PR #9490:
+  the `/api/projects/:id/tabs` PUT handler dropped `designFilesTabHidden`, so
+  the advertised reload persistence could not work. Forwarded and validated the
+  boolean in `apps/daemon/src/routes/project/index.ts` and added route-level
+  PUT/GET regression tests (`project-tabs-route.test.ts`); proved red on the
+  unpatched handler (2 fail), 6/6 green after. Pushed `087f401` to the PR
+  branch and updated the PR body. `review=CHANGES_REQUESTED` still; awaiting
+  re-review and green CI (`approve`, `route` pending). Record:
+  `issues/open-design-9481.md`.

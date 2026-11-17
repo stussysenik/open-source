@@ -159,9 +159,12 @@
   upstream xterm release; #6701/#6700/#6699 blocked on unmerged #6697;
   #7908/#3490/#7926/#8248 await reporter info. #6697 is still open unmerged.
 - Open Design #9481: PR #9490 open — `fix(web): allow closing the Design
-  Files tab`, one commit `fdc80b8`, 7 files, +131/−24, maintainer edits
-  enabled, zero reviewers. Body in `issues/open-design-9481-pr-body.md`.
-  Perf and exclusion commits remain local on `fix/design-files-tab-close`.
+  Files tab`, commits `fdc80b8` + `087f401`, maintainer edits enabled.
+  `nettee` (Looper) requested changes; the tabs PUT handler now forwards
+  `designFilesTabHidden` and route-level regression tests cover it.
+  Awaiting re-review and green CI. Body in
+  `issues/open-design-9481-pr-body.md`. Perf and exclusion commits remain
+  local on `fix/design-files-tab-close`.
 - Open Design #9481: all four asks implemented on `fix/design-files-tab-close`
   in three commits — `fdc80b8` closable+persisted, `cbc073f` capped list rows,
   `ecd30e5` deferred loading and folder exclusion. Final gates green: 391 web

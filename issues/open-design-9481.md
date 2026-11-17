@@ -1,7 +1,10 @@
 # Open Design #9481 — Design Files tab cannot be closed
 
 Status: PR open — [#9490](https://github.com/nexu-io/open-design/pull/9490)
-(`fix/design-files-tab-close-pr1`, one commit `fdc80b8`, 7 files, +131/−24).
+(`fix/design-files-tab-close-pr1`, commits `fdc80b8` + `087f401`, 8 files,
++285/−25). `nettee` (Looper) requested changes on the dropped
+`designFilesTabHidden` field; fixed and pushed `087f401` with route-level
+regression tests. Awaiting re-review and green CI.
 No `Fixes #9481`; the issue stays open.
 Opened: 2026-11-16 upstream. Record created: 2026-11-16.
 
@@ -56,6 +59,8 @@ through the daemon, so the hidden flag has one home.
 - 2026-11-16 — Cloned upstream, wrote red tests, applied the smallest fix,
   ran suites, typechecks and production build green.
 - 2026-11-16 — Committed `fdc80b8` on `fix/design-files-tab-close`. No fork.
+- 2026-11-17 — Pushed `087f401` fixing the `nettee` review (dropped
+  `designFilesTabHidden` in the tabs PUT handler) and updated the PR body.
 - 2026-11-17 — Split off the closability slice as PR1 for a one-squash merge:
   branch `fix/design-files-tab-close-pr1` at `fdc80b8`, body on the upstream
   template, screenshots embedded via raw URLs. Owner gave the publishing yes;
