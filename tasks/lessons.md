@@ -47,3 +47,8 @@ Read at session start. Owner corrections land here, one dated line each.
   it` with RED→GREEN and gates bullets, `## Checklist` with `- [x]`. No trailing
   periods on bullets, bullet points not prose, before/after screenshots when the
   change is visual. Enforce in all repos
+- 2026-11-18 — Owner: payload PR titles are Conventional Commits and the scope
+  must be on the allowlist. Generic `payload`, `bin`, `config` are rejected;
+  core `packages/payload/src` fixes ship unscoped (`fix: ...`, e.g. merged
+  #19619). Renamed #19701 / #19699 / #19698 to unscoped titles. Check the
+  allowlist before opening every payload PR
