@@ -1,7 +1,7 @@
 # opencode #64647 — unit tests resolve solid-js's server build
 
 Status: PUBLISHED 2026-11-18 as PR #64701, open, against `anomalyco/opencode:dev`.
-Local branch `client-unit-conditions` in `~/Desktop/opencode`, commit `31ffbd1`.
+Local branch `client-unit-conditions` in `~/Desktop/opencode`, commits `31ffbd1` + `81303c1`.
 Fork `stussysenik/opencode` branch `client-unit-conditions`. Issue:
 https://github.com/anomalyco/opencode/issues/64647
 PR: https://github.com/anomalyco/opencode/pull/64701
@@ -41,5 +41,6 @@ PR: https://github.com/anomalyco/opencode/pull/64701
 
 - CLA none for opencode. Local identity already
   `stussysenik <35629779+stussysenik@users.noreply.github.com>`.
-- No claim comment or review reply posted. Re-check checks and bot review
+- Bot review: PASS, one Nit to use `unwrap` instead of a JSON round-trip.
+  Adopted in `81303c1`; reply `6985180465` posted. Re-check the next review
   before any merge claim.
