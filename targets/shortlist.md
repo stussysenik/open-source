@@ -16,7 +16,10 @@ excluding bots, dependency bumps, and org members. Measured 2026-11-16.
 ## Rejected
 
 - `immich-app/immich` — bans LLM-written PRs.
-- `PostHog/posthog` — fork PRs cannot merge directly.
+- `PostHog/posthog` — fork PRs cannot merge directly (co-author credit only).
+  Live 2026-11-18: all five `good first issue` dead, every fresh bug pre-researched
+  by the `self-driving` bot and mostly PR-claimed within a day; satellite
+  `posthog-js` bugs also claimed. Evidence: `targets/research-log.md` §2026-11-18.
 - `mistralai/mistral-vibe` — no community PRs.
 - `shadcn-ui/ui` 1477h, `nuxt/nuxt` 472h — too slow to be worth the ramp.
 - `radix-ui/primitives` — 0 community merges in 30d to 2026-11-18, last `main`

@@ -2,6 +2,12 @@
 
 ## Active
 
+- PostHog target CLOSED 2026-11-18, no work shipped: all three queues audited,
+  no viable lane — fork PRs cannot merge as authored (co-author credit only),
+  the five `good first issue` are dead, and every fresh bug in `posthog` /
+  `posthog-js` carries the `self-driving` gate with a competing PR inside a day.
+  Evidence and issue→PR map: `targets/research-log.md` §2026-11-18; cross-case
+  lesson in `LEARNING.md`.
 - LIVE: langfuse #20449 published 2026-11-18 as PR #20456 against `main`, branch
   `fix/date-range-full-preset-name`, commit `6dad511` on
   `stussysenik/langfuse`, open, MERGEABLE. `rangeFromString()` now accepts full
