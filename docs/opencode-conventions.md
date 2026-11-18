@@ -57,7 +57,15 @@ community marker, added by `.github/workflows/triage-contributor.yml`.
   PRs state that the bot could not render the UI and relied on those shots.
 - Tests run from the affected package, never the repo root. Read the matching
   `.opencode/skills` doc (`unit-tests`, `tui-tests`, `app-e2e-tests`,
-  `component-tests`) before writing or changing a test.
+  `component-tests`) before writing or changing a test. Also read
+  `packages/app/e2e/AGENTS.md`: a test that cannot fail must not be kept, and
+  computed CSS values are only valid when that measurement is the contract. A
+  computed class value cannot prove a compositor paint fix.
+- The bot re-reviews on every push (`:push:N` marker). Answer its points in a
+  short PR comment, keep the diff minimal, and let the next push re-review.
+- `gh pr edit` can fail on the Projects classic GraphQL deprecation and only
+  print a warning. Use REST `gh api -X PATCH repos/{owner}/{repo}/pulls/{n} -F
+  body=@file`, then re-read the body with `gh pr view --json body`.
 - Canonical full check: `bun run check` from the repo root. Focused iteration:
   `bun typecheck` in the package. `typecheck:tsc` is the CI source of truth.
 

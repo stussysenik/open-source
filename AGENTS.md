@@ -15,9 +15,12 @@ Hot: read before the first edit, not at review time. Run every line.
   that evidence.
 - Branch. Feature/topic branch off the base the repo names, never the base.
   Title, labels and commit shape from its CONTRIBUTING.md and recent merges.
-- Identity. Set author and committer to the fork's noreply identity before the
-  first commit; confirm GitHub reports `verified: true` on the pushed tree.
-  Global git identity here is `mx.zou` and is wrong for every PR.
+- One identity, every commit. Before the first commit in any clone, set local
+  `user.name` and `user.email` to `stussysenik` and
+  `35629779+stussysenik@users.noreply.github.com`. Never commit or sign as the
+  global `mx.zou`. Author, committer and signing key stay one account from the
+  first commit to merge. Confirm GitHub reports `verified: true` on the pushed
+  tree.
 - Repro. RED→GREEN: failing repro first, fix second, repro kept on disk.
 - Formal verification on the exact tree being pushed. Lint, strict typecheck,
   build, tests, every repo gate (`pnpm check`, verifiers, docs validation).
@@ -48,6 +51,7 @@ Hot: read before the first edit, not at review time. Run every line.
   owner yes.
 - `notes/` is owner-written markdown. Never edit, rewrite, or migrate it; ask first.
 - Commits: `type(scope): three lowercase words`.
+- Push finished work to `origin/main` (`stussysenik/open-source:main`) before the final verdict, every time. A local-only commit is not saved. Read back with `git ls-remote origin refs/heads/main`; never treat a silent command as proof.
 - This repo is shared with concurrent agents. Stage by explicit path, never
   `git add -A` or `git add .`. Read `git status` first; other tracks' files stay
   on disk, unstaged and unowned by this change. One track per commit.

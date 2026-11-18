@@ -25,6 +25,32 @@
   (MLX/Metal/Swift) and Valeo (embedded C/C++) are separate lanes. vLLM's
   AGENTS.md bans pure agent PRs and tiny one-off edits, so one substantive
   tested PR is the merge path. No remote action; owner pick of company lane open.
+- LIVE: opencode #64644 published 2026-11-18 as PR #64672 against `dev`, open, maintainer edits on, branch `keep-clone-directory`, commits `c56baf7` + `3389de8`. Home now keeps a chosen sibling-clone directory through add, reload and new-session creation while the server's project id carries identity. Bot review pass 1 fixed: new-session resolution uses the persisted project id when `forDirectory` misses, removed-project selections clear, and the start test matches production lookup. Browser proof: base footer `/home/senik/repo`, fixed `/home/senik/repo-copy`, with before/after captures on `pr-assets-63541`. Focused 21/21, app unit 2776/0, `bun run check` 35/35. Review reply `6984385495` posted; next bot review pending. Record: `issues/opencode/opencode-64644.md`.
+- vercel/ai #23602 published 2026-11-18 as PR #25205 against `main`: Fikra
+  OpenAI-compatible provider page under
+  `content/providers/04-openai-compatible-providers/44-fikra.mdx` plus one index
+  link between Cheaper Inference and Heroku, mirroring merged #24167 and #25204.
+  Used `44-` because the issue's `60-fikra.mdx` collides with
+  `60-synthorai.mdx`. Model IDs verified live in Fikra's public catalog; the
+  issue's 2026-10-19 prices had drifted, so the page points to the live catalog
+  and pricing page instead of hard-coding prices. Fork `stussysenik/ai`, branch
+  `docs/fikra-provider`, signed commit `74ff9d0` (`%G?` = G, GitHub
+  `verified: true`). Docs-only, no changeset. Links HTTP 200, `validate:docs`
+  563 files, `verify:model-capabilities-docs`, `konsistent:check` 3681 files,
+  ultracite clean, 4 TS blocks parsed, `git diff --check` clean. PR open,
+  MERGEABLE, un-merged. Record: `issues/vercel-ai/vercel-ai-23602.md`.
+
+- vercel/ai #25006 published 2026-11-18 as PR #25204 against `main`: TokenWatt
+  OpenAI-compatible provider page under
+  `content/providers/04-openai-compatible-providers/70-tokenwatt.mdx` plus one
+  index link, mirroring merged #24167. All setup facts came from the issue's
+  author (TokenWatt); docs-only, no changeset. Fork `stussysenik/ai`, branch
+  `docs/tokenwatt-provider`, signed commit `f94312c9` (`%G?` = G, GitHub
+  `verified: true`). Links HTTP 200, model in public catalog, `validate:docs`
+  563 files, `verify:model-capabilities-docs`, `konsistent:check` 3681 files,
+  ultracite clean, 25 TS blocks parsed, `git diff --check` clean. PR open,
+  MERGEABLE, un-merged; two Vercel previews need fork authorization. Record:
+  `issues/vercel-ai/vercel-ai-25006.md`.
 
 - vercel/ai #25169 published 2026-11-18 as PR #25202 against `main`:
   `@ai-sdk/revai` transcription polling budget is now configurable via
@@ -45,10 +71,22 @@
   offering a generator on every Select; explicit props and ConfigProvider
   overrides still win. Maintainer-agreed default change. Fork
   `stussysenik/ant-design`, branch `fix/select-autocomplete-default-off`,
-  signed commit `888f971e9` (`%G?` = G). RED 3 fail → GREEN 76/76; 332 snapshots
-  across 53 files updated; full `pnpm jest --config .jest.ts --no-cache` 599
-  suites / 8311 tests / 4115 snapshots pass; tsc + eslint clean. PR open,
-  base `feature`, MERGEABLE, un-merged. Record: `issues/ant-design/ant-design-59630.md`.
+  first signed commit `888f971e9` (`%G?` = G), snapshot follow-up `34cd676a7`
+  (`%G?` = G, GitHub `verified: true`). RED 3 fail → GREEN 76/76; 332 snapshots
+  across 53 files updated; the follow-up regenerated three snapshot files to
+  `autocomplete="off"` (locale 292, list 1, pagination 1) — 3 suites / 107 tests
+  green. Full `pnpm jest --config .jest.ts --no-cache` 599 suites / 8311 tests /
+  4115 snapshots pass; tsc + eslint clean. 2026-11-18 live: PR head
+  `34cd676a703752caebd6cdfa64c3619d44009707`, base `feature`, MERGEABLE,
+  un-merged; all checks pass except `Visual Regression Diff Wait Approve`
+  (pending — needs maintainer approval). Record: `issues/ant-design/ant-design-59630.md`.
+
+- ant-design shortlist scan closed 2026-11-18: no unclaimed fast-merge bug left.
+  #59768, #59635, #59683, #54677 already fixed or folded into #59722; #59453 /
+  #59485 / #58404 subtasks claimed; #59881 has an open PR #59902; #53636 has
+  #59194; #56088 called expected behaviour. The only unclaimed item with
+  maintainer buy-in, #59842 (`cssVar.key` host-only), needs an upstream
+  `@ant-design/cssinjs` selector change plus a version bump — not a fast PR. Conventions from the 30-PR mine at `docs/ant-design-pr-conventions.md`.
 
 - Sweep PAUSED 2026-11-18 at owner request. 8 payload PRs shipped, all open/unmerged:
   #19695, #19696, #19698–#19703. Evaluated and skipped: #17775 (maintainer design
@@ -165,7 +203,7 @@
 
 - vercel/ai first-contact mine complete 2026-11-17: 30 merged community PRs, median 32.8 h. Conventions distilled to `docs/vercel-ai-pr-conventions.md`; raw evidence in `docs/research/2026-11-17-vercel-ai-merged-prs-raw.md`. Recommended lane: docs/example/typo fix or our own failing test / reproduction — CONTRIBUTING discourages fixing others' issues and all four `pull request welcome` issues (#9613, #10006, #12680, #10257) already have open PRs. Awaiting owner scope decision and owner yes for the RULES.md brief-body rule. No clone, code, or PR.
 
-- opencode #63541 (`Delete popup disappears when I attempt to hover the mouse over it`) selected 2026-11-17 from the bot-reproduced, unclaimed shortlist; owner approved claiming. It is a Firefox-only stacking-order bug: the Delete-session dialog stays in the DOM and receives clicks, but the app panels paint over it (2.2.7 and `dev` `1a85993`). Bot's `firefox-dialog-zorder.mjs` reproduces it headed under X on Linux. Claim comment drafted, awaiting owner post; no clone, no code yet. Conventions: `docs/opencode-conventions.md`. Research: `docs/research/2026-11-17-opencode-high-mergeability.md`.
+- LIVE: opencode PR #64650 (issue #63541) published 2026-11-18, open, maintainer edits on, base `dev`, final diff 1 file, one class in `shell.tsx` (commits `fe4dc73` + `b66789f`, the second drops the brittle CSS-value e2e case). Fork `stussysenik/opencode` branch `dialog-zorder-fix`; stale `fix/firefox-delete-dialog-stacking` deleted. Four screenshots on fork branch `pr-assets-63541` and embedded in the PR body as two before/after pairs; the second pair is the reviewer-named file-preview case. `opencodejr[bot]` re-review on push 1: "Nothing else to raise"; comment 6979685212 answered the first review. Cannot self-merge: token has `push:false` on `anomalyco/opencode` (GitHub reported "base branch policy prohibits the merge"); fork-PR CI needs maintainer approval, so the PR waits for a maintainer. Issue timeline cross-references the PR; no claim comment. Record: `issues/opencode/opencode-63541.md`.
 - TypeGPU #3251 (`fix: Array to array conversion`) fixed locally 2026-11-16,
   PR unpublished. Open since 2026-10-21, `bug` + `good first issue`. The
   maintainer decision is throw, not convert: iwoplaza closed #3302 (convert)
@@ -510,3 +548,7 @@
 - 2026-11-18 — TypeGPU #3389: close pullfrog's unnamed-struct diagnostic thread by rendering both error sides structurally (`describeType`). [x] — `37768ed`.
 - 2026-11-18 — TypeGPU #3389: re-run gates after `37768ed` (17/17 targeted, 31/31 with comptime, 4089 source, types/style/circular-deps clean). [x]
 - 2026-11-18 — Capture the #3389 review-loop lesson in `ULTIMATE.md` §16 (four rows) and `docs/typegpu-pr-conventions.md` § Review loop mechanics; add the shared-file staging rule to `AGENTS.md`. [x]
+- 2026-11-18 — ant-design #59906: regenerate three snapshots to `autocomplete="off"`, commit signed `34cd676a7`, push; verify head/base/checks live. [x]
+- 2026-11-18 — Mine 30 merged community PRs + seven review threads; write `docs/ant-design-pr-conventions.md`. [x]
+- 2026-11-18 — Scan recent ant-design issues against linked PRs and the open-PR map; confirm no unclaimed fast-merge bug. [x]
+- 2026-11-18 — Owner pick the fork: bank #59906 and take "a few more PRs" to a repo with unclaimed bugs, or stay on #59842 accepting the upstream cssinjs dependency. [ ]
