@@ -1036,3 +1036,4 @@ marking the old one superseded.
   The PR comment itself was accurate once the body was fixed. Record:
   `issues/opencode/opencode-63541.md`.
 - 2026-11-18 — Owner confirmed the push rule: push finished work to `origin/main` (`stussysenik/open-source:main`) before every verdict and read the new tip back. Added to project `AGENTS.md` and global §8. Also read the linked review `5957400322` (bot `push:1`: "Nothing else to raise"). Record: `issues/opencode/opencode-63541.md`.
+- 2026-11-18 — Owner's standing push rule applied to both repos. `open-source:main` and `ULTIMATE.md:main` pushed and read back with `git ls-remote`; local and remote tips match. A stale `--force-with-lease` briefly displaced concurrent commit `15df9cd`; it was recovered and replayed before the final push. All four open-source commits use the local `stussysenik <35629779+stussysenik@users.noreply.github.com>` identity. Record: `issues/opencode/opencode-63541.md`.
