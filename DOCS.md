@@ -19,7 +19,7 @@
   `stussysenik/payload`; PR #19696 open, un-merged. Record:
   `issues/payload/payload-19482.md`.
 
-- payload #15740 code-ready 2026-11-18 as the third PR, not yet pushed:
+- payload #15740 published 2026-11-18 as PR #19698 against `upstream/3.x`:
   root-level `config.upload` (`{ adapters } & FetchAPIFileUploadOptions`) was
   copied wholesale into the client config, so a `RegExp` `safeFileNames`
   threw during Next.js server/client serialization. Fix = two lines in
@@ -32,8 +32,9 @@
   (`PAYLOAD_DATABASE=sqlite`), focused 1/1, `pnpm build:payload` clean,
   prettier clean, eslint 0 errors / 4 pre-existing warnings. Two intermediate
   `create-project.spec.ts` 5s timeouts under parallel load; file green in
-  isolation, final full run clean. Claim rechecked open/unclaimed. Record:
-  `issues/payload/payload-15740.md`. Push + PR need owner yes.
+  isolation, final full run clean. Claim rechecked open/unclaimed. Published
+  via signed `d3d85e7efa` pushed to fork `stussysenik/payload`; PR #19698 open,
+  un-merged. Record: `issues/payload/payload-15740.md`.
 
 - OSS mergeability campaign synthesized 2026-11-17: one dated write-up at `docs/oss-mergeability-2026-11-17.md` from five cluster raw files under `docs/research/`. Verdict: fastest clean frontend targets ant-design 5.2h / refine 5.4h / nuxt 6.3h / payload 17.7h; LLVM open only for a tiny first PR (23.7h headline skewed by self-merges); recommendation ~80% FDE / ~20% ML/AI via deer-flow. Flagged VOID (tldraw), SKEW (deepagents, supermemory, llvm, prisma, payload), THIN (drizzle), NO DATA (bun). No target repo cloned, forked, pushed or posted to. Awaiting owner pick of the commit-to fork (ant-design/payload FDE vs deer-flow-led inverted split).
 
@@ -358,4 +359,4 @@
 - 2026-11-18 — payload #15740: branch off `upstream/3.x`, open issue record and ledger plan. [x]
 - 2026-11-18 — payload #15740: write RED test; correct root cause from `collection.upload` to root `config.upload` after build caught the wrong type. [x]
 - 2026-11-18 — payload #15740: two-line sanitizer fix, reach GREEN, full gates on exact tree, recheck claim. [x] — signed `d3d85e7efa`.
-- 2026-11-18 — payload #15740: push to fork and open PR with What/Why/How + `Fixes #15740`. [ ] — owner yes pending.
+- 2026-11-18 — payload #15740: push to fork and open PR with What/Why/How + `Fixes #15740`. [x] — PR #19698 open on `3.x`, signed `d3d85e7efa`.

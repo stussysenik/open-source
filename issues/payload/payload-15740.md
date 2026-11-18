@@ -1,9 +1,10 @@
-# payload #15740 → third PR — root `upload` serialized into the client config
+# payload #15740 → PR #19698 — root `upload` serialized into the client config
 
-Status: code-ready 2026-11-18. Signed commit `d3d85e7efa` on branch
-`fix/client-config-safe-filenames-regexp`, fork `stussysenik/payload`, base
-`upstream/3.x` `163db4bbfc`. All gates green on the exact tree. Not pushed —
-publishing needs the owner's explicit yes.
+Status: published 2026-11-18 as PR #19698 against `upstream/3.x`; all gates green
+on the exact tree. PR open, un-merged.
+PR: https://github.com/payloadcms/payload/pull/19698
+Signed commit `d3d85e7efa` on branch `fix/client-config-safe-filenames-regexp`,
+fork `stussysenik/payload`, base `upstream/3.x` `163db4bbfc`.
 Issue: https://github.com/payloadcms/payload/issues/15740
 Clone `~/Desktop/payload`. Local-only overrides in the clone (`payload.db`,
 `test/a11y/payload-types.ts`, `tsconfig.base.json`) stay unstaged.
@@ -93,6 +94,13 @@ commit; recheck again before publishing.
   build passed. Full unit gate finally 2602/4/0 after two intermediate flaky
   `create-project.spec.ts` timeouts (file green in isolation). Committed as
   signed `d3d85e7efa`. Final claim recheck clean. Publishing still owner-gated.
+- 2026-11-18 — Owner yes to publish. Final claim recheck clean (open, 0
+  comments, label `area: core`, no open PR references it, branch absent on
+  fork). Pushed signed `d3d85e7efa` to fork `stussysenik/payload` branch
+  `fix/client-config-safe-filenames-regexp` and opened PR #19698 against
+  `payloadcms/payload:3.x` with the `### What?/Why?/How?` body, verification
+  notes and `Fixes #15740`. Verified on GitHub: base `3.x`, 1 commit, 2 files,
+  maintainer edits on, open, un-merged. PR open, un-merged.
 
 ## Learning
 
@@ -106,5 +114,5 @@ commit; recheck again before publishing.
 
 ## Checklist
 
-- Lifecycle contract: `../CHECKLIST.md`. Step 4 — pending owner yes; not
-  published.
+- Lifecycle contract: `../CHECKLIST.md`. Step 4 — Published as PR #19698;
+  complete pending maintainer review.
