@@ -63,6 +63,9 @@ community marker, added by `.github/workflows/triage-contributor.yml`.
   computed class value cannot prove a compositor paint fix.
 - The bot re-reviews on every push (`:push:N` marker). Answer its points in a
   short PR comment, keep the diff minimal, and let the next push re-review.
+- `gh pr edit` can fail on the Projects classic GraphQL deprecation and only
+  print a warning. Use REST `gh api -X PATCH repos/{owner}/{repo}/pulls/{n} -F
+  body=@file`, then re-read the body with `gh pr view --json body`.
 - Canonical full check: `bun run check` from the repo root. Focused iteration:
   `bun typecheck` in the package. `typecheck:tsc` is the CI source of truth.
 
