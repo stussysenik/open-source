@@ -52,8 +52,9 @@
   the GraphQL `CreatePullRequest` permission error + REST 404 pattern in
   `hermes-agent#144309`. Not a rate limit (core 4868/5000, GraphQL 4996/5000,
   no 429), not issues (10 open), not global PRs (40 open); cap is per-repo.
-  Owner picks unblock: maintainer bypass list (preferred) or close one open
-  opencode PR to free a slot. Prepared body at
+  Owner chose to wait — no bypass request, no PR closed; draft probe confirmed
+  drafts count toward the cap. Trigger: any of the 3 PRs closes, then recheck
+  live claim and open. Prepared body at
   `/private/var/folders/7c/76yhd2613nn5c9y_h7ksv5vm0000gn/T/opencode/pr-body.md`.
   Recheck live for a competitor PR before opening. Claimed issues
   (#64693/#64687/#64405/#64632) and PR #64650 (#63541, waiting on a maintainer)

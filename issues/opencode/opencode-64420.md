@@ -121,8 +121,11 @@ creation resumed after two PRs were closed. Forks with write access (Windows81,
 dancvv, ...) are unaffected. A fork-PR probe (#1) and branch `zz-pr-probe`
 were cleaned up. Do NOT switch to the `mxzou` identity.
 
-Next: owner picks an unblock route — maintainer bypass list (preferred, no live
-PR sacrificed) or close one of the 3 open opencode PRs to free a slot. After a
-slot frees, recheck live claim, create the PR with the prepared body, handle
-any bot review. Do not report shipped until a PR exists and the live claim
-recheck is clean.
+Next (owner decision 2026-11-18): wait. No bypass request, no live PR closed.
+A draft probe failed with the same `CreatePullRequest` error and created no PR,
+so drafts count toward the cap and every automated route is exhausted. Hold new
+opencode fronts until #64650/#64672/#64701 resolves, since any new fix would be
+blocked at PR creation too. Trigger: when a slot frees, recheck the live claim
+(issue open, no cross-ref, no fork PR), create the PR with the prepared body,
+handle any bot review. Do not report shipped until a PR exists and the live
+claim recheck is clean.
