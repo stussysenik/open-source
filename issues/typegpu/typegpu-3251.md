@@ -188,6 +188,29 @@ each is a gate for our version:
   longer suggests invalid TypeScript. Tests 13–15 added. Red 9 fail / 6 pass
   on main; green 15/15; source 211 / 3157; built 170 / 2658; style/types/
   circular-deps exit 0. Body no longer lists a gap.
+- 2026-11-18 — Pullfrog's corrected inline finding on #3389
+  (`r4593322149`, `in_reply_to_id` 4593319539): the permissive
+  same-length/different-element-type array branch also catches runtime untyped
+  literals. Reproduced the exact case — `return [I([1,2,3]), U([1,2,3])]` emitted
+  `array<array<i32, 3>, 2>(array<i32, 3>(1i, 2i, 3i), array<u32, 3>(1u, 2u, 3u))`,
+  which WGSL rejects. Root cause: `applyActionToSnippet` relabels a mismatched
+  array snippet as the common type while its emitted WGSL keeps its own type.
+  Always-throw was tested and rejected: it breaks `comptime.test.ts:135`, which
+  needs the permissive read path. Fix keeps the real snippet type on permissive
+  array `none` actions and validates at `ArrayExpression[$resolve]` — the point
+  where WGSL is emitted, not where values are read at comptime. Reuses
+  `arraysHaveSameType` (now exported) and widens `ArrayConversionError` to
+  `BaseData`. Two RED tests added (direct + nested) with inline snapshots; both
+  failed before the fix. Green: 17/17 targeted, 31/31 with comptime, source 4088
+  pass, built 3590 pass, types/style/circular-deps exit 0. Two `spawnSync deno
+  ETIMEDOUT` failures in `unplugin-typegpu` are pre-existing: reproduced
+  identically after stashing all three changed files. Commit `28033e1` pushed to
+  `fix/array-type-mismatch`; PR head now `28033e1`, MERGEABLE, pullfrog re-review
+  pending. Inline reply drafted for owner; no comment posted.
+
+The "enforcement is not at the WGSL-emission boundary" debt in the row below is
+closed by `28033e1`. The 8/10 score is dated 2026-11-17 and superseded on that
+axis; the permissive carve-out stays, but only for comptime reads.
 
 ## Score — 8 / 10, self-assessment (2026-11-17)
 

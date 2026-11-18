@@ -2,6 +2,25 @@
 
 ## Active
 
+- TypeGPU #3389 addressed pullfrog's corrected finding `r4593322149` on
+  2026-11-18: runtime untyped array literals of different element types emitted
+  invalid WGSL. Permissive unification now keeps the real snippet type and the
+  check runs at `ArrayExpression[$resolve]`, so comptime reads still work.
+  Commit `28033e1` pushed to `fix/array-type-mismatch`; PR head updated, MERGEABLE,
+  pullfrog re-review pending. Owner drafts the inline reply. Record:
+  `issues/typegpu/typegpu-3251.md`.
+
+- vLLM first-PR triage 2026-11-18: `docs/research/2026-11-18-vllm-first-pr-candidates.md`.
+  Rust Frontend is the live outsider lane; #68343 (NixlStats 7 vs 9 fields) is
+  the only unclaimed Mac-testable candidate. #41437 already fixed; #63507,
+  #51283 and #64341 have open PRs. No remote action.
+
+- AI/ML PR lanes researched 2026-11-18: `docs/research/2026-11-18-ai-inference-pr-lanes.md`.
+  vLLM/SGLang qualify directly for Baseten/Perplexity inference roles; Apple
+  (MLX/Metal/Swift) and Valeo (embedded C/C++) are separate lanes. vLLM's
+  AGENTS.md bans pure agent PRs and tiny one-off edits, so one substantive
+  tested PR is the merge path. No remote action; owner pick of company lane open.
+
 - vercel/ai #25169 published 2026-11-18 as PR #25202 against `main`:
   `@ai-sdk/revai` transcription polling budget is now configurable via
   `pollTimeoutMs` (per-call `providerOptions.revai` → provider setting →
@@ -480,3 +499,6 @@
 - 2026-11-18 — payload #16477: write headless-editor RED spec reproducing the exact class-mismatch error. [x]
 - 2026-11-18 — payload #16477: add client `importDOM()` override, GREEN 1/1, full gates on exact tree, recheck claim. [x] — signed `2145733251`.
 - 2026-11-18 — payload #16477: commit signed, push and open PR #19703 with BEFORE/FIX/AFTER body + `Fixes #16477`. [x] — PR #19703 open on `3.x`.
+- 2026-11-18 — TypeGPU #3389: reproduce pullfrog's corrected finding `r4593322149` (runtime untyped literals emit invalid WGSL) as a RED test. [x]
+- 2026-11-18 — TypeGPU #3389: root-cause to snippet relabeling; reject always-throw (breaks `comptime.test.ts:135`), fix at `ArrayExpression[$resolve]` keeping real types through permissive actions. [x] — commit `28033e1`.
+- 2026-11-18 — TypeGPU #3389: full gates (17/17 targeted, 31/31 with comptime, source 4088 / built 3590 pass, types/style/circular-deps clean, deno timeouts proven pre-existing), push, draft owner reply. [x] — PR head `28033e1`, MERGEABLE.
