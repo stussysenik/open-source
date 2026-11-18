@@ -2,6 +2,8 @@
 
 ## Active
 
+- payload #16683 published 2026-11-18 as PR #19699 against `upstream/3.x`: `packages/payload/src/bin/loadEnv.ts` default-imported `@next/env`, which breaks on next@16 (named exports, no `default`) but also cannot be fixed with a bare namespace import on this repo's next@15 (pure CJS — everything under `default`; `TypeError: loadEnvConfig is not a function`). Fix = namespace import plus the repo's existing `'default' in X` unwrap, with two mocked module-shape tests. Fork `stussysenik/payload`, branch `fix/loadenv-next-env-namespace-import` off `upstream/3.x` `163db4bbfc`, signed commit `a3280c0e3a` (`%G?` = G). RED 1 fail / 1 pass → GREEN 2/2; `bin/index.spec.ts` 3/3; full `pnpm test:unit` 2603 pass / 4 skip / 0 fail (`PAYLOAD_DATABASE=sqlite`); `pnpm build:payload` clean; prettier clean, eslint 0 errors; CLI probe prints `SCRIPT_STARTED`. Stale dist briefly masked the fix — rebuilt before the real-path probe. Intermediate `create-project.spec.ts` 5s timeouts; file green in isolation, final full run clean. Claim rechecked open/unclaimed. PR #19699 open, un-merged. Record: `issues/payload/payload-16683.md`.
+
 - payload #19690 published 2026-11-18 as PR #19695 against `upstream/3.x`: fork `stussysenik/payload`, branch `fix/doc-controls-narrow-viewport`, one commit `a11107d6bf` (2 files, CSS wrap of `.doc-controls__meta` + one Playwright regression test). Fresh full a11y after dev-server restart: 55 pass / 13 skip / 0 fail; regression test passed; stylelint, prettier clean, eslint 0 errors / 33 existing warnings. PR body follows payload's `### What? / ### Why? / ### How?` convention from merged PRs #19456 / #19582, plus verification notes and `Fixes #19690`. PR is open, un-merged. Shortlist at `docs/payload-first-pr.md`.
 
 - payload #19482 published 2026-11-18 as PR #19696 against `upstream/3.x`, all
@@ -360,3 +362,8 @@
 - 2026-11-18 — payload #15740: write RED test; correct root cause from `collection.upload` to root `config.upload` after build caught the wrong type. [x]
 - 2026-11-18 — payload #15740: two-line sanitizer fix, reach GREEN, full gates on exact tree, recheck claim. [x] — signed `d3d85e7efa`.
 - 2026-11-18 — payload #15740: push to fork and open PR with What/Why/How + `Fixes #15740`. [x] — PR #19698 open on `3.x`, signed `d3d85e7efa`.
+- 2026-11-18 — payload #16683: sweep open bug queue, recheck claims live, select unclaimed non-v4 issue with a one-line testable root cause. [x]
+- 2026-11-18 — payload #16683: branch off `upstream/3.x`, open issue record and ledger plan. [x]
+- 2026-11-18 — payload #16683: write two-shape RED regression test (named-only fails, CJS default passes). [x]
+- 2026-11-18 — payload #16683: namespace import + `'default' in` unwrap, GREEN, full gates on exact tree, recheck claim. [x] — signed `a3280c0e3a`.
+- 2026-11-18 — payload #16683: commit signed, push and open PR with What/Why/How + `Fixes #16683`. [x] — PR #19699 open on `3.x`, owner directive to always publish.
