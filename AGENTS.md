@@ -47,6 +47,7 @@ Hot: read before the first edit, not at review time. Run every line.
   owner yes.
 - `notes/` is owner-written markdown. Never edit, rewrite, or migrate it; ask first.
 - Commits: `type(scope): three lowercase words`.
+- Push finished work to `origin/main` (`stussysenik/open-source:main`) before the final verdict, every time. A local-only commit is not saved. Read back with `git ls-remote origin refs/heads/main`; never treat a silent command as proof.
 - This repo is shared with concurrent agents. Stage by explicit path, never
   `git add -A` or `git add .`. Read `git status` first; other tracks' files stay
   on disk, unstaged and unowned by this change. One track per commit.

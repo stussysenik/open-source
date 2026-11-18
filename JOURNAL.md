@@ -1035,3 +1035,4 @@ marking the old one superseded.
   body=@...`; re-read the body and confirmed both pairs and the no-e2e-seam note.
   The PR comment itself was accurate once the body was fixed. Record:
   `issues/opencode/opencode-63541.md`.
+- 2026-11-18 — Owner confirmed the push rule: push finished work to `origin/main` (`stussysenik/open-source:main`) before every verdict and read the new tip back. Added to project `AGENTS.md` and global §8. Also read the linked review `5957400322` (bot `push:1`: "Nothing else to raise"). Record: `issues/opencode/opencode-63541.md`.
