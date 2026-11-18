@@ -47,10 +47,22 @@
   offering a generator on every Select; explicit props and ConfigProvider
   overrides still win. Maintainer-agreed default change. Fork
   `stussysenik/ant-design`, branch `fix/select-autocomplete-default-off`,
-  signed commit `888f971e9` (`%G?` = G). RED 3 fail → GREEN 76/76; 332 snapshots
-  across 53 files updated; full `pnpm jest --config .jest.ts --no-cache` 599
-  suites / 8311 tests / 4115 snapshots pass; tsc + eslint clean. PR open,
-  base `feature`, MERGEABLE, un-merged. Record: `issues/ant-design/ant-design-59630.md`.
+  first signed commit `888f971e9` (`%G?` = G), snapshot follow-up `34cd676a7`
+  (`%G?` = G, GitHub `verified: true`). RED 3 fail → GREEN 76/76; 332 snapshots
+  across 53 files updated; the follow-up regenerated three snapshot files to
+  `autocomplete="off"` (locale 292, list 1, pagination 1) — 3 suites / 107 tests
+  green. Full `pnpm jest --config .jest.ts --no-cache` 599 suites / 8311 tests /
+  4115 snapshots pass; tsc + eslint clean. 2026-11-18 live: PR head
+  `34cd676a703752caebd6cdfa64c3619d44009707`, base `feature`, MERGEABLE,
+  un-merged; all checks pass except `Visual Regression Diff Wait Approve`
+  (pending — needs maintainer approval). Record: `issues/ant-design/ant-design-59630.md`.
+
+- ant-design shortlist scan closed 2026-11-18: no unclaimed fast-merge bug left.
+  #59768, #59635, #59683, #54677 already fixed or folded into #59722; #59453 /
+  #59485 / #58404 subtasks claimed; #59881 has an open PR #59902; #53636 has
+  #59194; #56088 called expected behaviour. The only unclaimed item with
+  maintainer buy-in, #59842 (`cssVar.key` host-only), needs an upstream
+  `@ant-design/cssinjs` selector change plus a version bump — not a fast PR. Conventions from the 30-PR mine at `docs/ant-design-pr-conventions.md`.
 
 - Sweep PAUSED 2026-11-18 at owner request. 8 payload PRs shipped, all open/unmerged:
   #19695, #19696, #19698–#19703. Evaluated and skipped: #17775 (maintainer design
@@ -506,3 +518,7 @@
 - 2026-11-18 — payload #16477: write headless-editor RED spec reproducing the exact class-mismatch error. [x]
 - 2026-11-18 — payload #16477: add client `importDOM()` override, GREEN 1/1, full gates on exact tree, recheck claim. [x] — signed `2145733251`.
 - 2026-11-18 — payload #16477: commit signed, push and open PR #19703 with BEFORE/FIX/AFTER body + `Fixes #16477`. [x] — PR #19703 open on `3.x`.
+- 2026-11-18 — ant-design #59906: regenerate three snapshots to `autocomplete="off"`, commit signed `34cd676a7`, push; verify head/base/checks live. [x]
+- 2026-11-18 — Mine 30 merged community PRs + seven review threads; write `docs/ant-design-pr-conventions.md`. [x]
+- 2026-11-18 — Scan recent ant-design issues against linked PRs and the open-PR map; confirm no unclaimed fast-merge bug. [x]
+- 2026-11-18 — Owner pick the fork: bank #59906 and take "a few more PRs" to a repo with unclaimed bugs, or stay on #59842 accepting the upstream cssinjs dependency. [ ]

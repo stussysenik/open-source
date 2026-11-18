@@ -17,6 +17,7 @@ carries deltas only.
 - `docs/storybook-pr-conventions.md` — upstream Storybook PR body/template/check format
 - `docs/storybook-playbook.md` — one-page runbook from issue pick to maintainer reply
 - `docs/typegpu-pr-conventions.md` — upstream TypeGPU title/body/check/review standard
+- `docs/ant-design-pr-conventions.md` — upstream ant-design base/changelog/forbidden-path/CI rules
 - `docs/decisions/` — numbered ADRs, one decision per file
 - `docs/reviews/` — dated, reviewable problem briefs before code
 - `docs/mocks/` — one full treatment per open issue; `docs/mocks/README.md` indexes all 13
