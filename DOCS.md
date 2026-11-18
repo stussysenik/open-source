@@ -2,7 +2,8 @@
 
 ## Active
 
-- ant-design #59630 published 2026-11-18 as PR #59906 against `master`: Select
+- ant-design #59630 published 2026-11-18 as PR #59906, base retargeted 2026-11-18
+  from `master` to `feature` at maintainer request: Select
   no longer defaults to `autocomplete="new-password"` — a one-line
   `?? 'off'` fallback in `components/select/index.tsx` stops password managers
   offering a generator on every Select; explicit props and ConfigProvider
@@ -11,7 +12,7 @@
   signed commit `888f971e9` (`%G?` = G). RED 3 fail → GREEN 76/76; 332 snapshots
   across 53 files updated; full `pnpm jest --config .jest.ts --no-cache` 599
   suites / 8311 tests / 4115 snapshots pass; tsc + eslint clean. PR open,
-  MERGEABLE, un-merged. Record: `issues/ant-design/ant-design-59630.md`.
+  base `feature`, MERGEABLE, un-merged. Record: `issues/ant-design/ant-design-59630.md`.
 
 - Sweep PAUSED 2026-11-18 at owner request. 8 payload PRs shipped, all open/unmerged:
   #19695, #19696, #19698–#19703. Evaluated and skipped: #17775 (maintainer design

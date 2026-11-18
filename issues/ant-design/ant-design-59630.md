@@ -1,14 +1,17 @@
 # ant-design #59630 → PR #59906 — Select no longer defaults to `autocomplete="new-password"`
 
-Status: published 2026-11-18 as PR #59906 against `master`; open, mergeable, un-merged.
+Status: published 2026-11-18 as PR #59906; open, mergeable, un-merged. Base retargeted
+2026-11-18 from `master` to `feature` at maintainer request (yoyo837, "feature branch
+please").
 PR: https://github.com/ant-design/ant-design/pull/59906
 Issue: https://github.com/ant-design/ant-design/issues/59630
 Fork `stussysenik/ant-design` (created 2026-11-18), branch
 `fix/select-autocomplete-default-off`, signed commit `888f971e9` (`%G?` = G),
-base `master` `f95109b26`. Clone `~/Desktop/ant-design`.
+base now `feature`. Clone `~/Desktop/ant-design`.
 PR body converted 2026-11-18 to ant-design's own `PULL_REQUEST_TEMPLATE.md`: four
-sections, Bug fix checked, `Fixes #59630`, EN/ZH changelog; branch and base
-unchanged.
+sections, Bug fix checked, `Fixes #59630`, EN/ZH changelog.
+Retarget verified: `git merge-tree --write-tree HEAD origin/feature` exit 0, no
+conflict markers; post-retarget base `feature`, MERGEABLE, zero failing checks.
 
 ## The bug
 
