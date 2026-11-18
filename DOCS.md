@@ -2,7 +2,7 @@
 
 ## Active
 
-- LIVE: opencode #64644 published 2026-11-18 as PR #64672 against `dev`, open, maintainer edits on, branch `keep-clone-directory`, commit `c56baf7`. Home now keeps a chosen sibling-clone directory through add, reload and new-session creation while the server's project id carries identity. Three RED→GREEN slices (machine, add, start); focused 15/15, app unit 2774/0, `bun run check` 35/35. No visual change, so the PR body explains the absence of screenshots. Issue timeline cross-references the PR; no claim comment or reviewer reply. Record: `issues/opencode/opencode-64644.md`.
+- LIVE: opencode #64644 published 2026-11-18 as PR #64672 against `dev`, open, maintainer edits on, branch `keep-clone-directory`, commits `c56baf7` + `3389de8`. Home now keeps a chosen sibling-clone directory through add, reload and new-session creation while the server's project id carries identity. Bot review pass 1 fixed: new-session resolution uses the persisted project id when `forDirectory` misses, removed-project selections clear, and the start test matches production lookup. Browser proof: base footer `/home/senik/repo`, fixed `/home/senik/repo-copy`, with before/after captures on `pr-assets-63541`. Focused 21/21, app unit 2776/0, `bun run check` 35/35. Review reply `6984385495` posted; next bot review pending. Record: `issues/opencode/opencode-64644.md`.
 - vercel/ai #23602 published 2026-11-18 as PR #25205 against `main`: Fikra
   OpenAI-compatible provider page under
   `content/providers/04-openai-compatible-providers/44-fikra.mdx` plus one index
