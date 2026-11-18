@@ -170,13 +170,17 @@
   auto-closes. Owner acts: respond on the PR, get the two labels applied, reply
   to human review. Records: `issues/storybook/storybook-37381*.md`.
 - LIVE: Paradev PR #9887 `fix(terminal): silence replayed queries` (#6698),
-  published 2026-11-17, open, MERGEABLE, maintainer edits on, CLA pass.
-  Verified against current upstream `main` (`0f39bae78`): cherry-pick clean,
-  lint 0, typecheck 42/42, host-service 2925 pass / 0 fail.
+  published 2026-11-17; 2026-11-18 live: OPEN, not draft, head `5dc64843e`,
+  `BLOCKED`, `REVIEW_REQUIRED` (no human review; only CodeRabbit comments
+  at 2026-11-17T14:53), maintainer edits on, CLA pass. Verified against
+  current upstream `main` (`0f39bae78`): cherry-pick clean, lint 0,
+  typecheck 42/42, host-service 2925 pass / 0 fail.
   Record: `issues/paradev/paradev-6698.md`.
 - LIVE: Paradev PR #9888 `fix(pty-daemon): answer identity queries early`
-  (#9288), published 2026-11-17, open, MERGEABLE, maintainer edits on, CLA
-  pass. Verified against current `main`: cherry-pick clean, lint 0,
+  (#9288), published 2026-11-17; 2026-11-18 live: OPEN, not draft, head
+  `3896a3a51`, `BLOCKED`, `REVIEW_REQUIRED` (no human review; only CodeRabbit
+  comments at 2026-11-17T14:59), maintainer edits on, CLA pass.
+  Verified against current `main`: cherry-pick clean, lint 0,
   typecheck 42/42, daemon suite 202 pass + 13 new tests; the 3 `PTY tree
   kill` timeouts and 8 unhandled ENOENT/trustd errors reproduce identically
   on clean `main` (189 pass) — no regression.
@@ -186,7 +190,8 @@
     Upstream: claimed by `sharmis-tp` on the issue 2026-11-04, no upstream PR
     yet (checked 2026-11-17 against all open PRs). Highest remaining merge
     odds of the local-only work.
-  - `Paradev #9271` → PR #9821, submitted and waiting.
+  - `Paradev #9271` → PR #9821: CLOSED unmerged 2026-11-18T02:23:05Z
+    (not merged, head `240aca093`, `mergeStateStatus: DIRTY`). No longer open.
   All local branches are off pristine `db5c02dd6`. Records in
   `issues/paradev/paradev-9683.md`, `issues/paradev/paradev-8930.md`,
   `issues/paradev/paradev-9039.md`, `issues/paradev/paradev-6698.md`.
@@ -200,43 +205,51 @@
 - Do not publish: `fix/wrapper-self-symlink-recursion` @ `c2e6a7a20` for
   #4987. Open PR #9489 already fixes it more broadly, with green checks.
   Record and the reliable open-PR check: `issues/paradev/paradev-4987-blocked.md`.
-- LIVE: Argent PR #2001 (issue #1969), published 2026-11-16, open, MERGEABLE.
-  Fork `stussysenik/argent`, branch `fix/cache-artifact-size-cap` at `4469c6c`;
-  maintainer edits on, issue cross-referenced. Cache-path artifact reads now use
-  `readCapped` with a declared-size cap (2 GiB ceiling for size-0 bundles).
-  Gates green: 52/52 targeted, 321 pass + 1 skip, build/knip/typecheck/lint
-  PASS; 300 MB repro now streams 2 MB. Body and follow-up loop:
-  `issues/argent/argent-1969-pr.md`. Record: `issues/argent/argent-1969.md`. No reviewer
-  replies without a fresh owner yes.
-- LIVE: Argent PR #2002 (issue #1971), published 2026-11-16, open, MERGEABLE.
-  Fork `stussysenik/argent`, branch `fix/upload-stream-fd-leak` at `63858cbb`;
-  maintainer edits on, issue cross-referenced. Failed uploads now destroy the
-  archive's read stream when `fetch` rejects before reading it. Rebased onto
-  `main` `9256fe2` (#1299) before push; RED re-confirmed, 26/26 targeted,
+- LIVE: Argent PR #2001 (issue #1969), published 2026-11-16; 2026-11-18 live:
+  OPEN, not draft, head `df9b249` (`fix(tools-client): skip declared size`,
+  senik 2026-11-17T12:42Z, `artifacts.ts` + `artifacts.test.ts`) — the hubgan
+  regression fix is pushed, not uncommitted. `BLOCKED`,
+  `reviewDecision: CHANGES_REQUESTED` (hubgan's 2026-11-17T10:29 review
+  predates that commit); awaiting his re-review. Fork `stussysenik/argent`,
+  branch `fix/cache-artifact-size-cap`; maintainer edits on, issue
+  cross-referenced. Archives now skip the declared size and take the hard
+  ceiling. Gates on the earlier head `4469c6c`: 52/52 targeted,
+  321 pass + 1 skip, build/knip/typecheck/lint PASS; 300 MB repro streams 2 MB.
+  Body and follow-up loop: `issues/argent/argent-1969-pr.md`.
+  Record: `issues/argent/argent-1969.md`. No reviewer replies without a
+  fresh owner yes.
+- LIVE: Argent PR #2002 (issue #1971), published 2026-11-16; 2026-11-18 live:
+  OPEN, non-draft (earlier "still draft" reading is stale), head `63858cbb`,
+  `BLOCKED`, `REVIEW_REQUIRED`, zero reviews, updated 2026-11-18T11:13:10Z.
+  Fork `stussysenik/argent`, branch `fix/upload-stream-fd-leak`; maintainer
+  edits on, issue cross-referenced. Failed uploads now destroy the archive's
+  read stream when `fetch` rejects before reading it. Rebased onto `main`
+  `9256fe2` (#1299) before push; RED re-confirmed, 26/26 targeted,
   326 pass + 1 skip, build/knip/typecheck/lint PASS, fd repro +3 not +20.
-  Body, live state and follow-up loop: `issues/argent/argent-1971-pr.md`. Record:
-  `issues/argent/argent-1971.md`. No reviewer replies without a fresh owner yes.
+  Body, live state and follow-up loop: `issues/argent/argent-1971-pr.md`.
+  Record: `issues/argent/argent-1971.md`. No reviewer replies without a
+  fresh owner yes.
   Six fork-PR CI runs are `action_required` — maintainer must approve them;
   same state on PR #2001. All PR-controlled gates are green locally.
-- LIVE: Paradev PR #9821 — body still carries two pending owner edits
-  (2026-11-17 re-read): `Fix for #9271` → `Fixes #9271` (else the issue
-  never auto-closes) and the `One concern, three files` checklist item →
-  upstream CLA item, unticked. CodeRabbit on the current head was
-  `completed/cancelled` at 2026-11-16T15:19 (PR closed mid-review) and never
-  re-completed; the red shown is that stale run, not a fresh verdict. Needs a
-  fresh retrigger after the body edits (comment `@coderabbitai review`) —
-  owner yes first. All other checks green; `REVIEW_REQUIRED` by a human.
+- Paradev PR #9821 — CLOSED unmerged 2026-11-18T02:23:05Z (not merged,
+  `mergeStateStatus: DIRTY`, head `240aca093`). No longer open; the pending
+  owner body edits and `@coderabbitai review` retrigger are moot unless it
+  reopens. Earlier re-read found two pending owner edits: `Fix for #9271`
+  → `Fixes #9271` and `One concern, three files` → upstream CLA item,
+  unticked. CodeRabbit was `completed/cancelled` at 2026-11-16T15:19
+  (closed mid-review) and never re-completed; the red shown was that stale
+  run. Record: `issues/paradev/paradev-9271.md`.
 - Argent #2001 — hubgan (maintainer) CHANGES_REQUESTED 2026-11-17T10:29:
   the declared-size cap breaks iOS trace downloads over `argent link`
   (cross-machine): the server reports a trace *folder's* stat size (a few
   hundred bytes on macOS), so the client caps the download to a few hundred
   bytes and drops the multi-MB trace; `traceFile` comes back null with no
-  error. Fix is in flight, uncommitted, in `~/Desktop/argent`
-  (`artifacts.ts` + `.test.ts`: archives always take the hard ceiling).
-  Push, gates, and any reply to hubgan are owner-gated. #2002 still shows
-  `isDraft: true`, `REVIEW_REQUIRED`, CodeRabbit `skipping` — marking ready
-  is the unblocking act, owner yes. Not draft #2001: live API says
-  `isDraft: false` now (earlier "draft" reading is stale).
+  error. 2026-11-18 live: fix is pushed as head `df9b249`
+  (`fix(tools-client): skip declared size`, senik 2026-11-17T12:42Z);
+  archives now always take the hard ceiling. Hubgan's review predates that
+  commit; awaiting his re-review. Any reply to hubgan is owner-gated.
+  #2002 is non-draft (earlier `isDraft: true` reading is stale),
+  `REVIEW_REQUIRED`, zero reviews; marking ready already done.
 - Argent gates re-run 2026-11-17 on their exact branches: #2001 52/52 targeted,
   321 pass + 1 skip, RED re-proved; #2002 26/26 targeted, 326 pass + 1 skip;
   build/knip/typecheck:tests/lint exit 0 on both. Corrected the `-w` watch-mode
@@ -251,36 +264,20 @@
   AI-assistance line, no template/CLA. Bodies restructured to that pattern as
   drafts in `issues/argent/*-pr.md` (#2002 gained the AI line it was missing);
   not posted. Rebase of #2001 onto #1299 offered as an option — both PRs are
-  still drafts with `mergeStateStatus: BLOCKED`. No remote change without a
-  fresh owner yes.
-- LIVE: Paradev PR #9821 reopened 2026-11-16 on the owner's `let's reopen it`.
-  State only; body untouched. Fix is `240aca093` on local `fix/sidebar-pinned`;
-  PR head is fork `main`. Gates re-verified: targeted 12 pass, lint 0,
-  typecheck 42/42, sidebar 218/218. Before/after images attached.
-- Owner's next three acts, in order: (1) swap "One concern, three files" for
-  the upstream CLA item, unticked, (2) "Fix for #9271" → "Fixes #9271",
-  (3) post the CLA comment `I have read the CLA Document and I hereby sign the
-  CLA`. "Allow edits from maintainers" verified `true` on reopen. CLA
-  Assistant is the only gating check; CodeRabbit and cubic are advisory.
-- Resume options: (1) finish the three acts, watch CLA go green — recommended;
-  (2) respond to review feedback on fork `main` after a fresh explicit yes;
-  (3) close again. If closed, log the reason; no reopen without new evidence.
-- Follow-up commits must land on fork `main`, not `fix/sidebar-pinned`.
-  `docs/paradev-conventions.md` holds the full follow-up loop.
+  non-draft, `mergeStateStatus: BLOCKED` (2026-11-18 live). No remote change
+  without a fresh owner yes.
+- Paradev PR #9821 — CLOSED unmerged 2026-11-18T02:23:05Z (head `240aca093`,
+  `mergeStateStatus: DIRTY`). History: reopened 2026-11-16 on owner's
+  `let's reopen it`; CLA Assistant PASS, owner's CLA comment posted, zero
+  human reviews; gates re-verified (targeted 12 pass, lint 0, typecheck 42/42,
+  sidebar 218/218). The 2026-11-16 "next three acts", "resume options",
+  "two body edits pending", "time-box 2026-11-23" and merge forecast are
+  superseded by the close. Follow-up loop `docs/paradev-conventions.md`.
+  Record: `issues/paradev/paradev-9271.md`.
 - ULTIMATE.md priority stack applied and committed locally at `73e6de3`
   (`docs(rules): add priority stack`); tree clean, no push.
-- PR #9821: CLA Assistant PASS, owner's CLA comment posted, zero review
-  comments. CodeRabbit `fail` is stale ("The pull request is closed") from
-  before reopen. Waiting on human maintainer review.
-- Two owner-only body edits still pending: "Fix for #9271" → "Fixes #9271";
-  "One concern, three files" → upstream CLA item, unticked.
-- Time-box: park #9821. Check point 2026-11-23 (five business days). If no
-  human activity by then, the owner posts one short ping. No polling before.
-- Forecast from history: most likely a silent wait then maintainer squash-merge
-  (#9815, #9822 merged recently); possible one small change request; possible
-  no human review at all. No SLA. Do not babysit it.
 - Target map — read this before any number below:
-  - `Paradev issue #9271` → our fix → `Paradev PR #9821`, open, waiting.
+  - `Paradev issue #9271` → our fix → `Paradev PR #9821`, CLOSED unmerged 2026-11-18.
   - `Paradev issue #9683` → active target, root-cause investigation.
   - `Paradev PR #9481` → Bruno-rose's, fixes #9462, green, unrelated to us.
   - `open-design issue #9481` → our second track, local only, unpublished.

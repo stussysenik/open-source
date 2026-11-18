@@ -3,24 +3,25 @@
 Links only, per repo — this page is also the PR map: every table pairs the
 issue with its PR and record (search `#2001` and you land on argent #1969).
 Live upstream state verified 2026-11-17 against all open
-issues and all 739 open PRs (title/body reference map). Records moved into
-per-repo folders 2026-11-17 (argent moved the same day); pre-move paths in
-`JOURNAL.md` are historical.
+issues and all 739 open PRs (title/body reference map). Paradev and argent PR
+rows re-verified 2026-11-18 via `gh pr view`; all other repos remain at the
+2026-11-17 check. Records moved into per-repo folders 2026-11-17 (argent moved
+the same day); pre-move paths in `JOURNAL.md` are historical.
 
 ## ParadevAI/Paradev
 
-| Issue | State (2026-11-17) | PR | Record |
+| Issue | State (Paradev rows 2026-11-18) | PR | Record |
 |---|---|---|---|
-| [#6698](https://github.com/ParadevAI/Paradev/issues/6698) | open; PR #9887 (ours), maintainer edits on | [#9887](https://github.com/ParadevAI/Paradev/pull/9887) | [paradev/paradev-6698.md](paradev/paradev-6698.md) |
-| [#9288](https://github.com/ParadevAI/Paradev/issues/9288) | open; PR #9888 (ours), maintainer edits on, complementary to #6698 | [#9888](https://github.com/ParadevAI/Paradev/pull/9888) | [paradev/paradev-9288.md](paradev/paradev-9288.md) |
+| [#6698](https://github.com/ParadevAI/Paradev/issues/6698) | issue open; PR #9887 OPEN, not draft, `BLOCKED`/`REVIEW_REQUIRED`, head `5dc64843`, no human review, maintainer edits on | [#9887](https://github.com/ParadevAI/Paradev/pull/9887) | [paradev/paradev-6698.md](paradev/paradev-6698.md) |
+| [#9288](https://github.com/ParadevAI/Paradev/issues/9288) | issue open; PR #9888 OPEN, not draft, `BLOCKED`/`REVIEW_REQUIRED`, head `3896a3a5`, no human review, maintainer edits on, complementary to #6698 | [#9888](https://github.com/ParadevAI/Paradev/pull/9888) | [paradev/paradev-9288.md](paradev/paradev-9288.md) |
 | [#8930](https://github.com/ParadevAI/Paradev/issues/8930) | open; claimed by sharmis-tp 2026-11-04, no PR yet | — | [paradev/paradev-8930.md](paradev/paradev-8930.md) |
 | [#9039](https://github.com/ParadevAI/Paradev/issues/9039) | open; open PR #9130 fixes it; #9052 removes the setting | [#9130](https://github.com/ParadevAI/Paradev/pull/9130) (not ours) | [paradev/paradev-9039.md](paradev/paradev-9039.md) |
 | [#9683](https://github.com/ParadevAI/Paradev/issues/9683) | open; open PR #9850 fixes it | [#9850](https://github.com/ParadevAI/Paradev/pull/9850) (not ours) | [paradev/paradev-9683.md](paradev/paradev-9683.md) |
-| [#9271](https://github.com/ParadevAI/Paradev/issues/9271) | open | [#9821](https://github.com/ParadevAI/Paradev/pull/9821) (ours) | [paradev/paradev-9271.md](paradev/paradev-9271.md) |
+| [#9271](https://github.com/ParadevAI/Paradev/issues/9271) | issue open; PR #9821 CLOSED unmerged 2026-11-18 (not merged, head `240aca093`, `DIRTY`) | [#9821](https://github.com/ParadevAI/Paradev/pull/9821) (ours) | [paradev/paradev-9271.md](paradev/paradev-9271.md) |
 | [#4987](https://github.com/ParadevAI/Paradev/issues/4987) | open; blocked | [#9489](https://github.com/ParadevAI/Paradev/pull/9489) (not ours, fixes it) | [paradev/paradev-4987-blocked.md](paradev/paradev-4987-blocked.md) |
 | [#9669](https://github.com/ParadevAI/Paradev/issues/9669) | open, deferred | — | no record yet |
 
-Our published PRs: #6698 → [#9887](https://github.com/ParadevAI/Paradev/pull/9887), #9288 → [#9888](https://github.com/ParadevAI/Paradev/pull/9888), both 2026-11-17. Still local: #8930 `fa620737e`. Duplicates, do not publish: `eca8284c0` (#9039) and `b47c70fbc` (#9683). PR body drafts live inside each record.
+Our published PRs: #6698 → [#9887](https://github.com/ParadevAI/Paradev/pull/9887), #9288 → [#9888](https://github.com/ParadevAI/Paradev/pull/9888), both 2026-11-17 and both still open/unmerged at 2026-11-18. #9271 → [#9821](https://github.com/ParadevAI/Paradev/pull/9821) was closed unmerged 2026-11-18. Still local: #8930 `fa620737e`. Duplicates, do not publish: `eca8284c0` (#9039) and `b47c70fbc` (#9683). PR body drafts live inside each record.
 
 ## payloadcms/payload
 
@@ -67,10 +68,10 @@ Related: [#2521](https://github.com/software-mansion/TypeGPU/issues/2521)
 
 ## software-mansion/argent
 
-| Issue | State (2026-11-17) | PR | Record |
+| Issue | State (argent rows 2026-11-18) | PR | Record |
 |---|---|---|---|
-| [#1969](https://github.com/software-mansion/argent/issues/1969) | open; hubgan CHANGES_REQUESTED 2026-11-17 (trace-download regression) | [#2001](https://github.com/software-mansion/argent/pull/2001) (ours; fix in flight locally) | [argent/argent-1969.md](argent/argent-1969.md) |
-| [#1971](https://github.com/software-mansion/argent/issues/1971) | open; PR still draft | [#2002](https://github.com/software-mansion/argent/pull/2002) (ours; ready-for-review pending owner) | [argent/argent-1971.md](argent/argent-1971.md) |
+| [#1969](https://github.com/software-mansion/argent/issues/1969) | issue open; hubgan CHANGES_REQUESTED 2026-11-17 (trace-download regression), fix since pushed as head `df9b249`, awaiting his re-review | [#2001](https://github.com/software-mansion/argent/pull/2001) (ours; OPEN, not draft, `BLOCKED`/`CHANGES_REQUESTED`) | [argent/argent-1969.md](argent/argent-1969.md) |
+| [#1971](https://github.com/software-mansion/argent/issues/1971) | issue open; PR OPEN, not draft (earlier "still draft" reading stale), `BLOCKED`/`REVIEW_REQUIRED`, zero reviews, head `63858cbb` | [#2002](https://github.com/software-mansion/argent/pull/2002) (ours; ready-for-review, no reviewer replies without owner yes) | [argent/argent-1971.md](argent/argent-1971.md) |
 
 ## anomalyco/opencode
 

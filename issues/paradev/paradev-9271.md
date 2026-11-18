@@ -201,15 +201,17 @@ Reviewed the live body of #9821 as edited by the owner.
 ## Outcome
 
 Code ready at `240aca093` on local branch `fix/sidebar-pinned` in
-`~/Desktop/paradev`. PR #9821 is open and waiting on human review.
+`~/Desktop/paradev`. PR #9821 was CLOSED unmerged 2026-11-18T02:23:05Z
+(`mergedAt: null`, `mergeStateStatus: DIRTY`); it is no longer open.
 https://github.com/ParadevAI/Paradev/pull/9821
-Owner-only body edits still pending: `Fix for #9271` → `Fixes #9271`, and
-`One concern, three files` → the upstream CLA item, unticked. Upstream format:
+Owner-only body edits (`Fix for #9271` → `Fixes #9271`, and
+`One concern, three files` → the upstream CLA item, unticked) and the
+`@coderabbitai review` retrigger are moot unless the PR reopens. Upstream format:
 `docs/paradev-conventions.md`.
 
 ## Lifecycle checklist
 
-- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 5 — Review (PR #9821 open; CLA PASS; waiting on maintainer; body edits pending owner).
+- Lifecycle contract: `../CHECKLIST.md`. Terminal step: PR #9821 closed unmerged 2026-11-18; no further action without new evidence.
 
 ## Paste-ready #9821 follow-up (owner posts; agent must not)
 
@@ -228,3 +230,11 @@ Do not edit the PR yourself as an agent; paste both in your own words.
 
 Why: the shown red is the `completed/cancelled` run from 2026-11-16T15:19,
 when the PR was closed mid-review; reopening at 18:08 did not re-trigger it.
+
+## Live status 2026-11-18
+
+- 2026-11-18 — `gh pr view 9821`: CLOSED, not merged (`mergedAt: null`),
+  closed 2026-11-18T02:23:05Z, head
+  `240aca093cd80f119700dfea41bae30ce52799e7`, `mergeStateStatus: DIRTY`.
+  The pending owner body edits and `@coderabbitai review` retrigger above are
+  moot unless the PR reopens. No reopen without new evidence.

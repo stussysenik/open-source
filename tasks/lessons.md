@@ -52,3 +52,4 @@ Read at session start. Owner corrections land here, one dated line each.
   core `packages/payload/src` fixes ship unscoped (`fix: ...`, e.g. merged
   #19619). Renamed #19701 / #19699 / #19698 to unscoped titles. Check the
   allowlist before opening every payload PR
+- 2026-11-18 — Owner: "I thought I pushed the changes already." A fix described as local/uncommitted in the docs was already pushed; `~/Desktop/argent` is gone. Verify the live PR head via `gh pr view --json headRefOid,isDraft,state,mergedAt` before writing any status line. Stale PR state cost a full doc sweep; check the remote, not the last doc entry

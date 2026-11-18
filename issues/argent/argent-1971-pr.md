@@ -156,3 +156,10 @@ None known. No public API or wire contract changes.
 AI assistance: Claude (via OpenCode) wrote the fix and regression test; the
 gate results above are from commands run on this branch.
 ```
+
+## Live status 2026-11-18
+
+- 2026-11-18 — PR #2002 confirmed OPEN and non-draft (the publication-time
+  "draft" reading is stale), head `63858cbb`, `BLOCKED`/`REVIEW_REQUIRED`,
+  zero reviews, updated 2026-11-18T11:13Z. Marking ready is done; awaiting
+  human review.

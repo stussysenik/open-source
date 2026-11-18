@@ -109,3 +109,10 @@ its length so the seq anchors stay valid.
   carried the commit (`5dc64843e`); no upstream PR cross-references the issue.
   Approved by owner; published as PR #9887, maintainer edits on, CLA pass.
   Step 4 complete.
+
+## Live status 2026-11-18
+
+- 2026-11-18 — `gh pr view 9887`: OPEN, not draft, head
+  `5dc64843e57eb31a40d33998e3081fdf8b5102c6`, `BLOCKED`, `REVIEW_REQUIRED`;
+  no human review, only CodeRabbit comments at 2026-11-17T14:53Z.
+  Maintainer edits on, CLA pass. Awaiting human maintainer review.

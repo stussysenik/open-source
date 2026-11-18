@@ -141,3 +141,10 @@ durable path. No public API or wire contract changes.
 AI assistance: Claude (via OpenCode) wrote the fix and regression test; the
 gate results above are from commands run on this branch.
 ```
+
+## Live status 2026-11-18
+
+- 2026-11-18 — PR #2001 head moved to `df9b249` (`fix(tools-client): skip
+  declared size`), pushed 2026-11-17T12:42Z; OPEN, non-draft,
+  `BLOCKED`/`CHANGES_REQUESTED` (hubgan's review predates the commit).
+  Awaiting maintainer re-review; no reply without owner yes.

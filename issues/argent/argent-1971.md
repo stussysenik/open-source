@@ -74,3 +74,10 @@ source. Green after the fix. Then the full package suite.
   OPEN, MERGEABLE, maintainer edits on, head `63858cbb`, one commit, two files.
   Cross-referenced on #1971. Zero reviews and zero comments at publication.
   No reviewer reply or issue comment without a fresh owner yes.
+
+## Live status 2026-11-18
+
+- 2026-11-18 — `gh pr view 2002`: OPEN, not draft (earlier "still draft"
+  reading stale), head `63858cbbda0885b45b237b3a7e830def60f06caf`, `BLOCKED`,
+  `REVIEW_REQUIRED`, zero reviews, updated 2026-11-18T11:13Z. No reviewer
+  reply or issue comment without a fresh owner yes.

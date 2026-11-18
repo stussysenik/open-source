@@ -89,3 +89,12 @@ checks `Content-Length` and each chunk against a cap.
 - 2026-11-17 — **One folder, one tar, one lie**: directories travel as a single tarball; the stat size describes the folder itself, never the tar of its contents.
 - 2026-11-17 — **The reviewer is the final exam**: our green tests prove the plumbing with invented data; only his machine (iPhone + simulator) can certify a real `.trace` arrives — his repro is the passing grade.
 - 2026-11-17 — **Your one action**: the owner pushes the branch, then picks the reply to hubgan; the merge gate is one approving review — the Resolve button is decoration.
+
+## Live status 2026-11-18
+
+- 2026-11-18 — `gh pr view 2001`: OPEN, not draft, head
+  `df9b24904d0ed293735746a4943d44093cc39a3a` (`fix(tools-client): skip declared
+  size`, senik 2026-11-17T12:42Z). The hubgan regression fix is pushed to our
+  fork, not local/uncommitted. `mergeStateStatus: BLOCKED`,
+  `reviewDecision: CHANGES_REQUESTED`; hubgan's review (2026-11-17T10:29Z)
+  predates the commit — awaiting his re-review. No reply without a fresh owner yes.

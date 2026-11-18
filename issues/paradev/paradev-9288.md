@@ -133,3 +133,10 @@ parser state; older snapshots are sanitized without a reply.
   Fork branch already carried the commit (`3896a3a51`); no upstream PR
   cross-references the issue. Approved by owner; published as PR #9888,
   maintainer edits on, CLA pass. Step 4 complete.
+
+## Live status 2026-11-18
+
+- 2026-11-18 — `gh pr view 9888`: OPEN, not draft, head
+  `3896a3a51d4516a26762aa6bd650cd283dbf3d18`, `BLOCKED`, `REVIEW_REQUIRED`;
+  no human review, only CodeRabbit comments at 2026-11-17T14:59Z.
+  Maintainer edits on, CLA pass. Awaiting human maintainer review.
