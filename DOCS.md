@@ -2,6 +2,21 @@
 
 ## Active
 
+- payload #16477 published 2026-11-18 as PR #19703 against `upstream/3.x`:
+  pasting HTML containing `<hr>` threw Lexical's class-identity mismatch —
+  the client `HorizontalRuleNode` inherits `importDOM()` from
+  `HorizontalRuleServerNode`, whose conversion creates the bare server node while
+  the editor registers the client subclass. Fix = an `importDOM()` override on
+  the client node wiring its already-present `$convertHorizontalRuleElement()`
+  (creates the client node), matching the `RelationshipNode`/`UploadNode` pattern.
+  Fork `stussysenik/payload`, branch `fix/horizontal-rule-paste-import-dom` off
+  `upstream/3.x` `163db4bbfc`, signed commit `2145733251` (`%G?` = G). RED spec
+  reproduced the issue's exact error → GREEN 1/1; full `pnpm test:unit` 2602 pass
+  / 4 skip / 0 fail (`PAYLOAD_DATABASE=sqlite`), richtext-lexical build clean
+  (526 files), prettier clean, eslint 0 errors. Non-visual — no screenshots.
+  Rechecked live open/unclaimed before push and PR. PR #19703 open, un-merged.
+  Record: `issues/payload/payload-16477.md`.
+
 - payload #14328 published 2026-11-18 as PR #19702 against `upstream/3.x`:
   form-builder submission emails wrapped the `{{*:table}}` output in a `<p>`
   (invalid HTML — a `<p>` cannot contain a block `<table>`). Fix = five lines in
@@ -433,3 +448,7 @@
 - 2026-11-18 — payload #14328: branch off `upstream/3.x`, write two-case RED spec (fails with `<p><table>...</table></p>`). [x]
 - 2026-11-18 — payload #14328: five-line paragraph-converter guard, GREEN 2/2, full gates on exact tree, recheck claim. [x] — signed `a4caba3612`.
 - 2026-11-18 — payload #14328: commit signed, push and open PR #19702 with BEFORE/FIX/AFTER body + `Fixes #14328`. [x] — PR #19702 open on `3.x`.
+- 2026-11-18 — payload #16477: select from unclaimed sweep, root-cause the `<hr>` paste crash to the missing client `importDOM()` override (issue's bare-class theory ruled out). [x]
+- 2026-11-18 — payload #16477: write headless-editor RED spec reproducing the exact class-mismatch error. [x]
+- 2026-11-18 — payload #16477: add client `importDOM()` override, GREEN 1/1, full gates on exact tree, recheck claim. [x] — signed `2145733251`.
+- 2026-11-18 — payload #16477: commit signed, push and open PR #19703 with BEFORE/FIX/AFTER body + `Fixes #16477`. [x] — PR #19703 open on `3.x`.
