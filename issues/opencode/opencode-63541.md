@@ -128,5 +128,8 @@ Final PR diff is one class in `shell.tsx`. Gates: `bun run check` 35/35,
 `typecheck:tsc` 33/33, `shell-panel-spacing.spec.ts` 10/10, oxlint clean.
 
 Re-review on push 1 at 13:20 UTC: "Nothing else to raise", public API unchanged.
-`gh pr merge 64650 --squash` was refused: "the base branch policy prohibits the
-merge" — no admin rights here, so the PR stays open for maintainer approval.
+`gh pr merge 64650 --squash` was refused with "the base branch policy prohibits
+the merge". The real cause is permissions: `gh api repos/anomalyco/opencode`
+reports `push:false`, `admin:false`, `maintain:false` for `stussysenik`, so only
+a maintainer with write access can merge. No admin override was used. Fork-PR
+CI also needs maintainer approval (DOCS.md 2026-11-16). PR stays open.
