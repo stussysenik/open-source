@@ -1042,3 +1042,11 @@ marking the old one superseded.
   regression test at `arrayTypeMismatch.test.ts:245` but never answered. Reply
   drafts reduced to that single thread so the owner does not post duplicates.
   Record: `issues/typegpu/typegpu-3251.md`.
+- 2026-11-18 — TypeGPU #3389 CI reality found: all 7 workflows on all 5 commits
+  are `action_required`, never executed, because fork PR workflows need
+  maintainer approval; `gh pr checks` shows only the pullfrog bot. Merged sibling
+  #3307 proves the path (`action_required` → approval → success). So the blocker
+  is approval plus one human review, not code. Recorded as a `fork-ci` row in
+  `ULTIMATE.md` §16 and in the conventions doc; the PR body must describe local
+  gate evidence instead of implying remote green. Reply drafts reduced to the one
+  unanswered Copilot thread. Record: `issues/typegpu/typegpu-3251.md`.

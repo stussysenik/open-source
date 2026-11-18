@@ -8,7 +8,10 @@
   type and the check runs at `ArrayExpression[$resolve]`, so comptime reads still
   work (`28033e1`). Diagnostic thread `r4593178374`: `arrayOf(struct:<unnamed>, 4)`
   rendered on both sides — `describeType` now renders unnamed structs structurally
-  (`37768ed`). PR head `37768ed`, MERGEABLE, no human review. Reply drafts:
+  (`37768ed`). PR head `37768ed`, MERGEABLE. Real blocker is process, not code:
+  all 7 workflows on all 5 commits are `action_required` (never executed — fork
+  PRs need maintainer approval), and no reviewer has been requested, so zero
+  humans have seen it. Reply drafts:
   `issues/typegpu/typegpu-3251-inline-reply.md`. Record:
   `issues/typegpu/typegpu-3251.md`.
 

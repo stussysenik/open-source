@@ -229,6 +229,27 @@ blocking the pointer fallback) was fixed in `f878d81` with a regression test at
 reply a maintainer needs to see; replying to pullfrog's confirmed threads would
 add noise. Draft: `issues/typegpu/typegpu-3251-inline-reply.md`.
 
+### CI reality — 2026-11-18
+
+Every workflow on every commit of this branch (`5286e6a`, `2a6d0e4`, `f878d81`,
+`28033e1`, `37768ed`) is `completed/action_required`, i.e. **never executed**:
+`Test unit on source`, `Test unit on built packages`, `Test style, types and
+circular deps`, `Test docs`, `Tree-shake test`, `Resolution time benchmark`,
+`Publish PR package`. GitHub blocks `pull_request` workflows from outside
+collaborators until a maintainer approves them, and nothing has been approved.
+
+`gh pr checks 3389` shows one line — `pullfrog pass` — because the bot review app
+is the only check that reports without approval. That line is not CI.
+
+Control: the merged sibling #3307 shows the expected sequence on its head branch
+— `action_required` first, then `completed/success` on all five jobs after a
+maintainer approved. So the merge path here is: approve workflows → CI runs →
+review → merge. Neither step is reachable from the fork.
+
+Local evidence stands in for CI meanwhile, run against the exact tree at
+`37768ed` (see the gate list above); the PR body should say "CI not run on the
+fork, full gate list reproduced locally" rather than implying remote green.
+
 The "enforcement is not at the WGSL-emission boundary" debt in the row below is
 closed by `28033e1`, and the diagnostic debt by `37768ed`. The 8/10 score is
 dated 2026-11-17 and superseded on both axes; the permissive carve-out stays, but

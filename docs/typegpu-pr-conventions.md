@@ -193,6 +193,12 @@ Bots drive the loop; humans decide the outcome. Four facts about the loop:
 4. Bots re-review on every push, so pushing resets the visible state to
    "fresh bot comments" while human review stays at zero. Push only when the
    commit closes a real thread.
+5. **CI never runs on a fork PR until a maintainer approves it.** Every job
+   reports `completed/action_required` (`gh run list --branch <b>`), and
+   `gh pr checks` shows only `pullfrog pass`, which is a bot app, not CI.
+   #3307 shows the sequence: `action_required` → approval → `success`. Never
+   describe a fork PR as CI-green; say "full gate list reproduced locally on
+   `<sha>`; remote workflows await approval".
 
 ## Merged-PR sample
 
