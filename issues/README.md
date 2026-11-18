@@ -22,6 +22,13 @@ per-repo folders 2026-11-17 (argent moved the same day); pre-move paths in
 
 Our published PRs: #6698 → [#9887](https://github.com/ParadevAI/Paradev/pull/9887), #9288 → [#9888](https://github.com/ParadevAI/Paradev/pull/9888), both 2026-11-17. Still local: #8930 `fa620737e`. Duplicates, do not publish: `eca8284c0` (#9039) and `b47c70fbc` (#9683). PR body drafts live inside each record.
 
+## payloadcms/payload
+
+| Issue | State (2026-11-18) | PR | Record |
+|---|---|---|---|
+| [#19690](https://github.com/payloadcms/payload/issues/19690) | open | [#19695](https://github.com/payloadcms/payload/pull/19695) (ours; open, un-merged) | [payload-first-pr.md](../docs/payload-first-pr.md) |
+| [#19482](https://github.com/payloadcms/payload/issues/19482) | open; code complete, gates green, PR pending owner yes | — | [payload/payload-19482.md](payload/payload-19482.md) |
+
 ## storybookjs/storybook
 
 | Issue | State (2026-11-17) | PR | Record |

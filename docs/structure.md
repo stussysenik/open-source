@@ -26,6 +26,7 @@ open-source/
     typegpu/             typegpu-3251 record, body draft, packet
     open-design/         open-design-9481 record + PR body
     argent/              argent records + patches (1969, 1971)
+    payload/             payload records (19482); #19690 shortlist in docs/payload-first-pr.md
   targets/               research data, never copied target code
   tasks/lessons.md       corrections, read at session start
   notes/                 owner-written markdown, hands-off
@@ -42,6 +43,8 @@ open-source/
 | Storybook #37381 | `~/Desktop/storybook` | `fix/story-sort-error-file` | PR #37487 open on `next`, fork `stussysenik/storybook` |
 | Storybook #37377 | `~/Desktop/storybook` | `fix/storybook-37377-ts-declared-version` | PR #37488 open on `next`, same fork |
 | TypeGPU #3251 | `~/Desktop/typegpu` | `fix/array-type-mismatch` @ `f878d81` | PR #3389 open, source + built suites green, issue fully fixed |
+| payload #19690 | `~/Desktop/payload` | `fix/doc-controls-narrow-viewport` @ `a11107d6bf` | PR #19695 open on `3.x`, fork `stussysenik/payload` |
+| payload #19482 | `~/Desktop/payload` | `fix/storage-vercel-blob-server-entry` | code + gates green, uncommitted; push/PR owner-gated |
 
 A fork is created only when the owner authorizes a PR. No worktree is open:
 there is one in-flight change per clone. Never edit one repo's source from

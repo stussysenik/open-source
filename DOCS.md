@@ -2,6 +2,25 @@
 
 ## Active
 
+- payload #19690 published 2026-11-18 as PR #19695 against `upstream/3.x`: fork `stussysenik/payload`, branch `fix/doc-controls-narrow-viewport`, one commit `a11107d6bf` (2 files, CSS wrap of `.doc-controls__meta` + one Playwright regression test). Fresh full a11y after dev-server restart: 55 pass / 13 skip / 0 fail; regression test passed; stylelint, prettier clean, eslint 0 errors / 33 existing warnings. PR body follows payload's `### What? / ### Why? / ### How?` convention from merged PRs #19456 / #19582, plus verification notes and `Fixes #19690`. PR is open, un-merged. Shortlist at `docs/payload-first-pr.md`.
+
+- payload #19482 code complete, all gates green 2026-11-18, PR pending owner yes:
+  `storage-vercel-blob` statically imports `@vercel/blob/client` even with
+  `clientUploads:false`, reading `VERCEL_URL` at load and adding a hostname cache
+  dependency. Fix = explicit `@payloadcms/storage-vercel-blob/server` entrypoint
+  sharing the plugin/adapter but excluding `getClientUploadRoute`; root and
+  `/client` unchanged. Fork `stussysenik/payload`, branch
+  `fix/storage-vercel-blob-server-entry` off `upstream/3.x` `163db4bbfc`.
+  RED at `getClientUploadRoute.ts:8` → GREEN; full `pnpm test:unit` 2604 pass /
+  0 fail (`PAYLOAD_DATABASE=sqlite`), package suite 12/12, lint + prettier clean,
+  package build 5/5, compiled `/server` chain has no client import. Claim
+  rechecked open/unclaimed. Committed as signed `4fb3e00d46`; push and PR wait
+  on owner yes. Record: `issues/payload/payload-19482.md`.
+
+- OSS mergeability campaign synthesized 2026-11-17: one dated write-up at `docs/oss-mergeability-2026-11-17.md` from five cluster raw files under `docs/research/`. Verdict: fastest clean frontend targets ant-design 5.2h / refine 5.4h / nuxt 6.3h / payload 17.7h; LLVM open only for a tiny first PR (23.7h headline skewed by self-merges); recommendation ~80% FDE / ~20% ML/AI via deer-flow. Flagged VOID (tldraw), SKEW (deepagents, supermemory, llvm, prisma, payload), THIN (drizzle), NO DATA (bun). No target repo cloned, forked, pushed or posted to. Awaiting owner pick of the commit-to fork (ant-design/payload FDE vs deer-flow-led inverted split).
+
+- vercel/ai first-contact mine complete 2026-11-17: 30 merged community PRs, median 32.8 h. Conventions distilled to `docs/vercel-ai-pr-conventions.md`; raw evidence in `docs/research/2026-11-17-vercel-ai-merged-prs-raw.md`. Recommended lane: docs/example/typo fix or our own failing test / reproduction — CONTRIBUTING discourages fixing others' issues and all four `pull request welcome` issues (#9613, #10006, #12680, #10257) already have open PRs. Awaiting owner scope decision and owner yes for the RULES.md brief-body rule. No clone, code, or PR.
+
 - opencode #63541 (`Delete popup disappears when I attempt to hover the mouse over it`) selected 2026-11-17 from the bot-reproduced, unclaimed shortlist; owner approved claiming. It is a Firefox-only stacking-order bug: the Delete-session dialog stays in the DOM and receives clicks, but the app panels paint over it (2.2.7 and `dev` `1a85993`). Bot's `firefox-dialog-zorder.mjs` reproduces it headed under X on Linux. Claim comment drafted, awaiting owner post; no clone, no code yet. Conventions: `docs/opencode-conventions.md`. Research: `docs/research/2026-11-17-opencode-high-mergeability.md`.
 - TypeGPU #3251 (`fix: Array to array conversion`) fixed locally 2026-11-16,
   PR unpublished. Open since 2026-10-21, `bug` + `good first issue`. The
@@ -303,6 +322,17 @@
   folder contract enforced: `docs/structure.md` gained § Enforcement (one home
   per file type, mechanical `git ls-files` check, journal-moves rule), AGENTS.md
   gained the layout delta. Supersedes the "argent deferred" line above. [x]
-- payload #19690 published 2026-11-18 as PR #19695 against `upstream/3.x`: fork `stussysenik/payload`, branch `fix/doc-controls-narrow-viewport`, one commit `a11107d6bf` (2 files, CSS wrap of `.doc-controls__meta` + one Playwright regression test). Fresh full a11y after dev-server restart: 55 pass / 13 skip / 0 fail; regression test passed; stylelint, prettier clean, eslint 0 errors / 33 existing warnings. PR body follows payload's `### What? / ### Why? / ### How?` convention from merged PRs #19456 / #19582, plus verification notes and `Fixes #19690`. PR is open, un-merged. Shortlist at `docs/payload-first-pr.md`.
+- 2026-11-17 — Mine five repo clusters (React/UI, data/tooling, AI/ML, systems/LLVM, frameworks) for community-PR merge latency and contribution policy. [x]
+- 2026-11-17 — Synthesize the five raw files into one dated write-up with verdict, master table, per-cluster detail and the FDE vs ML/AI recommendation: `docs/oss-mergeability-2026-11-17.md`. [x]
+- 2026-11-17 — Owner picks the contribution fork: ant-design/payload FDE-primary, or deer-flow-led inverted split. [x] — payload, 2026-11-18.
+- 2026-11-18 — Pull payload first-PR shortlist from open issues into `docs/payload-first-pr.md`; confirm #19690 unclaimed. [x]
+- 2026-11-18 — Configure SSH signing before any payload commit. [x] — verified `%G?` = G locally.
+- 2026-11-18 — Clone payload into a dedicated fork and implement #19690 with a Playwright regression test. [x] — fork `stussysenik/payload`, branch `fix/doc-controls-narrow-viewport`, commit `a11107d6bf`; RED 551 vs 375 → GREEN 1 passed, full a11y 55/13/0. Push and PR still owner-gated.
 - 2026-11-18 — Restart stale SQLite dev server, re-run full a11y on the exact tree: 55 pass / 13 skip / 0 fail, regression test at `e2e.spec.ts:287` green. [x]
 - 2026-11-18 — Push branch to fork and open PR #19695 against `payloadcms/payload:3.x`; body matched merged-PR convention and verified on GitHub. [x]
+- 2026-11-18 — payload #19482: sweep open bug queue; select unclaimed, unfixed 3.x issue with an explicit proposed fix. [x]
+- 2026-11-18 — payload #19482: branch off `upstream/3.x`, open issue record and ledger plan. [x]
+- 2026-11-18 — payload #19482: write structural RED test (`@vercel/blob/client` throws on import). [x]
+- 2026-11-18 — payload #19482: split shared builder + `./server` entry, reach GREEN. [x]
+- 2026-11-18 — payload #19482: focused + full gates on the exact tree; recheck claim. [x]
+- 2026-11-18 — payload #19482: commit, push to fork, open PR with What/Why/How + `Fixes #19482`. [ ]
