@@ -28,6 +28,7 @@ Our published PRs: #6698 → [#9887](https://github.com/ParadevAI/Paradev/pull/9
 |---|---|---|---|
 | [#19690](https://github.com/payloadcms/payload/issues/19690) | open | [#19695](https://github.com/payloadcms/payload/pull/19695) (ours; open, un-merged) | [payload-first-pr.md](../docs/payload-first-pr.md) |
 | [#19482](https://github.com/payloadcms/payload/issues/19482) | open | [#19696](https://github.com/payloadcms/payload/pull/19696) (ours; open, un-merged) | [payload/payload-19482.md](payload/payload-19482.md) |
+| [#15740](https://github.com/payloadcms/payload/issues/15740) | open | not yet published (code-ready, owner yes pending) | [payload/payload-15740.md](payload/payload-15740.md) |
 
 ## storybookjs/storybook
 

@@ -19,6 +19,22 @@
   `stussysenik/payload`; PR #19696 open, un-merged. Record:
   `issues/payload/payload-19482.md`.
 
+- payload #15740 code-ready 2026-11-18 as the third PR, not yet pushed:
+  root-level `config.upload` (`{ adapters } & FetchAPIFileUploadOptions`) was
+  copied wholesale into the client config, so a `RegExp` `safeFileNames`
+  threw during Next.js server/client serialization. Fix = two lines in
+  `packages/payload/src/config/client.ts` adding `'upload'` to
+  `ServerOnlyRootProperties` and `serverOnlyConfigProperties`, plus one unit
+  test. Fork `stussysenik/payload`, branch
+  `fix/client-config-safe-filenames-regexp` off `upstream/3.x` `163db4bbfc`,
+  signed commit `d3d85e7efa` (`%G?` = G). RED reproduced the exact issue
+  object → GREEN; full `pnpm test:unit` 2602 pass / 4 skip / 0 fail
+  (`PAYLOAD_DATABASE=sqlite`), focused 1/1, `pnpm build:payload` clean,
+  prettier clean, eslint 0 errors / 4 pre-existing warnings. Two intermediate
+  `create-project.spec.ts` 5s timeouts under parallel load; file green in
+  isolation, final full run clean. Claim rechecked open/unclaimed. Record:
+  `issues/payload/payload-15740.md`. Push + PR need owner yes.
+
 - OSS mergeability campaign synthesized 2026-11-17: one dated write-up at `docs/oss-mergeability-2026-11-17.md` from five cluster raw files under `docs/research/`. Verdict: fastest clean frontend targets ant-design 5.2h / refine 5.4h / nuxt 6.3h / payload 17.7h; LLVM open only for a tiny first PR (23.7h headline skewed by self-merges); recommendation ~80% FDE / ~20% ML/AI via deer-flow. Flagged VOID (tldraw), SKEW (deepagents, supermemory, llvm, prisma, payload), THIN (drizzle), NO DATA (bun). No target repo cloned, forked, pushed or posted to. Awaiting owner pick of the commit-to fork (ant-design/payload FDE vs deer-flow-led inverted split).
 
 - vercel/ai first-contact mine complete 2026-11-17: 30 merged community PRs, median 32.8 h. Conventions distilled to `docs/vercel-ai-pr-conventions.md`; raw evidence in `docs/research/2026-11-17-vercel-ai-merged-prs-raw.md`. Recommended lane: docs/example/typo fix or our own failing test / reproduction — CONTRIBUTING discourages fixing others' issues and all four `pull request welcome` issues (#9613, #10006, #12680, #10257) already have open PRs. Awaiting owner scope decision and owner yes for the RULES.md brief-body rule. No clone, code, or PR.
@@ -338,3 +354,8 @@
 - 2026-11-18 — payload #19482: split shared builder + `./server` entry, reach GREEN. [x]
 - 2026-11-18 — payload #19482: focused + full gates on the exact tree; recheck claim. [x]
 - 2026-11-18 — payload #19482: commit, push to fork, open PR with What/Why/How + `Fixes #19482`. [x] — PR #19696 open on `3.x`.
+- 2026-11-18 — payload #15740: sweep open bug queue, select unclaimed non-v4 issue with an isolated, testable root cause. [x]
+- 2026-11-18 — payload #15740: branch off `upstream/3.x`, open issue record and ledger plan. [x]
+- 2026-11-18 — payload #15740: write RED test; correct root cause from `collection.upload` to root `config.upload` after build caught the wrong type. [x]
+- 2026-11-18 — payload #15740: two-line sanitizer fix, reach GREEN, full gates on exact tree, recheck claim. [x] — signed `d3d85e7efa`.
+- 2026-11-18 — payload #15740: push to fork and open PR with What/Why/How + `Fixes #15740`. [ ] — owner yes pending.
