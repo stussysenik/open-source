@@ -1,7 +1,7 @@
-# payload #19482 → PR pending — storage-vercel-blob `./server` entrypoint
+# payload #19482 → PR #19696 — storage-vercel-blob `./server` entrypoint
 
-Status: code complete and committed as signed `4fb3e00d46`, all gates green as
-2026-11-18. PR pending owner yes.
+Status: published 2026-11-18 as PR #19696 against `upstream/3.x`; all gates green
+on the exact tree. PR open, un-merged.
 Issue: https://github.com/payloadcms/payload/issues/19482
 Repo: `payloadcms/payload`. Base branch: `upstream/3.x` `163db4bbfc`.
 Clone `~/Desktop/payload`, branch `fix/storage-vercel-blob-server-entry`.
@@ -96,8 +96,13 @@ publishing.
   focused and package suites. Two load-time timeouts traced to the 5s default
   and fixed with an explicit timeout on the heavy import; full `pnpm test:unit`
   then 2604/0. Lint, prettier and package build clean; compiled `/server` chain
-  has no client import. Claim rechecked open/unclaimed. Committed as signed
-  `4fb3e00d46`. Ready to publish; push and PR gated on owner yes.
+  has no client import. Committed as signed `4fb3e00d46`. Final claim recheck
+  clean (open, 0 comments, no open PR references it).
+
+- 2026-11-18 — Owner yes to publish. Pushed signed `4fb3e00d46` to fork
+  `stussysenik/payload` (`fix/storage-vercel-blob-server-entry`) and opened PR
+  #19696 against `payloadcms/payload:3.x` with the `### What?/Why?/How?` body,
+  verification notes and `Fixes #19482`. PR open, un-merged.
 
 ## Learning
 
@@ -109,5 +114,5 @@ publishing.
 
 ## Checklist
 
-- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 3 — Gates green;
-  Step 4 — Publish pending owner yes.
+- Lifecycle contract: `../CHECKLIST.md`. Step 4 — Published as PR #19696;
+  complete pending maintainer review.

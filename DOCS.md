@@ -4,18 +4,20 @@
 
 - payload #19690 published 2026-11-18 as PR #19695 against `upstream/3.x`: fork `stussysenik/payload`, branch `fix/doc-controls-narrow-viewport`, one commit `a11107d6bf` (2 files, CSS wrap of `.doc-controls__meta` + one Playwright regression test). Fresh full a11y after dev-server restart: 55 pass / 13 skip / 0 fail; regression test passed; stylelint, prettier clean, eslint 0 errors / 33 existing warnings. PR body follows payload's `### What? / ### Why? / ### How?` convention from merged PRs #19456 / #19582, plus verification notes and `Fixes #19690`. PR is open, un-merged. Shortlist at `docs/payload-first-pr.md`.
 
-- payload #19482 code complete, all gates green 2026-11-18, PR pending owner yes:
-  `storage-vercel-blob` statically imports `@vercel/blob/client` even with
-  `clientUploads:false`, reading `VERCEL_URL` at load and adding a hostname cache
-  dependency. Fix = explicit `@payloadcms/storage-vercel-blob/server` entrypoint
-  sharing the plugin/adapter but excluding `getClientUploadRoute`; root and
+- payload #19482 published 2026-11-18 as PR #19696 against `upstream/3.x`, all
+  gates green on the exact tree: `storage-vercel-blob` statically imports
+  `@vercel/blob/client` even with `clientUploads:false`, reading `VERCEL_URL` at
+  load and adding a hostname cache dependency. Fix = explicit
+  `@payloadcms/storage-vercel-blob/server` entrypoint sharing the plugin/adapter
+  but excluding `getClientUploadRoute`; root and
   `/client` unchanged. Fork `stussysenik/payload`, branch
   `fix/storage-vercel-blob-server-entry` off `upstream/3.x` `163db4bbfc`.
   RED at `getClientUploadRoute.ts:8` → GREEN; full `pnpm test:unit` 2604 pass /
   0 fail (`PAYLOAD_DATABASE=sqlite`), package suite 12/12, lint + prettier clean,
   package build 5/5, compiled `/server` chain has no client import. Claim
-  rechecked open/unclaimed. Committed as signed `4fb3e00d46`; push and PR wait
-  on owner yes. Record: `issues/payload/payload-19482.md`.
+  rechecked open/unclaimed. Published via signed `4fb3e00d46` pushed to fork
+  `stussysenik/payload`; PR #19696 open, un-merged. Record:
+  `issues/payload/payload-19482.md`.
 
 - OSS mergeability campaign synthesized 2026-11-17: one dated write-up at `docs/oss-mergeability-2026-11-17.md` from five cluster raw files under `docs/research/`. Verdict: fastest clean frontend targets ant-design 5.2h / refine 5.4h / nuxt 6.3h / payload 17.7h; LLVM open only for a tiny first PR (23.7h headline skewed by self-merges); recommendation ~80% FDE / ~20% ML/AI via deer-flow. Flagged VOID (tldraw), SKEW (deepagents, supermemory, llvm, prisma, payload), THIN (drizzle), NO DATA (bun). No target repo cloned, forked, pushed or posted to. Awaiting owner pick of the commit-to fork (ant-design/payload FDE vs deer-flow-led inverted split).
 
@@ -335,4 +337,4 @@
 - 2026-11-18 — payload #19482: write structural RED test (`@vercel/blob/client` throws on import). [x]
 - 2026-11-18 — payload #19482: split shared builder + `./server` entry, reach GREEN. [x]
 - 2026-11-18 — payload #19482: focused + full gates on the exact tree; recheck claim. [x]
-- 2026-11-18 — payload #19482: commit, push to fork, open PR with What/Why/How + `Fixes #19482`. [ ]
+- 2026-11-18 — payload #19482: commit, push to fork, open PR with What/Why/How + `Fixes #19482`. [x] — PR #19696 open on `3.x`.

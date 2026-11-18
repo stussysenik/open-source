@@ -44,7 +44,7 @@ open-source/
 | Storybook #37377 | `~/Desktop/storybook` | `fix/storybook-37377-ts-declared-version` | PR #37488 open on `next`, same fork |
 | TypeGPU #3251 | `~/Desktop/typegpu` | `fix/array-type-mismatch` @ `f878d81` | PR #3389 open, source + built suites green, issue fully fixed |
 | payload #19690 | `~/Desktop/payload` | `fix/doc-controls-narrow-viewport` @ `a11107d6bf` | PR #19695 open on `3.x`, fork `stussysenik/payload` |
-| payload #19482 | `~/Desktop/payload` | `fix/storage-vercel-blob-server-entry` | code + gates green, uncommitted; push/PR owner-gated |
+| payload #19482 | `~/Desktop/payload` | `fix/storage-vercel-blob-server-entry` @ `4fb3e00d46` | PR #19696 open on `3.x`, fork `stussysenik/payload` |
 
 A fork is created only when the owner authorizes a PR. No worktree is open:
 there is one in-flight change per clone. Never edit one repo's source from
