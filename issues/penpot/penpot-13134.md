@@ -60,9 +60,16 @@ failure sets `isError: true` on the tool response.
 - `Closes #13134` in the body, **plus** `python3 scripts/gh.py link-issue 13134 <PR>` —
   the repo tracks issue linkage separately; do not rely on the body keyword alone.
 - `Signed-off-by` trailer via `git commit -s`; explicit `AI-assisted-by:` trailer expected.
-- Target branch: `develop` (repo default).
+- Target branch: `develop` is the repo default, but of the 30 most recently merged
+  community PRs with `.user.type == "User"`, 15 targeted `staging` and 13 `develop`
+  (verified 2026-11-19 from `/pulls`). Confirm the target before opening the PR.
 - CI gates `require-milestone.yml` and `require-milestone-linked-issues.yml`: a non-draft
   PR must have a milestone, and every issue it closes must also have a milestone.
+  Both gates skip drafts (verified in the workflow files 2026-11-19); `commit-checker.yml`
+  skips drafts too.
+- `needs triage` is auto-applied to new issues and PRs by `auto-label.yml`; it is not a
+  rejection signal. An explicit maintainer grant is still required to work a `needs triage`
+  issue.
 
 ## Blocker before publishing the PR
 
@@ -72,6 +79,9 @@ failure sets `isError: true` on the tool response.
 - Milestones available: `2.20.0` (#57), `2.21.0` (#61), `2.19.3` (#66).
 - Opening a normal PR now would fail `require-milestone` (no milestone on the PR) and
   `require-milestone-linked-issues` (linked issue has no milestone).
+- A draft PR skips all three gates (milestone ×2, commit checker) — a path around the
+  milestone blocker if the owner authorizes a draft. Publishing still needs the owner yes
+  and a maintainer grant on the issue.
 - No competing open PR references #13134.
 
 ## PR draft (for owner authorization)
@@ -114,7 +124,8 @@ AI-assisted-by: Hy4 flash Free
 
 ## Next move
 
-1. Get owner authorization to publish the PR, with the milestone/triage blocker stated.
-2. Only after a maintainer milestones #13134 (or grants a path to do so), open the PR
-   against `develop` and run `python3 scripts/gh.py link-issue 13134 <PR>`.
-3. Verify CI gates, especially the two milestone requirements.
+1. Get owner authorization, with the fork stated: draft PR now (skips milestone gates),
+   or wait for a maintainer milestone and publish a normal PR.
+2. Confirm the target branch (`develop` default; `staging` was 15/30 of recent merges).
+3. Open the PR and run `python3 scripts/gh.py link-issue 13134 <PR>`.
+4. Verify CI gates; if normal, both milestone gates must be green.

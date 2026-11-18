@@ -10,9 +10,11 @@
   130 pass / 0 fail; fmt/build/types clean; penpot commit validators 7/7.
   Blocked: issue has no milestone and is `needs triage`; our token cannot
   milestone it, and penpot's two milestone gates fail a non-draft PR and its
-  linked issue. Owner authorization + a maintainer milestone needed to publish.
-  Conventions: `docs/penpot-conventions.md`. Record:
-  `issues/penpot/penpot-13134.md`.
+  linked issue. Drafts skip those gates — a draft PR is the path around the
+  blocker if the owner authorizes it. Target `develop` is the default, but
+  `staging` was 15/30 of recent community merges — confirm before opening.
+  Conventions rewritten and verified 2026-11-19: `docs/penpot-conventions.md`.
+  Record: `issues/penpot/penpot-13134.md`.
 - MERGE LOOP VERDICT 2026-11-18: no merge achieved. Live sweep of 39 open PRs
   across 14 target repos; every repo reports `viewerPermission: READ`, so no
   self-merge is possible and a merge requires a maintainer's click. All agent-
