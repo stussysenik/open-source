@@ -2,6 +2,24 @@
 
 ## Active
 
+- payload #16797 published 2026-11-18 as PR #19701 against `upstream/3.x`:
+  `configToJSONSchema.ts` dropped explicit required intent twice —
+  `fieldIsRequired()` returned false for every field with `admin.condition` (so
+  the documented `condition: () => true` GraphQL workaround made a
+  `required: true` field optional), and the `requiredFieldNames` gate used the
+  pre-computed `isRequired` so a `typescriptSchema` callback returning
+  `{ required: true }` could never opt in. Fix = two lines: keep an explicit
+  `required: true` when a condition is present, and promote on
+  `fieldSchema.required === true` while preserving the `required: false` opt-out.
+  Plus two cases in `configToJSONSchema.spec.ts`. Fork `stussysenik/payload`,
+  branch `fix/typescript-schema-required-promotion` off `upstream/3.x` `163db4bbfc`,
+  signed commit `c1e6558b17` (`%G?` = G). RED 2 fail / 7 pass with
+  `expected ['id'] to include 'title'` → GREEN 9/9; full `pnpm test:unit` 2603
+  pass / 4 skip / 0 fail (`PAYLOAD_DATABASE=sqlite`), `pnpm build:payload` 2/2
+  tasks, prettier clean, eslint 0 errors. Non-visual — no screenshots. Claim
+  rechecked open/unclaimed. PR #19701 open, un-merged, MERGEABLE, 2 files.
+  Record: `issues/payload/payload-16797.md`.
+
 - payload #18285 published 2026-11-18 as PR #19700 against `upstream/3.x`:
   `packages/storage-gcs/src/getFile.ts` built a Web `ReadableStream` with only a
   `start()` handler, so an aborted download kept writing into a closed
@@ -392,3 +410,7 @@
 - 2026-11-18 — payload #18285: cut branch off `upstream/3.x`; write two deterministic RED cases reproducing `Controller is already closed`. [x]
 - 2026-11-18 — payload #18285: `cancel()` + `cancelled` guard fix, GREEN 3/3, eslint order fix, full gates on exact tree, recheck claim. [x] — signed `b920cf10f6`.
 - 2026-11-18 — payload #18285: commit signed, push and open PR #19700 with the owner's new BEFORE/FIX/AFTER body template + `Fixes #18285`. [x] — PR #19700 open on `3.x`, MERGEABLE.
+- 2026-11-18 — payload #16797: sweep unclaimed candidates, rule out #16684/#19242/#16487/#16138/#17775/#16303 on seam and decision grounds; select the two-line required-inference bug. [x]
+- 2026-11-18 — payload #16797: cut branch off `upstream/3.x`; write two RED cases in `configToJSONSchema.spec.ts` (both fail with `expected ['id'] to include 'title'`). [x]
+- 2026-11-18 — payload #16797: two-line fix, GREEN 9/9, full gates on exact tree, recheck claim. [x] — signed `c1e6558b17`.
+- 2026-11-18 — payload #16797: commit signed, push and open PR #19701 with BEFORE/FIX/AFTER body + `Fixes #16797`. [x] — PR #19701 open on `3.x`, MERGEABLE.
