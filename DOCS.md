@@ -42,11 +42,16 @@
   fixed upstream by merged PR #63803). #64689 dropped (not reproducible:
   `model.providerID` survives import verbatim through schema → projector → DB;
   RED test passed green from the start, maintainer bot also could not reproduce;
-  test removed, clone clean). #64420 FIX COMPLETE on branch `theme-config-reset`
-  off dev `a40c6d7f68`: one-line fallback in `theme.tsx` plus RED/GREEN
-  regression test with a framebuffer assertion; `bun run check` 35/35, 7
-  theme/config suites 86/0, local commit pending. Awaiting owner yes for push/PR.
-  Recheck live for a competitor PR first. Claimed issues
+  test removed, clone clean). #64420 FIX COMPLETE and PUSHED: one-line fallback in
+  `theme.tsx` plus RED/GREEN regression test with a framebuffer assertion;
+  `bun run check` 35/35, 7 theme/config suites 86/0. Commit `e97f6a1557`
+  rebased onto dev `ae88eb6a7a` and pushed to
+  `stussysenik/opencode:theme-config-reset` (read back). PR creation BLOCKED at
+  the account level — GraphQL `CreatePullRequest` permission error and REST 404,
+  while other forks created PRs into `dev` at the same time. Owner to submit via
+  web with the prepared body at
+  `/private/var/folders/7c/76yhd2613nn5c9y_h7ksv5vm0000gn/T/opencode/pr-body.md`.
+  Recheck live for a competitor PR before opening. Claimed issues
   (#64693/#64687/#64405/#64632) and PR #64650 (#63541, waiting on a maintainer)
   stay off this track. Goal-loop control tools are not wired in this OpenCode
   harness, so this ledger is the objective record. Work one issue at a time:
