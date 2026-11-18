@@ -175,6 +175,25 @@ this." matches #3252. Keep it.
    existed, passed CI and was documented in #3323; it died from lack of human
    review plus self-close, not from a technical defect.
 
+## Review loop mechanics (learned on #3389, 2026-11-18)
+
+Bots drive the loop; humans decide the outcome. Four facts about the loop:
+
+1. A finding can be **corrected in a reply**. pullfrog's first pass flagged a
+   problem that was already fixed; the real finding was a later reply
+   (`in_reply_to_id` set, no new review event). Enumerate
+   `pulls/{n}/comments` sorted newest-first after every push, and resolve the
+   owner's permalink (`#discussion_r<id>`) with `pulls/comments/<id>`.
+2. `gh pr view --json reviews` shows **no** body for a corrected reply. Reading
+   only review bodies misses work.
+3. A bot's "no blocking issues" is not progress toward merge. `iwoplaza`,
+   `reczkok` and `aleksanderkatan` are the merge actors; #3307 took 14 days and
+   merged only after iwoplaza and two others reviewed. A PR with zero human
+   reviews is pending, not close.
+4. Bots re-review on every push, so pushing resets the visible state to
+   "fresh bot comments" while human review stays at zero. Push only when the
+   commit closes a real thread.
+
 ## Merged-PR sample
 
 | PR | author → approver | created → merged | shape | closer |

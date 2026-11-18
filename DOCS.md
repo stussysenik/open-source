@@ -2,12 +2,14 @@
 
 ## Active
 
-- TypeGPU #3389 addressed pullfrog's corrected finding `r4593322149` on
-  2026-11-18: runtime untyped array literals of different element types emitted
-  invalid WGSL. Permissive unification now keeps the real snippet type and the
-  check runs at `ArrayExpression[$resolve]`, so comptime reads still work.
-  Commit `28033e1` pushed to `fix/array-type-mismatch`; PR head updated, MERGEABLE,
-  pullfrog re-review pending. Owner drafts the inline reply. Record:
+- TypeGPU #3389 two review passes on 2026-11-18, both from pullfrog. Corrected
+  finding `r4593322149`: runtime untyped array literals of different element
+  types emitted invalid WGSL — permissive unification now keeps the real snippet
+  type and the check runs at `ArrayExpression[$resolve]`, so comptime reads still
+  work (`28033e1`). Diagnostic thread `r4593178374`: `arrayOf(struct:<unnamed>, 4)`
+  rendered on both sides — `describeType` now renders unnamed structs structurally
+  (`37768ed`). PR head `37768ed`, MERGEABLE, no human review. Reply drafts:
+  `issues/typegpu/typegpu-3251-inline-reply.md`. Record:
   `issues/typegpu/typegpu-3251.md`.
 
 - vLLM first-PR triage 2026-11-18: `docs/research/2026-11-18-vllm-first-pr-candidates.md`.
@@ -502,3 +504,6 @@
 - 2026-11-18 — TypeGPU #3389: reproduce pullfrog's corrected finding `r4593322149` (runtime untyped literals emit invalid WGSL) as a RED test. [x]
 - 2026-11-18 — TypeGPU #3389: root-cause to snippet relabeling; reject always-throw (breaks `comptime.test.ts:135`), fix at `ArrayExpression[$resolve]` keeping real types through permissive actions. [x] — commit `28033e1`.
 - 2026-11-18 — TypeGPU #3389: full gates (17/17 targeted, 31/31 with comptime, source 4088 / built 3590 pass, types/style/circular-deps clean, deno timeouts proven pre-existing), push, draft owner reply. [x] — PR head `28033e1`, MERGEABLE.
+- 2026-11-18 — TypeGPU #3389: close pullfrog's unnamed-struct diagnostic thread by rendering both error sides structurally (`describeType`). [x] — `37768ed`.
+- 2026-11-18 — TypeGPU #3389: re-run gates after `37768ed` (17/17 targeted, 31/31 with comptime, 4089 source, types/style/circular-deps clean). [x]
+- 2026-11-18 — Capture the #3389 review-loop lesson in `ULTIMATE.md` §16 (four rows) and `docs/typegpu-pr-conventions.md` § Review loop mechanics; add the shared-file staging rule to `AGENTS.md`. [x]

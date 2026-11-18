@@ -34,6 +34,10 @@ Hot: read before the first edit, not at review time. Run every line.
 - One ledger: `DOCS.md`. No second task list.
 - `JOURNAL.md` is append-only. Every repo change appends a dated entry before
   the verdict.
+- `JOURNAL.md` and `DOCS.md` are shared with live agents. If either is already
+  dirty when you start, stage only your own appended lines (`git add -p`);
+  staging the whole file ships another agent's uncommitted work under your
+  commit. `git status` clean afterwards is the proof.
 - One dated line per change: the decision plus a pointer to the owning
   `issues/*.md` record. No transcripts or verification detail. Supersession is
   a new line, never an edit.

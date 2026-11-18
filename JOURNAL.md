@@ -1026,3 +1026,13 @@ marking the old one superseded.
   style/circular-deps exit 0; two deno timeouts pre-existing (clean-tree control).
   Commit `28033e1` pushed to `fix/array-type-mismatch`, PR head updated, reply
   drafted for owner. Record: `issues/typegpu/typegpu-3251.md`.
+- 2026-11-18 — TypeGPU #3389 second review pass: pullfrog's review of `28033e1`
+  reports no new issues and restates the unnamed-struct diagnostic thread
+  `r4593178374`. Fixed in `37768ed` with `describeType`, which recurses through
+  arrays and unnamed structs so two distinct element types stop rendering as
+  `arrayOf(struct:<unnamed>, 4)` on both sides; the existing snapshot now pins
+  the distinguishable form. 18 lines, 17/17 targeted, 31/31 with comptime, 4089
+  source pass, types/style/circular-deps clean, two deno timeouts pre-existing.
+  Also recorded the review-mechanics lesson in `ULTIMATE.md` §16 and
+  `docs/typegpu-pr-conventions.md`. Reply drafts on disk for owner. Record:
+  `issues/typegpu/typegpu-3251.md`.

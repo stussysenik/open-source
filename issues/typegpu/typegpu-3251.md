@@ -207,10 +207,25 @@ each is a gate for our version:
   identically after stashing all three changed files. Commit `28033e1` pushed to
   `fix/array-type-mismatch`; PR head now `28033e1`, MERGEABLE, pullfrog re-review
   pending. Inline reply drafted for owner; no comment posted.
+- 2026-11-18 (second pass) — Pullfrog's review of `28033e1`
+  (`pullrequestreview-5958228522`) reports **no new issues in the delta** and
+  restates one open thread: `r4593178374`, the unnamed-struct diagnostic
+  rendering `arrayOf(struct:<unnamed>, 4)` on both sides. Correct finding: two
+  distinct element types rendered identically, so the message read as a false
+  positive. Fix `37768ed`: `describeType` recurses through arrays and unnamed
+  structs (`propTypes`) and falls back to `String(type)` for named types. Message
+  is now `'arrayOf(struct { p: u32 }, 4)'` vs `'arrayOf(struct { p: f32 }, 4)'`.
+  The existing snapshot was updated, so a regression to two identical renderings
+  fails. Deliberately did **not** emit an `arrayOf(...)` paste-in hint: the
+  callable form differs between `d.arrayOf` and the TGSL global. 18 lines across
+  two files. Green: 17/17 targeted, 31/31 with comptime, 4089 source pass (one
+  more than before), 3590 built pass, types/style/circular-deps exit 0, same two
+  pre-existing deno timeouts. PR head `37768ed`.
 
 The "enforcement is not at the WGSL-emission boundary" debt in the row below is
-closed by `28033e1`. The 8/10 score is dated 2026-11-17 and superseded on that
-axis; the permissive carve-out stays, but only for comptime reads.
+closed by `28033e1`, and the diagnostic debt by `37768ed`. The 8/10 score is
+dated 2026-11-17 and superseded on both axes; the permissive carve-out stays, but
+only for comptime reads.
 
 ## Score — 8 / 10, self-assessment (2026-11-17)
 
