@@ -2,6 +2,21 @@
 
 ## Active
 
+- payload #14328 published 2026-11-18 as PR #19702 against `upstream/3.x`:
+  form-builder submission emails wrapped the `{{*:table}}` output in a `<p>`
+  (invalid HTML — a `<p>` cannot contain a block `<table>`). Fix = five lines in
+  the Lexical paragraph converter: when serialized children contain the generated
+  `<table>`, return them unwrapped; ordinary text keeps its `<p>`. Literal
+  user-typed `<table>` cannot trip the guard because the text converter escapes
+  HTML first. Plus a two-case `serializeLexical.spec.ts` (table + text control).
+  Fork `stussysenik/payload`, branch `fix/form-builder-table-paragraph` off
+  `upstream/3.x` `163db4bbfc`, signed commit `a4caba3612` (`%G?` = G). RED 1 fail /
+  1 pass → GREEN 2/2; full `pnpm test:unit` 2603 pass / 4 skip / 0 fail
+  (`PAYLOAD_DATABASE=sqlite`), plugin build clean (75 files), prettier clean,
+  eslint 0 errors. Non-visual (email HTML) — no screenshots. Claim rechecked
+  live open/unclaimed. PR #19702 open, un-merged. #19697 ruled out as v4-only.
+  Record: `issues/payload/payload-14328.md`.
+
 - payload #16797 published 2026-11-18 as PR #19701 against `upstream/3.x`:
   `configToJSONSchema.ts` dropped explicit required intent twice —
   `fieldIsRequired()` returned false for every field with `admin.condition` (so
@@ -414,3 +429,7 @@
 - 2026-11-18 — payload #16797: cut branch off `upstream/3.x`; write two RED cases in `configToJSONSchema.spec.ts` (both fail with `expected ['id'] to include 'title'`). [x]
 - 2026-11-18 — payload #16797: two-line fix, GREEN 9/9, full gates on exact tree, recheck claim. [x] — signed `c1e6558b17`.
 - 2026-11-18 — payload #16797: commit signed, push and open PR #19701 with BEFORE/FIX/AFTER body + `Fixes #16797`. [x] — PR #19701 open on `3.x`, MERGEABLE.
+- 2026-11-18 — payload #14328: rebuild claim map from all 1012 open PRs, rule out #19697 (v4-only), #17929/#17858/#17896/#17738/#18246/#16401 (claimed), #14550 (invalid), #14682 (breaking); select the table-in-paragraph email bug. [x]
+- 2026-11-18 — payload #14328: branch off `upstream/3.x`, write two-case RED spec (fails with `<p><table>...</table></p>`). [x]
+- 2026-11-18 — payload #14328: five-line paragraph-converter guard, GREEN 2/2, full gates on exact tree, recheck claim. [x] — signed `a4caba3612`.
+- 2026-11-18 — payload #14328: commit signed, push and open PR #19702 with BEFORE/FIX/AFTER body + `Fixes #14328`. [x] — PR #19702 open on `3.x`.
