@@ -222,6 +222,13 @@ each is a gate for our version:
   more than before), 3590 built pass, types/style/circular-deps exit 0, same two
   pre-existing deno timeouts. PR head `37768ed`.
 
+Thread audit 2026-11-18: five inline threads, four closed by pullfrog itself
+("Addressed in <sha>"), one still bare — Copilot `r4593129445` (early array throw
+blocking the pointer fallback) was fixed in `f878d81` with a regression test at
+`arrayTypeMismatch.test.ts:245` but never answered in-thread. That is the only
+reply a maintainer needs to see; replying to pullfrog's confirmed threads would
+add noise. Draft: `issues/typegpu/typegpu-3251-inline-reply.md`.
+
 The "enforcement is not at the WGSL-emission boundary" debt in the row below is
 closed by `28033e1`, and the diagnostic debt by `37768ed`. The 8/10 score is
 dated 2026-11-17 and superseded on both axes; the permissive carve-out stays, but

@@ -1036,3 +1036,9 @@ marking the old one superseded.
   Also recorded the review-mechanics lesson in `ULTIMATE.md` §16 and
   `docs/typegpu-pr-conventions.md`. Reply drafts on disk for owner. Record:
   `issues/typegpu/typegpu-3251.md`.
+- 2026-11-18 — TypeGPU #3389 thread audit before the owner replies: four of five
+  inline threads are already closed by pullfrog itself ("Addressed in <sha>"),
+  and the one bare thread is Copilot `r4593129445` — fixed in `f878d81` with a
+  regression test at `arrayTypeMismatch.test.ts:245` but never answered. Reply
+  drafts reduced to that single thread so the owner does not post duplicates.
+  Record: `issues/typegpu/typegpu-3251.md`.

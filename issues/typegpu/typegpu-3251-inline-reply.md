@@ -1,48 +1,48 @@
-# Inline reply drafts — PR #3389
+# Reply drafts — PR #3389
 
-Owner posts these; the agent never posts. One reply per thread, in any order.
+Owner posts; the agent never posts.
 
-## 1. `r4593322149` — runtime untyped literals emit invalid WGSL
+## Status: one thread needs a reply, four do not
 
-Target: `packages/typegpu/src/tgsl/conversion.ts:88` (pullfrog). Fixed in `28033e1`.
+`gh api repos/software-mansion/TypeGPU/pulls/3389/comments` grouped by thread:
 
----
+| Thread | Last message | Action |
+|---|---|---|
+| `r4593129445` Copilot — early array throw blocks pointer fallback | Copilot's original only, 2026-11-16 | **reply** (fixed in `f878d81`, never answered) |
+| `r4593178333` pullfrog — duplicate texture predicates | pullfrog: "Addressed in f878d81" | none |
+| `r4593178374` pullfrog — unnamed-struct diagnostic | pullfrog: "Addressed in 37768edd" | none |
+| `r4593178378` pullfrog — array unification permissiveness | pullfrog: "Addressed in f878d81" | none |
+| `r4593319539` pullfrog — runtime literals emit invalid WGSL | pullfrog: "Addressed in 28033e1" | none |
 
-Confirmed the exact repro: `return [I([1, 2, 3]), U([1, 2, 3])]` emitted
-`array<array<i32, 3>, 2>(array<i32, 3>(1i, 2i, 3i), array<u32, 3>(1u, 2u, 3u))`,
-which WGSL rejects.
+pullfrog re-reviews every push and confirms its own threads, so replies to its
+threads add noise. The Copilot thread is the only one a maintainer would read as
+unaddressed.
 
-The permissive branch is load-bearing: `comptime.test.ts` reads nested
-same-length arrays of different element types as JS arrays, and an always-throw
-version breaks it (tested). So the two consumers are now separated —
-permissive `none` conversions keep the source snippet type instead of
-relabelling it, and `ArrayExpression[$resolve]` checks each element against the
-declared element type at the point WGSL is emitted, reusing `arraysHaveSameType`.
-
-Two RED-first tests (direct + nested untyped literal) with inline snapshots in
-`arrayTypeMismatch.test.ts`. Green: 17/17 targeted, 31/31 with comptime, 4089
-source / 3590 built, types/style/circular-deps clean.
-
-## 2. `r4593178374` — `arrayOf(struct:<unnamed>, n)` reads as a false positive
-
-Target: `packages/typegpu/src/tgsl/conversion.ts`. Fixed in `37768ed`.
+## The one reply — `r4593129445`
 
 ---
 
-Correct, the message was unreadable. The error now renders both sides
-structurally when a type has no name:
+Fixed in `f878d81`. `getBestConversion` now holds an `ArrayConversionError`
+from the explicit pass and runs the implicit pass before deciding, so with
+`A = d.arrayOf(d.i32, 3)` / `B = d.arrayOf(d.i32, 5)` the pointer candidate still
+wins via `ref`:
 
+```ts
+const value = srcD.arrayOf(srcD.i32, 3);
+const pointer = srcD.ptrFn(value);
+getBestConversion([value], [srcD.arrayOf(srcD.i32, 5), pointer]);
+// → { targetType: pointer, actions: [{ sourceIndex: 0, action: 'ref' }] }
 ```
-Cannot use a value of type 'arrayOf(struct { p: u32 }, 4)' where
-'arrayOf(struct { p: f32 }, 4)' is expected.
-```
 
-`describeType` recurses through arrays and unnamed structs (`propTypes`) and
-falls back to `String(type)` for named types, so `struct:Foo` and
-`arrayOf(u32, 3)` are unchanged. The existing unnamed-struct test now pins the
-distinguishable form, so a regression to two identical renderings fails the
-snapshot.
+`unifyStrict` is unchanged. Regression test:
+`arrayTypeMismatch.test.ts:245` — "falls back to an implicit pointer conversion
+when an array candidate mismatches". When neither pass finds a candidate the
+held error is rethrown, so the diagnostic still names both array types.
 
-I left the hint as prose rather than an `arrayOf(...)` snippet — the callable
-form differs by context (`d.arrayOf` vs the TGSL global), so a pasted hint would
-be wrong half the time.
+## If a maintainer asks for a split
+
+Four commits, three concerns. The fix itself is `2a6d0e4` + `28033e1` +
+`37768ed`; `f878d81` is pure review follow-up. Two review-driven modules
+(`data/schemasEqualCore.ts`, `data/texturePredicates.ts`) exist only to break
+import cycles that `pnpm test:circular-deps` enforces, not to restructure for
+its own sake.
