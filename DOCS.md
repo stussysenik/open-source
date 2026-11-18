@@ -593,3 +593,4 @@
 - 2026-11-18 — opencode #64420: full gates — `bun run check` 35/35 (repo-pinned bun 1.4.4), `typecheck:tsc` 33/33, 7 theme/config suites 86 pass / 0 fail. [x]
 - 2026-11-18 — opencode #64420: issue record `issues/opencode/opencode-64420.md` and journal entry; local fix pending commit. [x]
 - 2026-11-18 — opencode #64420: recheck claim live for competitor PR, owner yes, signed commit, push, open PR. [ ]
+- 2026-11-18 — Compare OpenCV, Expo, Angular, Flutter and google/heir on AI-agent merge probability, read each repo's AI rules and record the human intervention split. [x] — `docs/research/2026-11-18-oss-focus-ai-merge-decision.md`.
