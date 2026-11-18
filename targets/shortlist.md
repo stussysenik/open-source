@@ -20,6 +20,9 @@ excluding bots, dependency bumps, and org members. Measured 2026-11-16.
 - `mistralai/mistral-vibe` — no community PRs.
 - `shadcn-ui/ui` 1477h, `radix-ui/primitives` 828h, `nuxt/nuxt` 472h,
   `mui/material-ui` 139h — too slow to be worth the ramp.
+- `facebookresearch` (org) — 104 stale `good first issue` issues, newest
+  2025-07; faiss 1 and xformers 0 community merges in 30d; Meta CLA required.
+  Evidence: `docs/research/2026-11-18-facebookresearch-org-check.md`.
 
 ## Playbook sweep 2026-11-17
 
