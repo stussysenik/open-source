@@ -2,6 +2,15 @@
 
 ## Active
 
+- LIVE: langfuse #20449 published 2026-11-18 as PR #20456 against `main`, branch
+  `fix/date-range-full-preset-name`, commit `6dad511` on
+  `stussysenik/langfuse`, open, MERGEABLE. `rangeFromString()` now accepts full
+  date-range preset names as well as abbreviations, guarded by the view's
+  allowlist. RED 2 → GREEN 10; web lint, typecheck, format clean; full client
+  suite 596/598 files with two pre-existing posthog timeouts under parallel
+  load. CLA signing and a registered signing key remain the owner's steps.
+  Record: `issues/langfuse/langfuse-20449.md`.
+
 - TypeGPU #3389 two review passes on 2026-11-18, both from pullfrog. Corrected
   finding `r4593322149`: runtime untyped array literals of different element
   types emitted invalid WGSL — permissive unification now keeps the real snippet
@@ -553,3 +562,8 @@
 - 2026-11-18 — Mine 30 merged community PRs + seven review threads; write `docs/ant-design-pr-conventions.md`. [x]
 - 2026-11-18 — Scan recent ant-design issues against linked PRs and the open-PR map; confirm no unclaimed fast-merge bug. [x]
 - 2026-11-18 — Owner pick the fork: bank #59906 and take "a few more PRs" to a repo with unclaimed bugs, or stay on #59842 accepting the upstream cssinjs dependency. [ ]
+- 2026-11-18 — Mine fresh langfuse/langfuse PR conventions from 30 merged community PRs and 12 review threads; write `docs/langfuse-pr-conventions.md`. [x]
+- 2026-11-18 — Scan langfuse/langfuse, langchainjs and langgraphjs issue queues; confirm visible candidates are claimed, fixed, or need a design decision; self-file langfuse #20449 with an offline repro. [x]
+- 2026-11-18 — langfuse #20449: RED test on `rangeFromString` with full preset names (2 failed, 8 passed). [x]
+- 2026-11-18 — langfuse #20449: allowlist-guarded full-name fix, GREEN 10/10, format/lint/typecheck clean, full client suite with two proven load flakes. [x]
+- 2026-11-18 — langfuse #20449: commit `6dad511`, push, open PR #20456 with the target template; verify open/MERGEABLE. [x]
