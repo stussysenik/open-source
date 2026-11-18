@@ -2,6 +2,13 @@
 
 ## Active
 
+- Sweep PAUSED 2026-11-18 at owner request. 8 payload PRs shipped, all open/unmerged:
+  #19695, #19696, #19698–#19703. Evaluated and skipped: #17775 (maintainer design
+  question, needs a Next 16 runtime build), #19189 (already fixed on 3.x HEAD by
+  #19331 / commit `3c07a688c2`). In-flight, undecided: #15686 (MongoDB cast error
+  in polymorphic search), #16487 (MissingFile with imageSizes). Resume from
+  `payload-unclaimed-v2.tsv` in the opencode tmp dir.
+
 - payload #16477 published 2026-11-18 as PR #19703 against `upstream/3.x`:
   pasting HTML containing `<hr>` threw Lexical's class-identity mismatch —
   the client `HorizontalRuleNode` inherits `importDOM()` from
