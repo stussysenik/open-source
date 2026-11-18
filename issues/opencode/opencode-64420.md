@@ -108,13 +108,21 @@ PR creation failed on every automated route:
   raw curl) → HTTP 404 `Not Found`. Same 404 on a second probe branch.
 - `gh pr create --web` opened no PR.
 
-Diagnosis: account-specific, not repo-wide — forks Windows81, dancvv,
-limjonathan and codexzero29-arch created PRs into `dev` minutes earlier, and
-this account opened #64650/#64672/#64701 earlier the same day. Token scopes
-(`repo`, `workflow`, `read:org`, ...) and rate limit are healthy; a PR created
-in our own fork proves write access there. A fork-PR probe (#1) and branch
-`zz-pr-probe` were cleaned up. Do NOT switch to the `mxzou` identity.
+Diagnosis (corrected 2026-11-18): per-repo concurrent-open-PR cap of 3 for
+users without write access. We hold exactly 3 open PRs in `anomalyco/opencode`
+(#64650, #64672, #64701); #64701 opened 16:37 UTC, the 4th failed ~17:54 UTC.
+Not a rate limit (core 4868/5000, GraphQL 4996/5000, no 429/Retry-After), not
+issues (10 open globally), not global PRs (40 open globally, cap is per-repo).
+`viewerPermission: READ` on the repo; no `x-github-sso` header. GitHub's
+"Limiting concurrent open pull requests for users without write access" setting
+returns exactly this GraphQL permission error + REST 404 — confirmed in
+`NousResearch/hermes-agent#144309`, where the web page named the cap and PR
+creation resumed after two PRs were closed. Forks with write access (Windows81,
+dancvv, ...) are unaffected. A fork-PR probe (#1) and branch `zz-pr-probe`
+were cleaned up. Do NOT switch to the `mxzou` identity.
 
-Next: owner submits the PR through the web UI using the prepared body, or picks
-another route. Do not report this as shipped until a PR exists and the live
-claim recheck is clean.
+Next: owner picks an unblock route — maintainer bypass list (preferred, no live
+PR sacrificed) or close one of the 3 open opencode PRs to free a slot. After a
+slot frees, recheck live claim, create the PR with the prepared body, handle
+any bot review. Do not report shipped until a PR exists and the live claim
+recheck is clean.

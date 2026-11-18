@@ -46,10 +46,14 @@
   `theme.tsx` plus RED/GREEN regression test with a framebuffer assertion;
   `bun run check` 35/35, 7 theme/config suites 86/0. Commit `e97f6a1557`
   rebased onto dev `ae88eb6a7a` and pushed to
-  `stussysenik/opencode:theme-config-reset` (read back). PR creation BLOCKED at
-  the account level — GraphQL `CreatePullRequest` permission error and REST 404,
-  while other forks created PRs into `dev` at the same time. Owner to submit via
-  web with the prepared body at
+  `stussysenik/opencode:theme-config-reset` (read back). PR creation BLOCKED by
+  the repo's concurrent-open-PR cap of 3 for non-writers — we hold #64650,
+  #64672, #64701 (3rd opened 16:37 UTC, 4th failed ~17:54 UTC), confirmed via
+  the GraphQL `CreatePullRequest` permission error + REST 404 pattern in
+  `hermes-agent#144309`. Not a rate limit (core 4868/5000, GraphQL 4996/5000,
+  no 429), not issues (10 open), not global PRs (40 open); cap is per-repo.
+  Owner picks unblock: maintainer bypass list (preferred) or close one open
+  opencode PR to free a slot. Prepared body at
   `/private/var/folders/7c/76yhd2613nn5c9y_h7ksv5vm0000gn/T/opencode/pr-body.md`.
   Recheck live for a competitor PR before opening. Claimed issues
   (#64693/#64687/#64405/#64632) and PR #64650 (#63541, waiting on a maintainer)
