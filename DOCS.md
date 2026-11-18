@@ -36,6 +36,23 @@
   tested PR is the merge path. No remote action; owner pick of company lane open.
 - LIVE: opencode #64647 published 2026-11-18 as PR #64701 against `dev`, open, maintainer edits on, branch `client-unit-conditions`, commits `31ffbd1` + `81303c1`. `test:unit` used a non-existent `solid` condition, so reactive tests hit `solid-js/dist/server.js` and never updated. Switched unit/watch to `--conditions=browser`, fixed five store-proxy assertions, and added a permanent reactivity regression test. RED probe: server `dist/server.js` memo stayed 2, browser `dist/solid.js` memo became 4. Full unit 2772/0, `check` 35/35. Bot review PASS with one Nit; adopted `unwrap` in `81303c1`, reply `6985180465` posted. Record: `issues/opencode/opencode-64647.md`.
 - LIVE: opencode #64644 published 2026-11-18 as PR #64672 against `dev`, open, maintainer edits on, branch `keep-clone-directory`, commits `c56baf7` + `3389de8`. Home now keeps a chosen sibling-clone directory through add, reload and new-session creation while the server's project id carries identity. Bot review pass 1 fixed: new-session resolution uses the persisted project id when `forDirectory` misses, removed-project selections clear, and the start test matches production lookup. Browser proof: base footer `/home/senik/repo`, fixed `/home/senik/repo-copy`, with before/after captures on `pr-assets-63541`. Focused 21/21, app unit 2776/0, `bun run check` 35/35. Review reply `6984385495` posted; next bot review pending. Record: `issues/opencode/opencode-64644.md`.
+- OpenCode campaign resumed 2026-11-18 at owner directive "let's work on all
+  of them, I like working on opencode". Scope: the unclaimed, macOS-testable
+  issues surfaced 2026-11-18 — #63613, #64689, #64420. #63613 dropped (already
+  fixed upstream by merged PR #63803). #64689 dropped (not reproducible:
+  `model.providerID` survives import verbatim through schema → projector → DB;
+  RED test passed green from the start, maintainer bot also could not reproduce;
+  test removed, clone clean). #64420 FIX COMPLETE on branch `theme-config-reset`
+  off dev `a40c6d7f68`: one-line fallback in `theme.tsx` plus RED/GREEN
+  regression test with a framebuffer assertion; `bun run check` 35/35, 7
+  theme/config suites 86/0, local commit pending. Awaiting owner yes for push/PR.
+  Recheck live for a competitor PR first. Claimed issues
+  (#64693/#64687/#64405/#64632) and PR #64650 (#63541, waiting on a maintainer)
+  stay off this track. Goal-loop control tools are not wired in this OpenCode
+  harness, so this ledger is the objective record. Work one issue at a time:
+  RED repro, smallest fix, full gates, recheck claim live, then owner-gated
+  push/PR. Conventions: `docs/opencode-conventions.md`.
+
 - vercel/ai #23602 published 2026-11-18 as PR #25205 against `main`: Fikra
   OpenAI-compatible provider page under
   `content/providers/04-openai-compatible-providers/44-fikra.mdx` plus one index
@@ -567,3 +584,12 @@
 - 2026-11-18 — langfuse #20449: RED test on `rangeFromString` with full preset names (2 failed, 8 passed). [x]
 - 2026-11-18 — langfuse #20449: allowlist-guarded full-name fix, GREEN 10/10, format/lint/typecheck clean, full client suite with two proven load flakes. [x]
 - 2026-11-18 — langfuse #20449: commit `6dad511`, push, open PR #20456 with the target template; verify open/MERGEABLE. [x]
+- 2026-11-18 — Owner: work all unclaimed opencode issues; objective recorded in Active (no goal tools in OpenCode). [x]
+- 2026-11-18 — opencode #63613: branch off dev, reproduce COLORTERM=truecolor RED. [superseded — already fixed upstream by merged PR #63803 via commit c523434e36; #63620 closed unmerged but its fix landed. Issue left open/stale. No work needed.]
+- 2026-11-18 — opencode #63613: pin rgb capability in test, GREEN, full gates, recheck claim. [superseded — see above]
+- 2026-11-18 — opencode #64689: reproduce session-import providerID rewrite RED. [dropped — not reproducible; providerID preserved verbatim through schema → projector → DB, RED passed green from start, maintainer bot also could not reproduce; test removed, clone clean.]
+- 2026-11-18 — opencode #64420: reproduce theme-reset RED. [x] — two removal cases fail with `Expected: "opencode" / Received: "tokyonight"` on base.
+- 2026-11-18 — opencode #64420: one-line `?? "opencode"` fallback in theme effect plus early-return removal; GREEN with framebuffer assertion, RED re-verified after reverting the fix. [x]
+- 2026-11-18 — opencode #64420: full gates — `bun run check` 35/35 (repo-pinned bun 1.4.4), `typecheck:tsc` 33/33, 7 theme/config suites 86 pass / 0 fail. [x]
+- 2026-11-18 — opencode #64420: issue record `issues/opencode/opencode-64420.md` and journal entry; local fix pending commit. [x]
+- 2026-11-18 — opencode #64420: recheck claim live for competitor PR, owner yes, signed commit, push, open PR. [ ]
