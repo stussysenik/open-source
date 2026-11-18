@@ -2,6 +2,17 @@
 
 ## Active
 
+- penpot #13134 fixed and pushed, PR unpublished 2026-11-19: fork
+  `stussysenik/penpot` branch `issue-13134` @ `0ed616d` (off `develop`
+  `fd785b8`), GitHub `verified: true`. `ErrorResponse` marks explicit plugin
+  failures with `isError: true`; `Tool.executeAndReport` returns it instead of
+  a plain `TextResponse`. RED 14 pass / 1 fail → GREEN 15/15; full server suite
+  130 pass / 0 fail; fmt/build/types clean; penpot commit validators 7/7.
+  Blocked: issue has no milestone and is `needs triage`; our token cannot
+  milestone it, and penpot's two milestone gates fail a non-draft PR and its
+  linked issue. Owner authorization + a maintainer milestone needed to publish.
+  Conventions: `docs/penpot-conventions.md`. Record:
+  `issues/penpot/penpot-13134.md`.
 - MERGE LOOP VERDICT 2026-11-18: no merge achieved. Live sweep of 39 open PRs
   across 14 target repos; every repo reports `viewerPermission: READ`, so no
   self-merge is possible and a merge requires a maintainer's click. All agent-
@@ -632,3 +643,8 @@
 - 2026-11-18 — opencode #64420: issue record `issues/opencode/opencode-64420.md` and journal entry; local fix pending commit. [x]
 - 2026-11-18 — opencode #64420: recheck claim live for competitor PR, owner yes, signed commit, push, open PR. [ ]
 - 2026-11-18 — Compare OpenCV, Expo, Angular, Flutter and google/heir on AI-agent merge probability, read each repo's AI rules and record the human intervention split. [x] — `docs/research/2026-11-18-oss-focus-ai-merge-decision.md`.
+- 2026-11-19 — penpot #13134: mine 30 merged PRs + review threads, write `docs/penpot-conventions.md` (What/Why/How body, `Closes #N` + `gh.py link-issue`, DCO, milestone gates). [x]
+- 2026-11-19 — penpot #13134: root-cause to `Tool.executeAndReport` returning plain `TextResponse` on `PluginTaskError`; add `ErrorResponse` type and RED test (14/1 fail). [x]
+- 2026-11-19 — penpot #13134: return `ErrorResponse` from the catch path, GREEN 15/15; full gates — server suite 130/0, fmt/build/types clean, commit validators 7/7. [x]
+- 2026-11-19 — penpot #13134: commit `0ed616d` and push to fork `issue-13134`, read back with `git ls-remote`, GitHub `verified: true`; PR body drafted in record. [x]
+- 2026-11-19 — penpot #13134: publish PR against `develop` + `gh.py link-issue` after maintainer milestones the issue and owner authorizes; no PR, comment or claim yet. [ ]

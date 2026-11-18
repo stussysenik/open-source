@@ -85,6 +85,16 @@ Related: [#2521](https://github.com/software-mansion/TypeGPU/issues/2521)
 |---|---|---|---|
 | [#59630](https://github.com/ant-design/ant-design/issues/59630) | open, 5 comments, maintainer-agreed `off` default, zero open PR refs at push | [#59906](https://github.com/ant-design/ant-design/pull/59906) (ours; OPEN, base `feature`, MERGEABLE, un-merged) | [ant-design/ant-design-59630.md](ant-design/ant-design-59630.md) |
 
+## penpot/penpot
+
+| Issue | State (2026-11-19) | PR | Record |
+|---|---|---|---|
+| [#13134](https://github.com/penpot/penpot/issues/13134) | open, `needs triage`, no milestone, 0 comments; fix committed and pushed to fork `issue-13134` @ `0ed616d`, PR not published (milestone gates block) | — | [penpot/penpot-13134.md](penpot/penpot-13134.md) |
+
+Fix: `ErrorResponse` type marks explicit plugin failures with `isError: true`.
+Regression 14→15, full server suite 130/0, fmt/build/types clean, commit validators 7/7.
+PR body draft in the record; publishing waits on a maintainer milestone + owner yes.
+
 ## PR body drafts
 
 | Issue | Draft | PR |
