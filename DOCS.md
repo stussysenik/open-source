@@ -303,3 +303,6 @@
   folder contract enforced: `docs/structure.md` gained § Enforcement (one home
   per file type, mechanical `git ls-files` check, journal-moves rule), AGENTS.md
   gained the layout delta. Supersedes the "argent deferred" line above. [x]
+- payload #19690 published 2026-11-18 as PR #19695 against `upstream/3.x`: fork `stussysenik/payload`, branch `fix/doc-controls-narrow-viewport`, one commit `a11107d6bf` (2 files, CSS wrap of `.doc-controls__meta` + one Playwright regression test). Fresh full a11y after dev-server restart: 55 pass / 13 skip / 0 fail; regression test passed; stylelint, prettier clean, eslint 0 errors / 33 existing warnings. PR body follows payload's `### What? / ### Why? / ### How?` convention from merged PRs #19456 / #19582, plus verification notes and `Fixes #19690`. PR is open, un-merged. Shortlist at `docs/payload-first-pr.md`.
+- 2026-11-18 — Restart stale SQLite dev server, re-run full a11y on the exact tree: 55 pass / 13 skip / 0 fail, regression test at `e2e.spec.ts:287` green. [x]
+- 2026-11-18 — Push branch to fork and open PR #19695 against `payloadcms/payload:3.x`; body matched merged-PR convention and verified on GitHub. [x]
