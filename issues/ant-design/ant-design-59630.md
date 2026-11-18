@@ -6,6 +6,9 @@ Issue: https://github.com/ant-design/ant-design/issues/59630
 Fork `stussysenik/ant-design` (created 2026-11-18), branch
 `fix/select-autocomplete-default-off`, signed commit `888f971e9` (`%G?` = G),
 base `master` `f95109b26`. Clone `~/Desktop/ant-design`.
+PR body converted 2026-11-18 to ant-design's own `PULL_REQUEST_TEMPLATE.md`: four
+sections, Bug fix checked, `Fixes #59630`, EN/ZH changelog; branch and base
+unchanged.
 
 ## The bug
 
