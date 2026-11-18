@@ -2,6 +2,20 @@
 
 ## Active
 
+- vercel/ai #23602 published 2026-11-18 as PR #25205 against `main`: Fikra
+  OpenAI-compatible provider page under
+  `content/providers/04-openai-compatible-providers/44-fikra.mdx` plus one index
+  link between Cheaper Inference and Heroku, mirroring merged #24167 and #25204.
+  Used `44-` because the issue's `60-fikra.mdx` collides with
+  `60-synthorai.mdx`. Model IDs verified live in Fikra's public catalog; the
+  issue's 2026-10-19 prices had drifted, so the page points to the live catalog
+  and pricing page instead of hard-coding prices. Fork `stussysenik/ai`, branch
+  `docs/fikra-provider`, signed commit `74ff9d0` (`%G?` = G, GitHub
+  `verified: true`). Docs-only, no changeset. Links HTTP 200, `validate:docs`
+  563 files, `verify:model-capabilities-docs`, `konsistent:check` 3681 files,
+  ultracite clean, 4 TS blocks parsed, `git diff --check` clean. PR open,
+  MERGEABLE, un-merged. Record: `issues/vercel-ai/vercel-ai-23602.md`.
+
 - vercel/ai #25006 published 2026-11-18 as PR #25204 against `main`: TokenWatt
   OpenAI-compatible provider page under
   `content/providers/04-openai-compatible-providers/70-tokenwatt.mdx` plus one
