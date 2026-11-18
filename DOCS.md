@@ -2,6 +2,18 @@
 
 ## Active
 
+- MERGE LOOP VERDICT 2026-11-18: no merge achieved. Live sweep of 39 open PRs
+  across 14 target repos; every repo reports `viewerPermission: READ`, so no
+  self-merge is possible and a merge requires a maintainer's click. All agent-
+  doable catches are cleared: opencode #64701 has a clean `opencodejr` PASS
+  ("no new concerns") plus human verification on Windows 11 (duplicate #64722
+  closed in its favour); ant-design #59906's maintainer `lijianan` merged
+  `feature` into the branch at 16:01Z and both prior asks are satisfied;
+  Storybook #37488's stage-3 changes-requested has no posted body, and its triage
+  before/after evidence was never added (production blocked: `pnpm` broken,
+  16 GiB free, posting owner-gated); argent/langfuse/open-design replies, CLA
+  signing and the merge itself are owner gates. The block is a maintainer click,
+  not a code defect. Record: `issues/storybook/storybook-37377.md`.
 - PostHog target CLOSED 2026-11-18, no work shipped: all three queues audited,
   no viable lane — fork PRs cannot merge as authored (co-author credit only),
   the five `good first issue` are dead, and every fresh bug in `posthog` /
@@ -288,7 +300,8 @@
 - LIVE: Storybook PR #37488 `CLI: Use the declared TypeScript version for
   docgen checks` opened 2026-11-16 on
   `stussysenik:fix/storybook-37377-ts-declared-version` → `next`. Closes
-  Storybook #37377. Four files +46/−7. Staff-engineer verification on the exact
+  Storybook #37377. Now 5 files +99/−9 at head `1cb1dd536` (the original
+  `36200fa` commit was 4 files +46/−7). Staff-engineer verification on the exact
   pushed tree: red 2 fails by reverting only the source files, green 70/70,
   broad suites 1046/1046, fmt/lint/CLI tsc exit 0; core tsc's 16 errors are all
   in untouched files. Maintainer edits on, AI tool disclosed, issue
