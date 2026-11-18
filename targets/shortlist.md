@@ -31,3 +31,10 @@ Adopted fumadocs as the next target (needs its own mine before first PR).
 Held openui (author_association check needed). penpot and opencode moved to
 WATCH (open lanes, verify CLA/CI first). Details and sources:
 `docs/research/2026-11-17-playbook-sweep-shortlist.md`.
+
+## Watch 2026-11-18
+
+- `google-deepmind/mujoco_warp` — WATCH. 15 community PRs merged in the 30d to
+  2026-11-18, median 179h, three under 24h; no labeled starter issues. Google
+  CLA plus an `AGENTS.md` ban on AI co-authors; unclaimed bugs #1981 and #1971.
+  Evidence: `docs/research/2026-11-18-google-deepmind-org-check.md`.
