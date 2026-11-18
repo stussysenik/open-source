@@ -182,6 +182,109 @@ explicit issue link, honest AI disclosure, a `fixed` reply and fix commit for
 every thread, coercion rather than renaming when asked, a named non-blocking
 follow-up when threads stay open (#12939), and squashing when asked (#9488).
 
+## MCP-specific conventions (issue #13134)
+
+Addendum from the sparse clone at `~/Desktop/penpot`, HEAD
+`fd785b8246d41e399911a36cfd0f2d53c0500a8f`, read with `git show HEAD:<path>`;
+the rest of this file came from GitHub reads only. No clone or repo was changed.
+
+### Where the required checks live
+
+- `GET /repos/penpot/penpot/branches/develop/protection` is 404, but
+  `gh api repos/penpot/penpot/rulesets` shows two active rulesets (finding that
+  sharpens Hard gates 4):
+  - `1593584` "General protection" covers `main`, `staging`, `test`, `develop`:
+    `required_approving_review_count: 0`, no code-owner review, no last-push
+    approval, `required_review_thread_resolution: false`,
+    `require_extra_approval_for_unattributed_changes: true`, merge methods
+    merge/squash/rebase.
+  - `14875327` "Require CI to pass before merging" covers `develop`,
+    `staging`, `main`; its only required status checks are `Require Milestone`
+    and `Require Milestones on Linked Issues`
+    (`strict_required_status_checks_policy: false`).
+- The many green checks observed on merged heads (Backend, Frontend,
+  Integration 1–4, `Check Commit Message`, `Require Milestone`, etc.) are not
+  in that required list. The PR template's "Check CI passes successfully" is
+  still an author responsibility.
+
+### MCP CI and local commands
+
+- `.github/workflows/tests-mcp.yml`: workflow `CI: MCP`, job `Test MCP`, runs
+  on `pull_request` opened/synchronize/ready_for_review and on `push`, bases
+  `develop`/`staging`/`main`, paths `mcp/**`. It is skipped for drafts
+  (`if: ${{ !github.event.pull_request.draft }}`), so a draft gets no MCP CI
+  signal. Runner `penpot-extended-runner`, container `penpotapp/devenv:latest`.
+- All steps use `working-directory: ./mcp`: `./scripts/setup`,
+  `pnpm run fmt:check`, `pnpm -r run build`, `pnpm -r run types:check`,
+  `pnpm run test`.
+- `mcp/package.json`: `fmt`/`fmt:check` = `prettier --write|check packages/`;
+  Node `>=20.20.2`.
+- `mcp/packages/server/package.json`: `test` =
+  `tsx --test "src/**/*.test.ts"`; `types:check` = `tsc --noEmit`; `build` =
+  `pnpm run build:server && node ./scripts/copy-resources.js`; `build:types`
+  = `tsc --emitDeclarationOnly --outDir dist`; `test:integration:export-sema`
+  needs external services.
+- A draft skips `commit-checker.yml` too, so do not use draft state to hide a
+  failing commit subject.
+
+### MCP error-result convention in current `develop`
+
+- `mcp/packages/server/src/ToolResponse.ts:105-107`:
+  `export class ErrorResponse extends TextResponse { readonly isError = true as const; }`.
+- `mcp/packages/server/src/Tool.ts:79` returns `new ErrorResponse(...)` on task
+  failure; the tool logs failures and wraps results with
+  `RollbackNotices.withNotice`.
+- `Feedback.test.ts:152` asserts `result.isError === true`;
+  `PenpotMcpServer.http.test.ts:141` asserts `true` and `:155` asserts
+  `undefined`.
+- A test for #13134 should assert `isError === true` on an explicit
+  `success: false` plugin reply and fail against the pre-fix code.
+
+### MCP PR threads (verbatim, REST `issues/<N>/comments` and
+`pulls/<N>/reviews`; inline `pulls/<N>/comments` was empty on all sampled PRs)
+
+- #12450 (fork `GitNimay/penpot`, base `develop`, merged): `opcode81` wrote
+  "Configuring the limit via an environment variable is fine, though I think
+  it could just as well be a constant in the code." The author deferred, then
+  `niwinz`: "I consider it is ok to have in the env var." Maintainer choice on
+  a small implementation detail wins without blocking merge.
+- #12009 (fork `robertkodra/penpot`, base `staging`, merged): `opcode81` said
+  "the proper fix for this is not to relax the comparison but to ensure that a
+  new npm release of the MCP package is (automatically) published alongside
+  every Penpot release", then `niwinz`: "I think we can merge it independently
+  of the final solution. The patch should be safe to ignore." A narrower patch
+  can land while the root fix is owned by maintainers.
+- #9288 (fork `ai-mountain`, base `develop`, closed 2026-06-01): `niwinz`
+  questioned the premise, "I'm not clearly understand the issue", and later:
+  "Fixed that inconsistencies on main … I think this PR is no longer make
+  sense." A fix for a misunderstood root cause is closed even after rework.
+- #12010 (fork `robertkodra`, base `staging`, closed 2026-10-02): `opcode81`:
+  "PR #11927 rewrites the multi-instance task handling, so this fix for the
+  old handling will no longer be required", plus a user-error diagnosis;
+  `niwinz`: "ok, so i consider closing and waiting the proper fix is the way
+  to go." Check for an internal rewrite before investing in a fix.
+- #11989 (fork `Cleudeir`, base `develop`, closed 2026-09-30): `Alotor`:
+  "thanks for your the contribution, but we're handling this internally. We
+  have already a WIP branch https://github.com/penpot/penpot/pull/11927".
+- Fork authors on #12009 and #12010 both reported "I couldn't request
+  reviewers directly from a fork"; #12010 also said "I couldn't link the
+  issue either". Use the documented CLI link path instead of the fork UI.
+
+### Issue #13134 specifically
+
+- `gh api repos/penpot/penpot/issues/13134` (2026-11-19): open, label
+  `needs triage`, no milestone, no assignee; reproduction is on
+  `penpotapp/mcp:2.19.2` and needs no design file or document mutation.
+- Two sources disagree on the label: the contributing guide says PRs attached
+  to `needs triage` issues are autorejected (`docs/contributing-guide/code-contributions/index.njk:21`),
+  while Hard gates 5 above records `auto-label.yml` applying that label to new
+  PRs. Get explicit maintainer confirmation in #13134 before opening the PR.
+- Verified 2026-11-19 against penpot `develop` HEAD with
+  `gh api repos/penpot/penpot/contents/mcp/packages/server/src/ToolResponse.ts?ref=develop`:
+  no `ErrorResponse` there; base `fd785b8` has only `TextResponse` and
+  `Tool.ts:79` returns it without `isError`. The class exists only on our
+  fork branch `issue-13134`. The fix is still needed.
+
 ## Checklist for our PR
 
 1. Find the owning issue and get an explicit maintainer go-ahead before
@@ -211,6 +314,18 @@ follow-up when threads stay open (#12939), and squashing when asked (#9488).
     `> **Merge:** do not squash; each commit is self-contained.`
 11. Include screenshots/video for visual work and the template's SCSS and
     integration-test boxes where applicable; keep one concern per PR.
+12. Confirm #13134 is not already fixed on the exact target branch:
+    `develop` at `fd785b8` already has `ErrorResponse` and `isError: true`.
+13. Reproduce the missing `isError` on `penpotapp/mcp:2.19.2` and add a focused
+    test that asserts `true` on an explicit `success: false` reply and fails
+    against the old code.
+14. Before pushing, run all five MCP commands from `./mcp`:
+    `./scripts/setup`, `pnpm run fmt:check`, `pnpm -r run build`,
+    `pnpm -r run types:check`, `pnpm run test`. Keep the PR non-draft so
+    `Test MCP` runs.
+15. Give the PR a milestone and the linked issue a milestone; the two ruleset
+    required checks are `Require Milestone` and
+    `Require Milestones on Linked Issues`.
 
 ## Evidence and gaps
 
@@ -246,5 +361,13 @@ gh api graphql -f query='query($n:Int!){repository(owner:"penpot",name:"penpot")
 - `CODE_OF_CONDUCT.md` is a pointer to
   `https://help.penpot.app/contributing-guide/coc/`; the full text is off-repo
   and was not fetched.
+- Addendum sources (read-only, same clone): `git rev-parse HEAD`,
+  `git show HEAD:<path>` for `CONTRIBUTING.md`, `tests-mcp.yml`,
+  `mcp/package.json`, `mcp/packages/server/package.json`, `Tool.ts`,
+  `ToolResponse.ts`, the two test files and `creating-prs.md`; plus
+  `gh api repos/penpot/penpot/rulesets`, `rulesets/<ID>`,
+  `issues/13134`, `pulls/<N>/reviews`, `issues/<N>/comments` and
+  `commits/<MERGE_SHA>/check-runs` for #12450, #12009, #13068, #12943,
+  #12873, #12988, #10158, #9288, #12010 and #11989.
 - All GitHub reads went through the authenticated `gh` CLI; no web search,
   clone, PR, issue, comment or push. Only this file was written in the repo.
