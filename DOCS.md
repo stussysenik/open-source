@@ -2,6 +2,26 @@
 
 ## Active
 
+- payload #18285 published 2026-11-18 as PR #19700 against `upstream/3.x`:
+  `packages/storage-gcs/src/getFile.ts` built a Web `ReadableStream` with only a
+  `start()` handler, so an aborted download kept writing into a closed
+  controller (`Invalid state: Controller is already closed`) and leaked the GCS
+  node stream until OOM. Fix = hold `nodeStream` in an outer variable, add a
+  `cancel()` that destroys it and sets a `cancelled` flag, and guard the
+  `data`/`end`/`error` listeners; `cancel` precedes `start` for eslint. Plus two
+  cases in `staticHandler.spec.ts`. Fork `stussysenik/payload`, branch
+  `fix/storage-gcs-cancel-read-stream` off `upstream/3.x` `163db4bbfc`, signed
+  commit `b920cf10f6` (`%G?` = G). RED 2 fail / 1 pass with the exact crash →
+  GREEN 3/3; full `pnpm test:unit` 2603 pass / 4 skip / 0 fail
+  (`PAYLOAD_DATABASE=sqlite`), `pnpm build:storage-gcs` 5/5, prettier clean,
+  eslint 0 errors. Build caught two spec type errors (inline `doc` excess
+  `prefix`, possibly-undefined `listeners.data`); fixed with a `doc` variable and
+  a non-null assertion. Intermediate `create-project.spec.ts` 5s timeouts; file
+  green in isolation (6/6), final full run clean. Claim rechecked open/unclaimed.
+  PR #19700 open, un-merged, MERGEABLE, 2 files. First PR using the owner's new
+  BEFORE/FIX/AFTER body template — no screenshots (non-visual change). Record:
+  `issues/payload/payload-18285.md`.
+
 - payload #16683 published 2026-11-18 as PR #19699 against `upstream/3.x`: `packages/payload/src/bin/loadEnv.ts` default-imported `@next/env`, which breaks on next@16 (named exports, no `default`) but also cannot be fixed with a bare namespace import on this repo's next@15 (pure CJS — everything under `default`; `TypeError: loadEnvConfig is not a function`). Fix = namespace import plus the repo's existing `'default' in X` unwrap, with two mocked module-shape tests. Fork `stussysenik/payload`, branch `fix/loadenv-next-env-namespace-import` off `upstream/3.x` `163db4bbfc`, signed commit `a3280c0e3a` (`%G?` = G). RED 1 fail / 1 pass → GREEN 2/2; `bin/index.spec.ts` 3/3; full `pnpm test:unit` 2603 pass / 4 skip / 0 fail (`PAYLOAD_DATABASE=sqlite`); `pnpm build:payload` clean; prettier clean, eslint 0 errors; CLI probe prints `SCRIPT_STARTED`. Stale dist briefly masked the fix — rebuilt before the real-path probe. Intermediate `create-project.spec.ts` 5s timeouts; file green in isolation, final full run clean. Claim rechecked open/unclaimed. PR #19699 open, un-merged. Record: `issues/payload/payload-16683.md`.
 
 - payload #19690 published 2026-11-18 as PR #19695 against `upstream/3.x`: fork `stussysenik/payload`, branch `fix/doc-controls-narrow-viewport`, one commit `a11107d6bf` (2 files, CSS wrap of `.doc-controls__meta` + one Playwright regression test). Fresh full a11y after dev-server restart: 55 pass / 13 skip / 0 fail; regression test passed; stylelint, prettier clean, eslint 0 errors / 33 existing warnings. PR body follows payload's `### What? / ### Why? / ### How?` convention from merged PRs #19456 / #19582, plus verification notes and `Fixes #19690`. PR is open, un-merged. Shortlist at `docs/payload-first-pr.md`.
@@ -367,3 +387,8 @@
 - 2026-11-18 — payload #16683: write two-shape RED regression test (named-only fails, CJS default passes). [x]
 - 2026-11-18 — payload #16683: namespace import + `'default' in` unwrap, GREEN, full gates on exact tree, recheck claim. [x] — signed `a3280c0e3a`.
 - 2026-11-18 — payload #16683: commit signed, push and open PR with What/Why/How + `Fixes #16683`. [x] — PR #19699 open on `3.x`, owner directive to always publish.
+- 2026-11-18 — Owner: PR bodies follow the Paradev #9821 template — BEFORE/FIX/AFTER bullets, no trailing periods, before/after screenshots when visual; enforced in all repos. [x] — recorded in `tasks/lessons.md`.
+- 2026-11-18 — payload #18285: sweep candidate queue, rule out #16186/#15436 (already fixed upstream) and defer #14682 (REST 403 regression); select unclaimed, recent, testable bug. [x]
+- 2026-11-18 — payload #18285: cut branch off `upstream/3.x`; write two deterministic RED cases reproducing `Controller is already closed`. [x]
+- 2026-11-18 — payload #18285: `cancel()` + `cancelled` guard fix, GREEN 3/3, eslint order fix, full gates on exact tree, recheck claim. [x] — signed `b920cf10f6`.
+- 2026-11-18 — payload #18285: commit signed, push and open PR #19700 with the owner's new BEFORE/FIX/AFTER body template + `Fixes #18285`. [x] — PR #19700 open on `3.x`, MERGEABLE.

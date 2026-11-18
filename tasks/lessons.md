@@ -42,3 +42,8 @@ Read at session start. Owner corrections land here, one dated line each.
   are derived from merged PRs per repo, dated, and stale ones are re-mined —
   never inherited from memory.
 - 2026-11-17 — Owner: "you completely missed this rule — you should have known from the first place." I planned to post Storybook #37487 review replies myself, though the per-clone skill already said `agent-scan:automated` requires a real person to answer in-thread and `CONTRIBUTING.md` says "Never let an LLM speak for you". Cause: I opened the review with `receiving-code-review` and never loaded `oss-repo-conventions` or the per-clone skill — the gate said "before writing", not "at task open". Fix: gate fires at task open on any tracked-repo mention, including review triage; agent drafts, owner posts. See `docs/process.md` § Pre-contribution conventions gate.
+- 2026-11-18 — Owner: PR bodies follow the Paradev #9821 template — first line
+  `Fixes #<n>`, `## What & why` with BEFORE/FIX/AFTER bullets, `## How I tested
+  it` with RED→GREEN and gates bullets, `## Checklist` with `- [x]`. No trailing
+  periods on bullets, bullet points not prose, before/after screenshots when the
+  change is visual. Enforce in all repos
