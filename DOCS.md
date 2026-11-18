@@ -649,4 +649,5 @@
 - 2026-11-19 — penpot #13134: root-cause to `Tool.executeAndReport` returning plain `TextResponse` on `PluginTaskError`; add `ErrorResponse` type and RED test (14/1 fail). [x]
 - 2026-11-19 — penpot #13134: return `ErrorResponse` from the catch path, GREEN 15/15; full gates — server suite 130/0, fmt/build/types clean, commit validators 7/7. [x]
 - 2026-11-19 — penpot #13134: commit `0ed616d` and push to fork `issue-13134`, read back with `git ls-remote`, GitHub `verified: true`; PR body drafted in record. [x]
+- 2026-11-19 — penpot #13134: verify live `develop` lacks `ErrorResponse`, correct the mined note, add MCP CI/gate findings to `docs/penpot-conventions.md`, push `60dc1f1`. [x]
 - 2026-11-19 — penpot #13134: publish PR against `develop` + `gh.py link-issue` after maintainer milestones the issue and owner authorizes; no PR, comment or claim yet. [ ]
