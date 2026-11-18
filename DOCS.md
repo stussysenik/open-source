@@ -63,6 +63,15 @@
   RED repro, smallest fix, full gates, recheck claim live, then owner-gated
   push/PR. Conventions: `docs/opencode-conventions.md`.
 
+- Design-system target triage 2026-11-18: owner proposed carbon, radix and mui.
+  All three NO-GO on community merge latency via primary-source research by
+  three background agents; full evidence in
+  `docs/research/2026-11-18-{carbon,radix-primitives,mui-material-ui}-target-check.md`.
+  Shortlist figures for radix and mui corrected, carbon added to Rejected.
+  Fastest design-adjacent lane is `nexu-io/open-design` (2.4h median, 211
+  community merges in 30d, 72 GFI, conventions doc present, our PR #9490 open);
+  owner pick pending.
+
 - vercel/ai #23602 published 2026-11-18 as PR #25205 against `main`: Fikra
   OpenAI-compatible provider page under
   `content/providers/04-openai-compatible-providers/44-fikra.mdx` plus one index

@@ -18,8 +18,18 @@ excluding bots, dependency bumps, and org members. Measured 2026-11-16.
 - `immich-app/immich` — bans LLM-written PRs.
 - `PostHog/posthog` — fork PRs cannot merge directly.
 - `mistralai/mistral-vibe` — no community PRs.
-- `shadcn-ui/ui` 1477h, `radix-ui/primitives` 828h, `nuxt/nuxt` 472h,
-  `mui/material-ui` 139h — too slow to be worth the ramp.
+- `shadcn-ui/ui` 1477h, `nuxt/nuxt` 472h — too slow to be worth the ramp.
+- `radix-ui/primitives` — 0 community merges in 30d to 2026-11-18, last `main`
+  commit 2026-10-14, 156 open PRs; ~1194h median over 60–90d. The old 828h
+  figure is not reproducible from primary data. Evidence:
+  `docs/research/2026-11-18-radix-primitives-target-check.md`.
+- `mui/material-ui` — 168.7h median in 30d to 2026-11-18 (189.8h substantive),
+  15% of substantive PRs under 24h, 21 CI checks, stale bot, 0 open
+  `good first issue`. The old 139h figure is superseded. Evidence:
+  `docs/research/2026-11-18-mui-material-ui-target-check.md`.
+- `carbon-design-system/carbon` — 130.8h median in 30d to 2026-11-18, 17%
+  under 24h; DCO plus 2 developer and 1 design approval on visual changes.
+  Evidence: `docs/research/2026-11-18-carbon-target-check.md`.
 - `facebookresearch` (org) — 104 stale `good first issue` issues, newest
   2025-07; faiss 1 and xformers 0 community merges in 30d; Meta CLA required.
   Evidence: `docs/research/2026-11-18-facebookresearch-org-check.md`.
