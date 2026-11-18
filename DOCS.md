@@ -2,6 +2,18 @@
 
 ## Active
 
+- vercel/ai #25169 published 2026-11-18 as PR #25202 against `main`:
+  `@ai-sdk/revai` transcription polling budget is now configurable via
+  `pollTimeoutMs` (per-call `providerOptions.revai` → provider setting →
+  catalog default 60000 ms), validated as a positive integer, kept off the
+  Rev.ai wire, and named in the timeout error. Fork `stussysenik/ai`, branch
+  `fix/revai-poll-timeout`, signed commit `095316ae0c` (`%G?` = G, GitHub
+  `verified: true`). RED→GREEN tests, 18/18 node + edge, package type-check /
+  build / check / konsistent / validate:docs green; standalone fetch-mocked
+  repro shows `timed out after 200 ms`. PR open, MERGEABLE, un-merged; live
+  Rev.ai E2E blocked (no credentials), two Vercel previews need fork
+  authorization. Record: `issues/vercel-ai/vercel-ai-25169.md`.
+
 - ant-design #59630 published 2026-11-18 as PR #59906, base retargeted 2026-11-18
   from `master` to `feature` at maintainer request: Select
   no longer defaults to `autocomplete="new-password"` — a one-line
