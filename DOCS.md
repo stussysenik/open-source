@@ -2,6 +2,18 @@
 
 ## Active
 
+- vercel/ai #25006 published 2026-11-18 as PR #25204 against `main`: TokenWatt
+  OpenAI-compatible provider page under
+  `content/providers/04-openai-compatible-providers/70-tokenwatt.mdx` plus one
+  index link, mirroring merged #24167. All setup facts came from the issue's
+  author (TokenWatt); docs-only, no changeset. Fork `stussysenik/ai`, branch
+  `docs/tokenwatt-provider`, signed commit `f94312c9` (`%G?` = G, GitHub
+  `verified: true`). Links HTTP 200, model in public catalog, `validate:docs`
+  563 files, `verify:model-capabilities-docs`, `konsistent:check` 3681 files,
+  ultracite clean, 25 TS blocks parsed, `git diff --check` clean. PR open,
+  MERGEABLE, un-merged; two Vercel previews need fork authorization. Record:
+  `issues/vercel-ai/vercel-ai-25006.md`.
+
 - vercel/ai #25169 published 2026-11-18 as PR #25202 against `main`:
   `@ai-sdk/revai` transcription polling budget is now configurable via
   `pollTimeoutMs` (per-call `providerOptions.revai` → provider setting →
