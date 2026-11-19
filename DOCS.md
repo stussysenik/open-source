@@ -2,6 +2,12 @@
 
 ## Active
 
+- oxcaml #8111 — flambda2 switch-arm dedup fix complete and pushed to fork
+  `fix/flambda2-switch-dedup` @ `c5ab6dfc45` (read back). Harness RED→GREEN,
+  two fexpr-dump tests, full flambda2 suite 209 passed / 0 failed; formatting
+  clean under ocamlformat 0.29.0 and `80ch.sh` (full `@fmt` blocked by a
+  pre-existing `simd/dune` duplicate rule). PR not opened — owner's word
+  required. Record: `issues/oxcaml/8111.md`. [ ]
 - FOCUS 2026-11-19 — stay on penpot. The open-design #9536 exploration was a misread of "close more" and is withdrawn; no PR, comment or push touched that repo. penpot PR #13159 is open draft on `develop`; #13134 still `needs triage`, no milestone. [ ]
 - FOCUS 2026-11-19 — SUPERSEDES the langfuse-sole line: owner expanded to two
   tracks, langfuse + `pydantic/logfire`. langfuse #20456 stays open and blocked on
@@ -667,3 +673,8 @@
 - 2026-11-19 — langfuse: clone `langfuse-python`, mine conventions, RED repro for #20340; owner lane approval first. [ ]
 - 2026-11-19 — logfire: clone `pydantic/logfire`, mine conventions, RED repro for #2706; owner lane approval first. [ ]
 - 2026-11-19 — langfuse #20456: draft maintainer ping for owner to post; no self-ping. [ ]
+- 2026-11-19 — oxcaml #8111: verify root cause in `create_switch` + `apply_cont_expr.ml:compare`, guard idiom from `cfg_merge_blocks.ml:62-63`. [x]
+- 2026-11-19 — oxcaml #8111: normalise debuginfo on dedup key under `not gdwarf_may_alter_codegen`, keep original as value; rebuild/install. [x]
+- 2026-11-19 — oxcaml #8111: two fexpr-dump regression tests (default single raise; DWARF-flag two arms), harness RED→GREEN, full flambda2 suite 209/0. [x]
+- 2026-11-19 — oxcaml #8111: format clean (ocamlformat 0.29.0, `80ch.sh`), commit `c5ab6dfc45`, push to fork, read back; PR draft in record. [x]
+- 2026-11-19 — oxcaml #8111: owner authorization to open PR against `oxcaml/oxcaml:main` from `stussysenik:fix/flambda2-switch-dedup`. [ ]
