@@ -112,6 +112,7 @@ locations merge. Harness RED→GREEN, two fexpr-dump tests, full flambda2 suite
 | Issue | State (2026-11-19) | PR | Record |
 |---|---|---|---|
 | self-found: `auto_decorate_methods_with` unwraps staticmethods | PR #2141 OPEN, MERGEABLE, un-merged; head `stussysenik/langfuse-python`, no issue (repo blocks non-collaborator issue creation) | [#2141](https://github.com/langfuse/langfuse-python/pull/2141) | [langfuse/langfuse-python-staticmethod-auto-decorate.md](langfuse/langfuse-python-staticmethod-auto-decorate.md) |
+| self-found: `PromptCache.invalidate` evicts name-prefixed prompts | local commit `cc5d5f5` on `fix/prompt-cache-invalidate-prefix`, NOT pushed; no issue (repo blocks non-collaborator issue creation) | — | [langfuse/langfuse-python-prompt-cache-invalidate-prefix.md](langfuse/langfuse-python-prompt-cache-invalidate-prefix.md) |
 | [#20449](https://github.com/langfuse/langfuse/issues/20449) | PR open, MERGEABLE, un-merged; awaits maintainer click | [#20456](https://github.com/langfuse/langfuse/pull/20456) | [langfuse/langfuse-20449.md](langfuse/langfuse-20449.md) |
 
 ## pydantic/logfire
@@ -119,6 +120,7 @@ locations merge. Harness RED→GREEN, two fexpr-dump tests, full flambda2 suite
 | Issue | State (2026-11-19) | PR | Record |
 |---|---|---|---|
 | self-found: `truncate()` returns `length+1` | PR #2837 OPEN, MERGEABLE, un-merged; head `stussysenik/logfire` | [#2837](https://github.com/pydantic/logfire/pull/2837) | [logfire/logfire-db-statement-summary-max-length.md](logfire/logfire-db-statement-summary-max-length.md) |
+| self-found: `truncate_sequence` overflows for short limits | local commit `e856aa0` on `fix/truncate-sequence-short-limit`, NOT pushed; no issue filed | — | [logfire/logfire-truncate-sequence-short-limit.md](logfire/logfire-truncate-sequence-short-limit.md) |
 
 ## PR body drafts
 
