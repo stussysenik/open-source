@@ -2,6 +2,7 @@
 
 ## Active
 
+- open-design #9536 (DeepSeek API key reverts to old key ending `ac85` after restart) picked as next target 2026-11-19. Root cause verified: boot merge at `apps/web/src/App.tsx:2637` omits `preserveLocalProviderIds`, so `state/config.ts:1215` replaces the local full key with the daemon's masked snapshot and `App.tsx:2666` persists the loss. Parked: local branch `issue-9536` off upstream `0725880` carries a RED repro in `apps/web/tests/App.test.ts` importing the not-yet-written `mergeDaemonMediaProvidersOnBoot`; `pnpm install --frozen-lockfile` was interrupted. Resume: finish install, confirm RED, add the helper and wire the boot call site, GREEN, full gates, then PR. No PR or comment published.
 - FOCUS 2026-11-19 — Owner locked langfuse as the sole AI/ML focus until PR
   #20456 merges: post the maintainer ping, prep one bounded second langfuse bug,
   open no LangChain PR meanwhile. langchainjs/langgraphjs queues verified
@@ -657,3 +658,4 @@
 - 2026-11-19 — penpot #13134: owner authorized publishing; opened draft PR #13159 against `develop`, verified draft/base/head/mergeable and closing reference to #13134. [x]
 - 2026-11-19 — penpot #13134: `gh.py link-issue` denied (no `AddCloseIssueReferences` permission); `Closes #13134` in the body already created the closing reference. [x]
 - 2026-11-19 — penpot #13134: mark PR #13159 ready once a maintainer milestones the issue, then verify both milestone gates and MCP CI. [ ]
+- 2026-11-19 — open-design #9536: parked with RED repro on branch `issue-9536`; resume at dependency install, then boot-merge fix and full gates. [ ]
