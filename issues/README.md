@@ -99,12 +99,13 @@ PR body draft in the record; publishing waits on a maintainer milestone + owner 
 
 | Issue | State (2026-11-19) | PR | Record |
 |---|---|---|---|
-| [#8111](https://github.com/oxcaml/oxcaml/issues/8111) | open, maintainer-written, 1 comment, labels `flambda2` + `dwarf and debugging`; fix committed/pushed to fork `fix/flambda2-switch-dedup` @ `c5ab6dfc45`, PR not published | — | [oxcaml/8111.md](oxcaml/8111.md) |
+| [#8111](https://github.com/oxcaml/oxcaml/issues/8111) | open, maintainer-written, 1 comment, labels `flambda2` + `dwarf and debugging`; PR #8185 open on `main`, MERGEABLE, closes the issue | [#8185](https://github.com/oxcaml/oxcaml/pull/8185) | [oxcaml/8111.md](oxcaml/8111.md) |
 
 Fix: flambda2 `create_switch` normalises debuginfo on the dedup key when
 debugging does not take precedence, so identical raise arms from two source
 locations merge. Harness RED→GREEN, two fexpr-dump tests, full flambda2 suite
-209 passed / 0 failed. PR body draft in the record; publishing waits on owner yes.
+209 passed / 0 failed. PR opened after owner authorization; conventions in
+`docs/oxcaml-pr-conventions.md`.
 
 ## PR body drafts
 

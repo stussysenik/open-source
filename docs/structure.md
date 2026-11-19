@@ -45,7 +45,7 @@ open-source/
 | TypeGPU #3251 | `~/Desktop/typegpu` | `fix/array-type-mismatch` @ `f878d81` | PR #3389 open, source + built suites green, issue fully fixed |
 | payload #19690 | `~/Desktop/payload` | `fix/doc-controls-narrow-viewport` @ `a11107d6bf` | PR #19695 open on `3.x`, fork `stussysenik/payload` |
 | payload #19482 | `~/Desktop/payload` | `fix/storage-vercel-blob-server-entry` @ `4fb3e00d46` | PR #19696 open on `3.x`, fork `stussysenik/payload` |
-| oxcaml #8111 | `~/Desktop/oxcaml` | `fix/flambda2-switch-dedup` @ `c5ab6dfc45` | fork `stussysenik/oxcaml`, pushed/read back; PR not opened — owner's word required |
+| oxcaml #8111 | `~/Desktop/oxcaml` | `fix/flambda2-switch-dedup` @ `c5ab6dfc45` | PR [#8185](https://github.com/oxcaml/oxcaml/pull/8185) open on `main`, fork `stussysenik/oxcaml`, MERGEABLE |
 
 A fork is created only when the owner authorizes a PR. No worktree is open:
 there is one in-flight change per clone. Never edit one repo's source from
