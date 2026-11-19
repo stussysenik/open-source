@@ -122,10 +122,25 @@ Signed-off-by: stussysenik <35629779+stussysenik@users.noreply.github.com>
 AI-assisted-by: Hy4 flash Free
 ```
 
+## PR published (2026-11-19)
+
+Owner authorized publishing; chose the recommended draft path.
+
+- PR: https://github.com/penpot/penpot/pull/13159 — open, draft, base `develop`,
+  head `stussysenik:issue-13134` @ `0ed616d` (`verified: true`), MERGEABLE.
+- Body: `**Note:**` AI disclosure, `## What` / `## Why` / `## How`, measured
+  verification, `Closes #13134`, `AI-assisted-by: Hy4 flash Free`. The repo's
+  dominant 20/30 merged-PR body shape was used, not the unused template.
+- Link: `python3 scripts/gh.py link-issue 13134 13159` failed with
+  "stussysenik does not have the correct permissions to execute
+  `AddCloseIssueReferences`". GraphQL `closingIssuesReferences` on #13159
+  already returns #13134 from the body keyword, so the reference exists.
+- Checks on head `0ed616d`: only `triage` success — a draft skips MCP CI, both
+  milestone gates and `commit-checker.yml` by design. All gates were run locally
+  on this exact tree before publishing (130/0, fmt/build/types, 7/7).
+
 ## Next move
 
-1. Get owner authorization, with the fork stated: draft PR now (skips milestone gates),
-   or wait for a maintainer milestone and publish a normal PR.
-2. Confirm the target branch (`develop` default; `staging` was 15/30 of recent merges).
-3. Open the PR and run `python3 scripts/gh.py link-issue 13134 <PR>`.
-4. Verify CI gates; if normal, both milestone gates must be green.
+1. Wait for a maintainer to milestone #13134, then mark #13159 ready.
+2. After ready, verify both milestone gates and `Test MCP` CI on the PR.
+3. Do not self-merge: our token has `viewerPermission: READ` on penpot.

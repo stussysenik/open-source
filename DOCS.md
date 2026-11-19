@@ -2,19 +2,17 @@
 
 ## Active
 
-- penpot #13134 fixed and pushed, PR unpublished 2026-11-19: fork
-  `stussysenik/penpot` branch `issue-13134` @ `0ed616d` (off `develop`
-  `fd785b8`), GitHub `verified: true`. `ErrorResponse` marks explicit plugin
-  failures with `isError: true`; `Tool.executeAndReport` returns it instead of
-  a plain `TextResponse`. RED 14 pass / 1 fail → GREEN 15/15; full server suite
-  130 pass / 0 fail; fmt/build/types clean; penpot commit validators 7/7.
-  Blocked: issue has no milestone and is `needs triage`; our token cannot
-  milestone it, and penpot's two milestone gates fail a non-draft PR and its
-  linked issue. Drafts skip those gates — a draft PR is the path around the
-  blocker if the owner authorizes it. Target `develop` is the default, but
-  `staging` was 15/30 of recent community merges — confirm before opening.
-  Conventions rewritten and verified 2026-11-19: `docs/penpot-conventions.md`.
-  Record: `issues/penpot/penpot-13134.md`.
+- penpot #13134 published 2026-11-19 as draft PR #13159 against `develop`:
+  head `stussysenik:issue-13134` @ `0ed616d`, `verified: true`, MERGEABLE.
+  `ErrorResponse` marks explicit plugin failures with `isError: true`;
+  `Tool.executeAndReport` returns it instead of a plain `TextResponse`.
+  RED 14 pass / 1 fail → GREEN 15/15; full server suite 130 pass / 0 fail;
+  fmt/build/types clean; penpot commit validators 7/7. Draft skips the two
+  milestone gates, MCP CI and commit checker; issue has no milestone and our
+  token cannot set one. `Closes #13134` created the closing reference; the
+  explicit `scripts/gh.py link-issue` call was denied for lack of permission.
+  Mark ready once a maintainer milestones the issue.
+  Record: `issues/penpot/penpot-13134.md`; conventions: `docs/penpot-conventions.md`.
 - MERGE LOOP VERDICT 2026-11-18: no merge achieved. Live sweep of 39 open PRs
   across 14 target repos; every repo reports `viewerPermission: READ`, so no
   self-merge is possible and a merge requires a maintainer's click. All agent-
@@ -650,4 +648,6 @@
 - 2026-11-19 — penpot #13134: return `ErrorResponse` from the catch path, GREEN 15/15; full gates — server suite 130/0, fmt/build/types clean, commit validators 7/7. [x]
 - 2026-11-19 — penpot #13134: commit `0ed616d` and push to fork `issue-13134`, read back with `git ls-remote`, GitHub `verified: true`; PR body drafted in record. [x]
 - 2026-11-19 — penpot #13134: verify live `develop` lacks `ErrorResponse`, correct the mined note, add MCP CI/gate findings to `docs/penpot-conventions.md`, push `60dc1f1`. [x]
-- 2026-11-19 — penpot #13134: publish PR against `develop` + `gh.py link-issue` after maintainer milestones the issue and owner authorizes; no PR, comment or claim yet. [ ]
+- 2026-11-19 — penpot #13134: owner authorized publishing; opened draft PR #13159 against `develop`, verified draft/base/head/mergeable and closing reference to #13134. [x]
+- 2026-11-19 — penpot #13134: `gh.py link-issue` denied (no `AddCloseIssueReferences` permission); `Closes #13134` in the body already created the closing reference. [x]
+- 2026-11-19 — penpot #13134: mark PR #13159 ready once a maintainer milestones the issue, then verify both milestone gates and MCP CI. [ ]
