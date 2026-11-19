@@ -724,6 +724,7 @@
 - 2026-11-19 — oxcaml #8111: owner authorization to open PR against `oxcaml/oxcaml:main` from `stussysenik:fix/flambda2-switch-dedup`. [x]
 - 2026-11-19 — oxcaml #8111: mine 30 merged PRs / six review threads / CI workflows, write `docs/oxcaml-pr-conventions.md`; owner says "let's try"; open PR #8185 and read back OPEN, MERGEABLE, closes #8111, disclosure intact. [x]
 - 2026-11-19 — oxcaml #8111: await maintainer review on PR #8185; no in-thread posting. [ ]
+- 2026-11-19 — oxcaml #8111: full `make -s test` incomplete at 40m (1102 passed, disk 98% link error, `macos-lldb-arm64` attach); caveat PATCHed into PR #8185 body via REST and read back, boot-compiler green. [x]
 - 2026-11-19 — defradb + riscv-boom target checks complete: both NO-GO under stop-loss, keep current lanes. Evidence `targets/defradb.md`, `targets/riscv-boom.md`. [x]
 - 2026-11-19 — Two-track lane triage: audited both queues, disproved #20340/#1799/#2706/#1516 and the claimed #2549/#1737; both clones clean on `main`, no fork/PR/comment. [x] — `docs/research/2026-11-19-two-track-lane-triage.md`.
 - 2026-11-19 — Record the supersession in `JOURNAL.md`, `DOCS.md` and `tasks/plan.md`; commit and push to origin/main. [x]
