@@ -683,3 +683,4 @@
 - 2026-11-19 — oxcaml #8111: two fexpr-dump regression tests (default single raise; DWARF-flag two arms), harness RED→GREEN, full flambda2 suite 209/0. [x]
 - 2026-11-19 — oxcaml #8111: format clean (ocamlformat 0.29.0, `80ch.sh`), commit `c5ab6dfc45`, push to fork, read back; PR draft in record. [x]
 - 2026-11-19 — oxcaml #8111: owner authorization to open PR against `oxcaml/oxcaml:main` from `stussysenik:fix/flambda2-switch-dedup`. [ ]
+- 2026-11-19 — defradb + riscv-boom target checks complete: both NO-GO under stop-loss, keep current lanes. Evidence `targets/defradb.md`, `targets/riscv-boom.md`. [x]
