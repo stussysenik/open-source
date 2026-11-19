@@ -8,6 +8,13 @@ Task list target: `DOCS.md` `## Tasks` — AGENTS.md §14 names one ledger per p
 so this file holds the plan and the ledger holds the checkable items. No second task
 file.
 
+> **SUPERSEDED 2026-11-19 — lane triage closed this plan.** No unclaimed, locally
+> reproducible, in-scope bug lane remains in langfuse-python or logfire. #20340 is
+> fixed on main (PR #1974), #1799 is disproved by repro, #2706 is hosted-server-only,
+> #1516 is blocked in Pydantic, and #2549 → PR #2585 / #1737 → PR #2086 are claimed.
+> The lane picks and Phase 2/3 tasks below are historical only — do not execute them.
+> Verdict and fork: `docs/research/2026-11-19-two-track-lane-triage.md`.
+
 ## Context
 
 Two AI/ML observability tracks run in parallel. langfuse PR #20456 is open, green,
