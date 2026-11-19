@@ -1,6 +1,13 @@
 # langfuse/langfuse-python — `auto_decorate_methods_with` unwraps staticmethods
 
-Status: LOCAL ONLY as 2026-11-19. No issue filed, no fork, no PR, no push.
+Status: PUBLISHED 2026-11-19. PR
+https://github.com/langfuse/langfuse-python/pull/2141 (OPEN, not draft,
+MERGEABLE, un-merged), base `main`, head
+`stussysenik/langfuse-python:fix/staticmethod-auto-decorate`. GitHub reports
+`verified: true` on the pushed commit. Fork `stussysenik/langfuse-python` was
+created for this PR. No issue exists: the repo blocks issue creation for
+non-collaborators, so the PR carries the repro inline. Owner gave the publish
+yes 2026-11-19.
 Commit `441ee95` (`fix(utils): preserve staticmethod wrappers`) on branch
 `fix/staticmethod-auto-decorate` in clone `~/data-storage/langfuse-python`,
 author and committer `stussysenik <35629779+stussysenik@users.noreply.github.com>`.
@@ -115,7 +122,9 @@ then bound `self` into a zero-`self` method and the decorator swallowed the
 resulting `TypeError`. The `callable` guard now excludes `staticmethod` so the
 existing staticmethod branch re-wraps `__func__` and keeps the descriptor.
 
-Fixes #<issue number to be filled after owner files the issue>
+No issue: `langfuse/langfuse-python` restricts issue creation to
+collaborators (GraphQL `CreateIssue` permission error, REST POST 404). The bug
+and a runnable repro are reproduced in this PR body.
 
 ## Type of change
 
@@ -153,6 +162,7 @@ Targeted: 3 passed. Ruff: pass. Mypy: exit 0. Full unit suite: 1012 passed /
   Commits title, `Fixes #`, Bug fix box, self-review box, affirmative
   checklist, exact gate commands. No changeset (repo has none), no screenshots
   (no visual change).
-- `Fixes #` stays blank until the issue exists; owner files the issue first.
+- Issue filing attempted 2026-11-19 and blocked by the repo's collaborator-only
+  issue setting; PR carries the repro inline instead of a false `Fixes #`.
 - No fork exists; created only after owner yes. Commit is unsigned (no signing
   key on this machine), same as langfuse #20456.

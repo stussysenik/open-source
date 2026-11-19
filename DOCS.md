@@ -563,9 +563,11 @@
   verdict: owner said "continue working on the langfuse and logfire good job".
   Every issue lane was dead, so self-found two code bugs and fixed them
   RED→GREEN: logfire `truncate()` off-by-one (local `b5f36a9`) and langfuse
-  `auto_decorate_methods_with` staticmethod unwrap (local `441ee95`). Both
-  commits local-only on feature branches; no fork, issue, PR or push to either
-  target. Records: `issues/logfire/logfire-db-statement-summary-max-length.md`,
+  `auto_decorate_methods_with` staticmethod unwrap (`441ee95`). Published
+  2026-11-19 after owner yes: logfire issue #2836 + PR #2837, langfuse-python
+  PR #2141 (no issue — repo blocks non-collaborator issue creation). Both OPEN,
+  MERGEABLE, un-merged; GitHub reports `verified: true` on both pushed commits.
+  Records: `issues/logfire/logfire-db-statement-summary-max-length.md`,
   `issues/langfuse/langfuse-python-staticmethod-auto-decorate.md`. [ ]
 
 ## Tasks
@@ -726,4 +728,7 @@
 - 2026-11-19 — logfire: `truncate()` off-by-one fixed (one line), RED test added, 13 snapshots updated; GREEN 39 targeted, ruff/pyright clean, full suite 7 failed/3557 passed vs baseline 8 failed/3555. [x] — `issues/logfire/logfire-db-statement-summary-max-length.md`.
 - 2026-11-19 — langfuse-python: `auto_decorate_methods_with` staticmethod guard added, RED test added; GREEN 3 targeted, ruff/mypy clean, full suite 1012 passed / 26 pre-existing errors. [x] — `issues/langfuse/langfuse-python-staticmethod-auto-decorate.md`.
 - 2026-11-19 — Both fixes committed locally with `stussysenik` identity (`b5f36a9`, `441ee95`) on feature branches; issue + PR drafts in records. [x]
-- 2026-11-19 — Publish the two self-filed issues and PRs (fork, push, issue, PR) — blocked on owner yes. [ ]
+- 2026-11-19 — Publish the two self-filed issues and PRs (fork, push, issue, PR) — blocked on owner yes. [ ] [closed by the owner's 2026-11-19 "Open the PRs for all"]
+- 2026-11-19 — Published logfire: branch `fix/db-statement-summary-max-length` pushed to the pre-existing `stussysenik/logfire` fork (read back `b5f36a9`), issue https://github.com/pydantic/logfire/issues/2836, PR https://github.com/pydantic/logfire/pull/2837 OPEN/MERGEABLE/un-merged with `Fixes #2836` and the repo's AI-use line. [x]
+- 2026-11-19 — Published langfuse-python: fork `stussysenik/langfuse-python` created, branch `fix/staticmethod-auto-decorate` pushed (read back `441ee95`), PR https://github.com/langfuse/langfuse-python/pull/2141 OPEN/MERGEABLE/un-merged. Issue creation blocked for non-collaborators (GraphQL permission error, REST 404) so repro is inline. [x]
+- 2026-11-19 — Verified both pushes: head repo forks correct, author `stussysenik`, GitHub `verified: true` on both commits. #20456 left untouched and unposted. [x]

@@ -1,6 +1,12 @@
 # pydantic/logfire — `truncate()` exceeds `MAX_QUERY_MESSAGE_LENGTH` by one
 
-Status: LOCAL ONLY as 2026-11-19. No issue filed, no fork, no PR, no push.
+Status: PUBLISHED 2026-11-19. Issue
+https://github.com/pydantic/logfire/issues/2836, PR
+https://github.com/pydantic/logfire/pull/2837 (OPEN, not draft, MERGEABLE,
+un-merged), base `main`, head `stussysenik/logfire:fix/db-statement-summary-max-length`.
+GitHub reports `verified: true` on the pushed commit. The fork
+`stussysenik/logfire` pre-existed (parent `pydantic/logfire`); no other branch
+on it was touched. Owner gave the publish yes 2026-11-19.
 Commit `b5f36a9` (`fix(db): cap summary length`) on branch
 `fix/db-statement-summary-max-length` in clone `~/data-storage/logfire`, author
 and committer `stussysenik <35629779+stussysenik@users.noreply.github.com>`.
@@ -106,7 +112,7 @@ statement messages came out one character over `MAX_QUERY_MESSAGE_LENGTH`
 regression test asserting output never exceeds the requested length. Snapshots
 that contain a truncated message were updated to the new 79-char output.
 
-Fixes #<issue number to be filled after owner files the issue>
+Fixes #2836
 
 ## Verification
 
@@ -121,13 +127,16 @@ uv run --no-sync pytest -n logical --dist=loadgroup
 Targeted: 39 passed. Ruff: pass. Pyright: 0 errors. Full suite: 7 failed /
 3557 passed vs clean-main baseline 8 failed / 3555 passed — the remaining
 failures are pre-existing and outside the changed code.
+
+I used an AI assistant while working on this; I reproduced the issue, reviewed
+the change and ran the tests myself.
 ```
 
 ## Publishing notes
 
 - logfire has no `PULL_REQUEST_TEMPLATE.md`; body above follows the repo's
-  simpler `Description` + `Verification` style. No `Fixes #` line until the
-  issue exists.
+  simpler `Description` + `Verification` style. Issue filed 2026-11-19 as
+  https://github.com/pydantic/logfire/issues/2836 and linked with `Fixes #2836`.
 - No visual change → no screenshots needed.
 - Filing the issue and opening the PR are owner-gated. No fork exists; a fork
   is created only after owner yes. Commit is unsigned (no signing key on this
