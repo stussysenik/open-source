@@ -107,6 +107,19 @@ locations merge. Harness RED→GREEN, two fexpr-dump tests, full flambda2 suite
 209 passed / 0 failed. PR opened after owner authorization; conventions in
 `docs/oxcaml-pr-conventions.md`.
 
+## langfuse/langfuse-python and langfuse/langfuse
+
+| Issue | State (2026-11-19) | PR | Record |
+|---|---|---|---|
+| self-found: `auto_decorate_methods_with` unwraps staticmethods | local commit `441ee95`, branch `fix/staticmethod-auto-decorate`, no issue/fork/PR | — | [langfuse/langfuse-python-staticmethod-auto-decorate.md](langfuse/langfuse-python-staticmethod-auto-decorate.md) |
+| [#20449](https://github.com/langfuse/langfuse/issues/20449) | PR open, MERGEABLE, un-merged; awaits maintainer click | [#20456](https://github.com/langfuse/langfuse/pull/20456) | [langfuse/langfuse-20449.md](langfuse/langfuse-20449.md) |
+
+## pydantic/logfire
+
+| Issue | State (2026-11-19) | PR | Record |
+|---|---|---|---|
+| self-found: `truncate()` returns `length+1` | local commit `b5f36a9`, branch `fix/db-statement-summary-max-length`, no issue/fork/PR | — | [logfire/logfire-db-statement-summary-max-length.md](logfire/logfire-db-statement-summary-max-length.md) |
+
 ## PR body drafts
 
 | Issue | Draft | PR |

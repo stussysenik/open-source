@@ -558,6 +558,14 @@
   Full ranked shortlist and gate details:
   `docs/research/2026-11-17-opencode-high-mergeability.md`.
 - Tooling: stay on this OpenCode setup. No second agent runtime.
+- FOCUS 2026-11-19 — SUPERSEDES the iree pick and the two-track-lane-triage
+  verdict: owner said "continue working on the langfuse and logfire good job".
+  Every issue lane was dead, so self-found two code bugs and fixed them
+  RED→GREEN: logfire `truncate()` off-by-one (local `b5f36a9`) and langfuse
+  `auto_decorate_methods_with` staticmethod unwrap (local `441ee95`). Both
+  commits local-only on feature branches; no fork, issue, PR or push to either
+  target. Records: `issues/logfire/logfire-db-statement-summary-max-length.md`,
+  `issues/langfuse/langfuse-python-staticmethod-auto-decorate.md`. [ ]
 
 ## Tasks
 
@@ -712,4 +720,9 @@
 - 2026-11-19 — defradb + riscv-boom target checks complete: both NO-GO under stop-loss, keep current lanes. Evidence `targets/defradb.md`, `targets/riscv-boom.md`. [x]
 - 2026-11-19 — Two-track lane triage: audited both queues, disproved #20340/#1799/#2706/#1516 and the claimed #2549/#1737; both clones clean on `main`, no fork/PR/comment. [x] — `docs/research/2026-11-19-two-track-lane-triage.md`.
 - 2026-11-19 — Record the supersession in `JOURNAL.md`, `DOCS.md` and `tasks/plan.md`; commit and push to origin/main. [x]
-- 2026-11-19 — Owner picks the next route: arrow-rs Rust entry (recommended) or continued logfire feature-issue scan. [ ]
+- 2026-11-19 — Owner picks the next route: arrow-rs Rust entry (recommended) or continued logfire feature-issue scan. [ ] [superseded by the 2026-11-19 FOCUS to continue langfuse + logfire]
+- 2026-11-19 — langfuse + logfire: self-found two code bugs after every issue lane came back dead; both reproduced live RED before any edit. [x]
+- 2026-11-19 — logfire: `truncate()` off-by-one fixed (one line), RED test added, 13 snapshots updated; GREEN 39 targeted, ruff/pyright clean, full suite 7 failed/3557 passed vs baseline 8 failed/3555. [x] — `issues/logfire/logfire-db-statement-summary-max-length.md`.
+- 2026-11-19 — langfuse-python: `auto_decorate_methods_with` staticmethod guard added, RED test added; GREEN 3 targeted, ruff/mypy clean, full suite 1012 passed / 26 pre-existing errors. [x] — `issues/langfuse/langfuse-python-staticmethod-auto-decorate.md`.
+- 2026-11-19 — Both fixes committed locally with `stussysenik` identity (`b5f36a9`, `441ee95`) on feature branches; issue + PR drafts in records. [x]
+- 2026-11-19 — Publish the two self-filed issues and PRs (fork, push, issue, PR) — blocked on owner yes. [ ]
