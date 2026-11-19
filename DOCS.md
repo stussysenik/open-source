@@ -2,6 +2,12 @@
 
 ## Active
 
+- FOCUS 2026-11-19 — Owner locked langfuse as the sole AI/ML focus until PR
+  #20456 merges: post the maintainer ping, prep one bounded second langfuse bug,
+  open no LangChain PR meanwhile. langchainjs/langgraphjs queues verified
+  occupied 2026-11-18; `langchain-ai/deepagents` has unclaimed backlog bugs but
+  zero `good first issue` and all `priority:backlog`, so fallback only if #20456
+  stalls. Record: `issues/langfuse/langfuse-20449.md`.
 - penpot #13134 published 2026-11-19 as draft PR #13159 against `develop`:
   head `stussysenik:issue-13134` @ `0ed616d`, `verified: true`, MERGEABLE.
   `ErrorResponse` marks explicit plugin failures with `isError: true`;
