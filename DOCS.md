@@ -2,6 +2,7 @@
 
 ## Active
 
+- penpot #12494 reviewed 2026-11-19 (COMMENTED, no code): configurable MCP heartbeat threshold, four findings — manual CHANGES.md edit violates CONTRIBUTING.md, knob ignores #11885's `frozen`-branch failure, closing already-fixed #10323 wrong, high override reintroduces the hang; plus parseInt/judgement calls. Verified against source. Record: `issues/penpot/penpot-12494.md`. [ ]
 - penpot #12492 reviewed 2026-11-19 (COMMENTED, no code): opt-in MCP JSON replies + bounded shutdown for issue #12497, six findings — shutdown ordering drops the unknown-outcome reply, shutdown test swallows fetch failure, default-path shutdown change needs confirming, two style nits, undocumented `PENPOT_MCP_JSON_RESPONSE` flag; plus private-state/duplication judgement calls. Diff-only review; no SDK node_modules locally. Record: `issues/penpot/penpot-12492.md`. [ ]
 - FOCUS 2026-11-19 — SUPERSEDES the two-track langfuse + logfire lane pair below.
   Triage found no unclaimed, locally reproducible, in-scope bug in either repo:
