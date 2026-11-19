@@ -1125,3 +1125,4 @@ marking the old one superseded.
 - 2026-11-19 — Owner: "for logfire repos we shouldn't open our issues." Recorded in tasks/lessons.md: no self-filed issues in pydantic/logfire, and PR authorization never includes filing an issue.
 - 2026-11-19 — Git `git commit -- <paths>` lesson recorded in `tasks/lessons.md`: path-limited commit takes the working-tree file, not the staged index.
 - 2026-11-19 — Added "no self-filed issues" to `docs/logfire-contributions.md` with the #2836/#2837 evidence; Ready gate now names a maintainer-owned issue. Record: `issues/logfire/logfire-db-statement-summary-max-length.md`.
+- 2026-11-19 — Owner asked to remove oxcaml to free disk. Verified the 12G clone `/Users/senik/Desktop/oxcaml/` was clean, branch `fix/flambda2-switch-dedup` pushed on the fork and PR `oxcaml/oxcaml#8185` still OPEN upstream, then deleted it and confirmed 13 GiB free. Lane paused, nothing lost; re-clone to resume. Record: `issues/oxcaml/8111.md`.

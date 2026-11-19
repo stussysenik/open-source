@@ -2,6 +2,7 @@
 
 ## Active
 
+- oxcaml lane PAUSED 2026-11-19 — removed the local 12G clone `/Users/senik/Desktop/oxcaml/` to free disk. PR `oxcaml/oxcaml#8185` stays OPEN/MERGEABLE and branch `fix/flambda2-switch-dedup` is pushed on the fork; nothing lost, re-clone to resume. Record: `issues/oxcaml/8111.md`. [ ]
 - Self-found logfire SQL-escape CTE fix local 2026-11-19 — branch `fix/sql-escape-cte-count` off `origin/main` (`9aa221b0`); `db_statement_summary.py:outside_parentheses` now consumes backslash-escaped characters inside single-quoted SQL literals, so later CTEs are counted. RED 1 → GREEN 30, ruff/pyright clean. Local commit, publish held on owner yes. Record: `issues/logfire/logfire-sql-escape-cte.md`. [ ]
 - Two self-found SDK bugs fixed locally, publish pending owner yes 2026-11-19 — logfire `truncate_sequence` small-limit guard (`e856aa0`, RED 8/GREEN 8) and langfuse-python `PromptCache.invalidate` prefix scope (`cc5d5f5`, RED 2/GREEN 2). Both verified with full-suite controls (no new failures), gates clean, commits as `stussysenik`. Body drafts and repros in the records; no fork push, PR, issue or reviewer reply. Records: `issues/logfire/logfire-truncate-sequence-short-limit.md`, `issues/langfuse/langfuse-python-prompt-cache-invalidate-prefix.md`. [ ]
 - GOAL 2026-11-19 — "let's get more PRs done": two IREE PRs published this session (#25311 code, #25312 docs), both OPEN under review. Continue only with concrete, unclaimed, locally verifiable work; no goal tools in OpenCode, so the objective lives here. [ ]
