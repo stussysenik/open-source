@@ -12,6 +12,14 @@
   blocked on a maintainer click (ping drafted, owner posts). Owner pick: `apache/arrow-rs`
   Rust entry (74.5h median, 9 help wanted, ICLA) or keep scanning logfire's 98
   feature issues. Record: `docs/research/2026-11-19-two-track-lane-triage.md`. [ ]
+- FOCUS 2026-11-19 — defradb + riscv-boom assessed and rejected: both NO-GO under
+  stop-loss (`targets/defradb.md`, `targets/riscv-boom.md`). Owner then directed
+  continue on langfuse + logfire. Re-read of `docs/research/2026-11-19-two-track-lane-triage.md`
+  shows both lanes were closed earlier today: #20340 fixed on main, #1799
+  disproved by repro, #2706 hosted-server-only, #1516 upstream-blocked in
+  Pydantic, #2549/#1737 PR-claimed. No agent-doable lane remains; owner pick
+  stands (arrow-rs entry or deeper logfire feature scan). No clone, PR, comment
+  or push to either target. [ ]
 - penpot #12926 reviewed 2026-11-19 (COMMENTED, no code): read-only MCP
   `get_document` first milestone for issue #12760, eight findings — auditability,
   discovery concurrency signal, SSO fail-closed product call, unused `deleted_at`,

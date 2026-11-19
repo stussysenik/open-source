@@ -57,3 +57,19 @@ Fork: switch to a Rust entry with a real outsider lane — `apache/arrow-rs`
 (74.5 h median, 33.8% <24 h, 9 `help wanted`, AI disclosure allowed, ICLA),
 per `docs/research/2026-11-19-olap-peer-repos.md`. Alternative: keep scanning
 logfire's 98 feature issues for one with maintainer consensus.
+
+## 2026-11-19 addendum — logfire labeled entry points
+
+The "keep scanning" alternative is closed too. `gh issue list --repo
+pydantic/logfire --state open --label "good first issue"` returns exactly four
+items, and all four are claimed by open PRs:
+
+- #1059 urllib3 instrumentation → PR #2449 OPEN (earlier #1744 and #2037 both
+  closed unmerged)
+- #972 Celery client-side tracing docs → PR #1464 OPEN (#1463 closed)
+- #939 asyncio instrumentation docs → PR #1745 OPEN
+- #923 Django Ninja traceback → PR #1746 OPEN
+
+`help wanted` returns zero items in logfire; `good first issue` returns zero in
+langfuse. No unclaimed labeled entry point remains in either track. Verdict
+unchanged: no agent-doable lane.
