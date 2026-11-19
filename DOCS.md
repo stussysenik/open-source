@@ -2,6 +2,7 @@
 
 ## Active
 
+- penpot #12492 reviewed 2026-11-19 (COMMENTED, no code): opt-in MCP JSON replies + bounded shutdown for issue #12497, six findings — shutdown ordering drops the unknown-outcome reply, shutdown test swallows fetch failure, default-path shutdown change needs confirming, two style nits, undocumented `PENPOT_MCP_JSON_RESPONSE` flag; plus private-state/duplication judgement calls. Diff-only review; no SDK node_modules locally. Record: `issues/penpot/penpot-12492.md`. [ ]
 - FOCUS 2026-11-19 — SUPERSEDES the two-track langfuse + logfire lane pair below.
   Triage found no unclaimed, locally reproducible, in-scope bug in either repo:
   #20340 fixed on main (PR #1974), #1799 disproved by repro, #2706 hosted-only,
@@ -15,12 +16,14 @@
   discovery concurrency signal, SSO fail-closed product call, unused `deleted_at`,
   collapsed error messages, triplicated query type, global 409 mapping, comment nit.
   Diff-only review; no Clojure toolchain locally. Record: `issues/penpot/penpot-12926.md`. [ ]
-- oxcaml #8111 — flambda2 switch-arm dedup fix complete and pushed to fork
-  `fix/flambda2-switch-dedup` @ `c5ab6dfc45` (read back). Harness RED→GREEN,
+- oxcaml #8111 — PR #8185 open on `oxcaml/oxcaml:main` from
+  `stussysenik:fix/flambda2-switch-dedup` @ `c5ab6dfc45` after owner
+  authorization; read back OPEN, MERGEABLE, closes #8111. Harness RED→GREEN,
   two fexpr-dump tests, full flambda2 suite 209 passed / 0 failed; formatting
   clean under ocamlformat 0.29.0 and `80ch.sh` (full `@fmt` blocked by a
-  pre-existing `simd/dune` duplicate rule). PR not opened — owner's word
-  required. Record: `issues/oxcaml/8111.md`. [ ]
+  pre-existing `simd/dune` duplicate rule). Next: maintainer review; no
+  in-thread posting. Records: `issues/oxcaml/8111.md`,
+  `docs/oxcaml-pr-conventions.md`. [ ]
 - FOCUS 2026-11-19 — stay on penpot. The open-design #9536 exploration was a misread of "close more" and is withdrawn; no PR, comment or push touched that repo. penpot PR #13159 is open draft on `develop`; #13134 still `needs triage`, no milestone. [ ]
 - FOCUS 2026-11-19 — SUPERSEDES the langfuse-sole line: owner expanded to two
   tracks, langfuse + `pydantic/logfire`. langfuse #20456 stays open and blocked on
@@ -690,7 +693,9 @@
 - 2026-11-19 — oxcaml #8111: normalise debuginfo on dedup key under `not gdwarf_may_alter_codegen`, keep original as value; rebuild/install. [x]
 - 2026-11-19 — oxcaml #8111: two fexpr-dump regression tests (default single raise; DWARF-flag two arms), harness RED→GREEN, full flambda2 suite 209/0. [x]
 - 2026-11-19 — oxcaml #8111: format clean (ocamlformat 0.29.0, `80ch.sh`), commit `c5ab6dfc45`, push to fork, read back; PR draft in record. [x]
-- 2026-11-19 — oxcaml #8111: owner authorization to open PR against `oxcaml/oxcaml:main` from `stussysenik:fix/flambda2-switch-dedup`. [ ]
+- 2026-11-19 — oxcaml #8111: owner authorization to open PR against `oxcaml/oxcaml:main` from `stussysenik:fix/flambda2-switch-dedup`. [x]
+- 2026-11-19 — oxcaml #8111: mine 30 merged PRs / six review threads / CI workflows, write `docs/oxcaml-pr-conventions.md`; owner says "let's try"; open PR #8185 and read back OPEN, MERGEABLE, closes #8111, disclosure intact. [x]
+- 2026-11-19 — oxcaml #8111: await maintainer review on PR #8185; no in-thread posting. [ ]
 - 2026-11-19 — defradb + riscv-boom target checks complete: both NO-GO under stop-loss, keep current lanes. Evidence `targets/defradb.md`, `targets/riscv-boom.md`. [x]
 - 2026-11-19 — Two-track lane triage: audited both queues, disproved #20340/#1799/#2706/#1516 and the claimed #2549/#1737; both clones clean on `main`, no fork/PR/comment. [x] — `docs/research/2026-11-19-two-track-lane-triage.md`.
 - 2026-11-19 — Record the supersession in `JOURNAL.md`, `DOCS.md` and `tasks/plan.md`; commit and push to origin/main. [x]
