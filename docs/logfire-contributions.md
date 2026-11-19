@@ -74,11 +74,20 @@ PRs (#2785, #2767, #2703, #2777, #2786, #2757, #2691, #2818):
 - Respond in-thread same day with what changed and the SHA. Pushback with a
   concrete constraint is accepted (#2691 "This fallback isn't new...").
 
+## Issues
+
+- Do not self-file issues in `pydantic/logfire`. Work from an existing
+  maintainer-owned issue, or carry a self-found repro inline in the PR body.
+- Owner yes for a PR never includes filing an issue.
+- Evidence 2026-11-19: self-found issue #2836 was closed "completed" with zero
+  human comments 3 seconds before PR #2837 was closed unmerged; PRs tied to
+  maintainer-owned issues (#2835/#2838) stayed open.
+
 ## Definition of ready / done for this repo
 
-Ready: issue open, zero cross-referenced open PRs (timeline check), one concern,
-files counted before coding, RED repro encoded as a test, no design decision
-left open in the issue.
+Ready: existing maintainer-owned issue open, zero cross-referenced open PRs
+(timeline check), one concern, files counted before coding, RED repro encoded
+as a test, no design decision left open in the issue.
 
 Done: targeted RED observed, GREEN observed, `make lint` + `make typecheck` +
 `make test` green, rebased on `origin/main`, PR opened with the body shape
