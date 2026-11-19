@@ -2,6 +2,11 @@
 
 ## Active
 
+- penpot #12926 reviewed 2026-11-19 (COMMENTED, no code): read-only MCP
+  `get_document` first milestone for issue #12760, eight findings — auditability,
+  discovery concurrency signal, SSO fail-closed product call, unused `deleted_at`,
+  collapsed error messages, triplicated query type, global 409 mapping, comment nit.
+  Diff-only review; no Clojure toolchain locally. Record: `issues/penpot/penpot-12926.md`. [ ]
 - oxcaml #8111 — flambda2 switch-arm dedup fix complete and pushed to fork
   `fix/flambda2-switch-dedup` @ `c5ab6dfc45` (read back). Harness RED→GREEN,
   two fexpr-dump tests, full flambda2 suite 209 passed / 0 failed; formatting
