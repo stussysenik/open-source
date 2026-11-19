@@ -3,12 +3,14 @@
 ## Active
 
 - FOCUS 2026-11-19 — stay on penpot. The open-design #9536 exploration was a misread of "close more" and is withdrawn; no PR, comment or push touched that repo. penpot PR #13159 is open draft on `develop`; #13134 still `needs triage`, no milestone. [ ]
-- FOCUS 2026-11-19 — Owner locked langfuse as the sole AI/ML focus until PR
-  #20456 merges: post the maintainer ping, prep one bounded second langfuse bug,
-  open no LangChain PR meanwhile. langchainjs/langgraphjs queues verified
-  occupied 2026-11-18; `langchain-ai/deepagents` has unclaimed backlog bugs but
-  zero `good first issue` and all `priority:backlog`, so fallback only if #20456
-  stalls. Record: `issues/langfuse/langfuse-20449.md`.
+- FOCUS 2026-11-19 — SUPERSEDES the langfuse-sole line: owner expanded to two
+  tracks, langfuse + `pydantic/logfire`. langfuse #20456 stays open and blocked on
+  a maintainer click (ping drafted, owner posts); second langfuse lane is
+  unclaimed #20340 `get_prompt(max_retries=0)` in `langfuse/langfuse-python`.
+  logfire lane is unclaimed #2706 (OAuth EU-region resource points at US host);
+  headline logfire bugs #2789/#2549/#2544/#2237/#2234 all have open PRs. Clone
+  and mine conventions for both repos before code; no PR, merge or ping without
+  owner yes. Plan: `tasks/plan.md`; record: `issues/langfuse/langfuse-20449.md`.
 - penpot #13134 published 2026-11-19 as draft PR #13159 against `develop`:
   head `stussysenik:issue-13134` @ `0ed616d`, `verified: true`, MERGEABLE.
   `ErrorResponse` marks explicit plugin failures with `isError: true`;
@@ -660,3 +662,8 @@
 - 2026-11-19 — penpot #13134: mark PR #13159 ready once a maintainer milestones the issue, then verify both milestone gates and MCP CI. [ ]
 - 2026-11-19 — open-design #9536: parked with RED repro on branch `issue-9536`; resume at dependency install, then boot-merge fix and full gates. [ ]
 - 2026-11-19 — open-design #9536 target withdrawn; owner corrected that the work is penpot. [x]
+- 2026-11-19 — Owner expanded AI/ML focus to two tracks, langfuse + logfire; close-none confirmed — no PR closed, none duplicated. [x]
+- 2026-11-19 — Two-track plan written to `tasks/plan.md`; live claim audit: langfuse #20340/#20462 unclaimed, #20346/#20371/#20251/#20249 have open PRs; logfire #2706/#2779/#2769/#2810 unclaimed, headline bugs all claimed. [x]
+- 2026-11-19 — langfuse: clone `langfuse-python`, mine conventions, RED repro for #20340; owner lane approval first. [ ]
+- 2026-11-19 — logfire: clone `pydantic/logfire`, mine conventions, RED repro for #2706; owner lane approval first. [ ]
+- 2026-11-19 — langfuse #20456: draft maintainer ping for owner to post; no self-ping. [ ]
