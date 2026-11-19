@@ -575,6 +575,15 @@
   MERGEABLE, un-merged; GitHub reports `verified: true` on both pushed commits.
   Records: `issues/logfire/logfire-db-statement-summary-max-length.md`,
   `issues/langfuse/langfuse-python-staticmethod-auto-decorate.md`. [ ]
+- FOCUS 2026-11-19 — SUPERSEDES the "publish pending owner yes" clause for
+  langfuse-python in the two-SDK-bugs line above. Owner chose "Publish the local
+  fix": branch `fix/prompt-cache-invalidate-prefix` (`cc5d5f5`) pushed to
+  `stussysenik/langfuse-python` and read back; PR `langfuse/langfuse-python#2142`
+  OPEN, MERGEABLE, un-merged, commit `verified: true`, CLA/evaluate/license
+  checks pass. Body follows the target template with the repro inline; no
+  `Fixes #` (repo blocks non-collaborator issue creation). Logfire fix
+  `e856aa0` stays local. Record:
+  `issues/langfuse/langfuse-python-prompt-cache-invalidate-prefix.md`. [ ]
 
 ## Tasks
 
@@ -741,3 +750,4 @@
 - 2026-11-19 — Verified both pushes: head repo forks correct, author `stussysenik`, GitHub `verified: true` on both commits. #20456 left untouched and unposted. [x]
 - 2026-11-19 — logfire truncate_sequence short-limit guard: RED 8/GREEN 8, local commit e856aa0, publish pending owner yes. [x]
 - 2026-11-19 — langfuse-python PromptCache.invalidate prefix scope: RED 2/GREEN 2, local commit cc5d5f5, publish pending owner yes. [x]
+- 2026-11-19 — Published langfuse-python PR #2142 after owner yes: branch `fix/prompt-cache-invalidate-prefix` (`cc5d5f5`) pushed to `stussysenik/langfuse-python` and read back; PR OPEN/MERGEABLE/un-merged, commit `verified: true`, CLA/evaluate/license checks pass. Body uses the target template with inline repro; no `Fixes #`. [x]

@@ -1,9 +1,15 @@
 # langfuse/langfuse-python — `PromptCache.invalidate` deletes prompts with name prefixes
 
-Status: LOCAL ONLY 2026-11-19. No issue filed, no fork branch pushed, no PR
-opened. Publishing is owner-gated: this turn produces the local fix, repro and
-body drafts only. Commit `cc5d5f5` (`fix(cache): scope exact invalidations`) on
-branch `fix/prompt-cache-invalidate-prefix` in clone
+Status: PUBLISHED 2026-11-19 — PR https://github.com/langfuse/langfuse-python/pull/2142
+OPEN, non-draft, MERGEABLE, un-merged (`merged: false`), checked after creation.
+Owner authorized publishing in this turn ("Publish the local fix"). Branch
+`fix/prompt-cache-invalidate-prefix` pushed to the existing fork
+`stussysenik/langfuse-python` and read back at `cc5d5f5`; head commit reports
+GitHub `verified: true` (`reason: valid`). Checks: CLA gate pass, `evaluate`
+pass, `license/cla` pass. `mergeStateStatus: BLOCKED` is the waiting-on-review
+branch protection, not a failing gate. No issue filed (repo blocks
+non-collaborator issue creation). Commit `cc5d5f5`
+(`fix(cache): scope exact invalidations`) in clone
 `~/data-storage/langfuse-python`, author and committer
 `stussysenik <35629779+stussysenik@users.noreply.github.com>`. Base `main` at
 `2cea520`. Self-found code bug: all candidate issue lanes were already fixed,
@@ -129,6 +135,8 @@ Focused: 2 passed. Ruff: pass. Mypy: exit 0. Full unit suite: 1027 passed /
   commands. No changeset (repo has none), no screenshots (no visual change).
 - No `Fixes #` line: repo blocks non-collaborator issue creation; repro is
   inline, matching PR #2141.
-- No fork push or PR until owner yes. The fork `stussysenik/langfuse-python`
-  already exists (created for PR #2141); only this new branch would be pushed.
-- Commit is unsigned (no signing key on this machine), same as PR #2141.
+- Published 2026-11-19 after owner yes: fork push, read-back at `cc5d5f5`, PR
+  #2142 opened with the drafted body verbatim; body re-read from the live PR.
+- Commit is unsigned (no signing key on this machine), same as PR #2141; GitHub
+  still reports `verified: true` because the noreply author identity is verified.
+- No reviewer reply, issue comment or merge action; each needs a fresh owner yes.
