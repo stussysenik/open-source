@@ -594,6 +594,8 @@
   `issues/langfuse/langfuse-python-prompt-cache-invalidate-prefix.md`. [ ]
 
 - TypeGPU PR #3389 branch synced 2026-11-20 — `fix/array-type-mismatch` refreshed from upstream main (`1c372942` → head `4bce8e4f`) via fork temp-ref merge; BEHIND cleared to BLOCKED/MERGEABLE, awaiting maintainer review, pullfrog CI pending. No review replies. Record: `issues/typegpu/typegpu-3251-pr.md`. [ ]
+- software-mansion unoccupied sweep 2026-11-20 — owner yes; three PRs published: RNGH #4703 → #4705 (`main`), starknet.py #1738 → #1756 (`development`), enriched-markdown #1208 → #1219 (`main`); all OPEN, base/head and tips read back, no review replies or body edits. #1216 dropped invalid (JNI stub removed 2026-10-22). Records: `issues/react-native-gesture-handler/react-native-gesture-handler-4703.md`, `issues/starknet.py/starknet.py-1738.md`, `issues/enriched-markdown/enriched-markdown-1208.md`. [x]
+
 ## Tasks
 
 - 2026-11-16 — Created repo and seeded docs. [x]
@@ -770,3 +772,7 @@
 - 2026-11-20 — #13160 COMMENT review drafted at /tmp, not posted; needs fresh owner yes (the prior yes was spent on #13193). [ ]
 - 2026-11-20 — Posted #13160 COMMENT review as `stussysenik`, verified `COMMENTED` on the reviews API at 02:20:32Z; supersedes the pending item above. Record: `issues/penpot/penpot-13160.md`. [x]
 - Two software-mansion PR fixes pushed 2026-11-20 — owner said "fix these", TypeGPU #3389 excluded. #1755 dependabot actions group (`53953f6`) and #658 full Gradle version catalog (`950ab1c`); both branch tips read back, PR heads match. No Gradle run (no Java), no PR body edits, no reviews. Records: `issues/starknet.py/starknet.py-1755.md`, `issues/starknet-jvm/starknet-jvm-658.md`. [x]
+- 2026-11-20 — RNGH #4703: one-line docs fix (`disallowInterruption: true`), commit `0448bab` on `docs/native-gesture-disallow-interruption`, PR #4705 open on `main`. [x]
+- 2026-11-20 — starknet.py #1738: codespell `Typos` workflow + regenerated lockfile + 3 typo fixes, commit `892bf089` on `ci/typo-checks`, PR #1756 open on `development`. [x]
+- 2026-11-20 — enriched-markdown #1208: reorder pending-style reset before emit in `toggleInlineStyle`, commit `aa9238c4` on `fix/android-inline-style-state`, PR #1219 open on `main`; no local Android toolchain, CI compiles. [x]
+- 2026-11-20 — enriched-markdown #1216 dropped invalid on current `main` (hand-written JNI codegen stub removed 2026-10-22 in `52481e5d`); no PR, no comment. [x]

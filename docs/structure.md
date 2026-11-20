@@ -46,6 +46,9 @@ open-source/
 | payload #19690 | `~/Desktop/payload` | `fix/doc-controls-narrow-viewport` @ `a11107d6bf` | PR #19695 open on `3.x`, fork `stussysenik/payload` |
 | payload #19482 | `~/Desktop/payload` | `fix/storage-vercel-blob-server-entry` @ `4fb3e00d46` | PR #19696 open on `3.x`, fork `stussysenik/payload` |
 | oxcaml #8111 | `~/Desktop/oxcaml` | `fix/flambda2-switch-dedup` @ `c5ab6dfc45` | PR [#8185](https://github.com/oxcaml/oxcaml/pull/8185) open on `main`, fork `stussysenik/oxcaml`, MERGEABLE |
+| RNGH #4703 | `~/Desktop/react-native-gesture-handler` | `docs/native-gesture-disallow-interruption` @ `0448babc` | PR [#4705](https://github.com/software-mansion/react-native-gesture-handler/pull/4705) open on `main`, fork `stussysenik/react-native-gesture-handler` |
+| starknet.py #1738 | `~/Desktop/starknet.py` | `ci/typo-checks` @ `892bf089` | PR [#1756](https://github.com/software-mansion/starknet.py/pull/1756) open on `development`, fork `stussysenik/starknet.py` |
+| enriched-markdown #1208 | `~/Desktop/enriched-markdown` | `fix/android-inline-style-state` @ `aa9238c4` | PR [#1219](https://github.com/software-mansion/enriched-markdown/pull/1219) open on `main`, fork `stussysenik/enriched-markdown` |
 
 A fork is created only when the owner authorizes a PR. No worktree is open:
 there is one in-flight change per clone. Never edit one repo's source from

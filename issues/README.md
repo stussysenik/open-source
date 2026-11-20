@@ -59,6 +59,17 @@ Related: [#2521](https://github.com/software-mansion/TypeGPU/issues/2521)
 [#3302](https://github.com/software-mansion/TypeGPU/pull/3302) (maintainer-closed),
 [#3323](https://github.com/software-mansion/TypeGPU/pull/3323) (author-closed).
 
+## software-mansion (unoccupied sweep, published 2026-11-20)
+
+| Issue | State (2026-11-20) | PR | Record |
+|---|---|---|---|
+| [#4703](https://github.com/software-mansion/react-native-gesture-handler/issues/4703) | open; docs fix | [#4705](https://github.com/software-mansion/react-native-gesture-handler/pull/4705) (ours; open on `main`, `0448babc`) | [react-native-gesture-handler/react-native-gesture-handler-4703.md](react-native-gesture-handler/react-native-gesture-handler-4703.md) |
+| [#1738](https://github.com/software-mansion/starknet.py/issues/1738) | open; maintainer-requested typo CI | [#1756](https://github.com/software-mansion/starknet.py/pull/1756) (ours; open on `development`, `892bf089`) | [starknet.py/starknet.py-1738.md](starknet.py/starknet.py-1738.md) |
+| [#1208](https://github.com/software-mansion/enriched-markdown/issues/1208) | open; Android state bug | [#1219](https://github.com/software-mansion/enriched-markdown/pull/1219) (ours; open on `main`, `aa9238c4`) | [enriched-markdown/enriched-markdown-1208.md](enriched-markdown/enriched-markdown-1208.md) |
+
+Selected from `docs/research/2026-11-20-software-mansion-unoccupied.md`. Dropped:
+[#1216](https://github.com/software-mansion/enriched-markdown/issues/1216) — invalid on current `main` (hand-written JNI stub removed 2026-10-22), no PR; evidence in the #1208 record. No review replies on any of the three PRs.
+
 ## nexu-io/open-design
 
 | Issue | State (2026-11-17) | PR | Record |
