@@ -2,13 +2,14 @@
 
 Upstream: https://github.com/penpot/penpot/pull/13160
 Target repo: penpot/penpot · Area: user-guide docs (`docs/user-guide/first-steps/shortcuts.njk`) · Action: review only
-Status: analysed diff-only 2026-11-20; COMMENT draft ready at `/private/var/folders/7c/76yhd2613nn5c9y_h7ksv5vm0000gn/T/opencode/pr13160-review.md`; NOT posted — held on fresh owner yes
+Status: COMMENT review posted 2026-11-20 after owner yes; verified on `GET /pulls/13160/reviews` at 02:20:32Z
 
 ## Links
 
 - PR: https://github.com/penpot/penpot/pull/13160 — open, non-draft, base `develop`, head
   `docs-shortcut-labels@a833d3199bdf99c21363e2c9af3081c26d17c38e`, +3/−3 in 1 file, 1 commit
 - Reviews at time of read: none (0 review comments, 1 coverage-bot issue comment)
+- Posted review body: `/private/var/folders/7c/76yhd2613nn5c9y_h7ksv5vm0000gn/T/opencode/pr13160-review.md`
 - Local diff: `/private/var/folders/7c/76yhd2613nn5c9y_h7ksv5vm0000gn/T/opencode/pr13160.diff` (29 lines)
 - PR body states AI-assisted (`claude-opus-5-5`) and cites #13068 as the source of the two leftovers
 
