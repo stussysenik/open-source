@@ -43,3 +43,13 @@ No replies, no edits to anyone else's PR, no follow-up reviews. An author iterat
 - Inline review comments by us: 0 on all 13 PRs — the flags were on review bodies
 - All 13 reviews were diff-only: no local build, no browser run
 - Response here means an author reply or a commit after our review timestamp; it is not proof the change was caused by our comment
+
+## Productivity
+
+Judged by observable effect on the target PR:
+
+- Productive (5): #13189, #11809, #11692, #12415, #12492 — author iterated on the finding or the review named a concrete defect
+- Spam-flagged (1): #13193 — still minimized `SPAM`; rewriting the body does not clear the flag
+- No observable effect (7): #13192, #13194, #13160, #10668, #12626, #12494, #12926 — no author reply, no commit after our review; rewritten for clarity only
+
+All 13 bodies were rewritten in place and read back byte-for-byte 13/13 via GraphQL `updatePullRequestReview` (REST has no review-edit route); all remain top-level COMMENT, zero inline, zero replies. Penpot is a no-review target: no further reviews, comments or replies on anyone else's PR there.
