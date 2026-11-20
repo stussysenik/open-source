@@ -764,3 +764,5 @@
 - 2026-11-20 — penpot #13193 diff-only review analysed; centering and light-theme contrast fixes both verified in source, no blocking findings. [x]
 - 2026-11-20 — owner said "continue closing new Penpot PR issues"; treated as post authorization for this turn. [x]
 - 2026-11-20 — Posted #13193 COMMENT review as `stussysenik`, verified `COMMENTED` on the reviews API at 02:10:28Z. Record: `issues/penpot/penpot-13193.md`. [x]
+- 2026-11-20 — penpot #13160 diff-only review analysed; three shortcuts-doc cell fixes all verified in source, no blocking findings. [x]
+- 2026-11-20 — #13160 COMMENT review drafted at /tmp, not posted; needs fresh owner yes (the prior yes was spent on #13193). [ ]
