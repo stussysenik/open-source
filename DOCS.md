@@ -3,6 +3,7 @@
 ## Active
 
 - DROP 2026-11-20 — TypeGPU #2821 closed elsewhere by owner; diagnosis-only handoff at `issues/typegpu/typegpu-2821.md`, no PR, no review reply.
+- penpot review-only batch 2026-11-20 — analysed #13189/#12166/#12658 diff-only, one record each plus draft bodies under `docs/reviews/2026-11-20-penpot-review-batch.md`; #13189 COMMENT review posted after owner yes and verified on the reviews API; #12166/#12658 left unposted (both already carry EvaMarco CHANGES_REQUESTED). No code, commit or push. Records: `issues/penpot/penpot-13189.md`, `penpot-12166.md`, `penpot-12658.md`. [x]
 
 - oxcaml lane PAUSED 2026-11-19 — removed the local 12G clone `/Users/senik/Desktop/oxcaml/` to free disk. PR `oxcaml/oxcaml#8185` stays OPEN/MERGEABLE and branch `fix/flambda2-switch-dedup` is pushed on the fork; nothing lost, re-clone to resume. Record: `issues/oxcaml/8111.md`. [ ]
 - Self-found logfire SQL-escape CTE fix local 2026-11-19 — branch `fix/sql-escape-cte-count` off `origin/main` (`9aa221b0`); `db_statement_summary.py:outside_parentheses` now consumes backslash-escaped characters inside single-quoted SQL literals, so later CTEs are counted. RED 1 → GREEN 30, ruff/pyright clean. Local commit, publish held on owner yes. Record: `issues/logfire/logfire-sql-escape-cte.md`. [ ]
@@ -757,3 +758,6 @@
 - 2026-11-19 — logfire truncate_sequence short-limit guard: RED 8/GREEN 8, local commit e856aa0, publish pending owner yes. [x]
 - 2026-11-19 — langfuse-python PromptCache.invalidate prefix scope: RED 2/GREEN 2, local commit cc5d5f5, publish pending owner yes. [x]
 - 2026-11-19 — Published langfuse-python PR #2142 after owner yes: branch `fix/prompt-cache-invalidate-prefix` (`cc5d5f5`) pushed to `stussysenik/langfuse-python` and read back; PR OPEN/MERGEABLE/un-merged, commit `verified: true`, CLA/evaluate/license checks pass. Body uses the target template with inline repro; no `Fixes #`. [x]
+- 2026-11-20 — penpot #13192/#13194 diff-only reviews on disk with draft bodies; both clean, zero-review; posting held on owner yes. Records: `issues/penpot/penpot-13192.md`, `penpot-13194.md`. [x]
+- 2026-11-20 — owner yes to post #13192 and #13194 COMMENT reviews, then verify both on the reviews API. [x]
+- 2026-11-20 — Posted #13192 and #13194 COMMENT reviews as `stussysenik`; both verified `COMMENTED` on the reviews API at 02:02:18Z and 02:02:19Z. No code, no commit, no push. Records: `issues/penpot/penpot-13192.md`, `penpot-13194.md`. [x]
