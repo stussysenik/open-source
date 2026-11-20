@@ -588,6 +588,7 @@
   `e856aa0` stays local. Record:
   `issues/langfuse/langfuse-python-prompt-cache-invalidate-prefix.md`. [ ]
 
+- TypeGPU PR #3389 branch synced 2026-11-20 — `fix/array-type-mismatch` refreshed from upstream main (`1c372942` → head `4bce8e4f`) via fork temp-ref merge; BEHIND cleared to BLOCKED/MERGEABLE, awaiting maintainer review, pullfrog CI pending. No review replies. Record: `issues/typegpu/typegpu-3251-pr.md`. [ ]
 ## Tasks
 
 - 2026-11-16 — Created repo and seeded docs. [x]
