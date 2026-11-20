@@ -769,3 +769,4 @@
 - 2026-11-20 — penpot #13160 diff-only review analysed; three shortcuts-doc cell fixes all verified in source, no blocking findings. [x]
 - 2026-11-20 — #13160 COMMENT review drafted at /tmp, not posted; needs fresh owner yes (the prior yes was spent on #13193). [ ]
 - 2026-11-20 — Posted #13160 COMMENT review as `stussysenik`, verified `COMMENTED` on the reviews API at 02:20:32Z; supersedes the pending item above. Record: `issues/penpot/penpot-13160.md`. [x]
+- Two software-mansion PR fixes pushed 2026-11-20 — owner said "fix these", TypeGPU #3389 excluded. #1755 dependabot actions group (`53953f6`) and #658 full Gradle version catalog (`950ab1c`); both branch tips read back, PR heads match. No Gradle run (no Java), no PR body edits, no reviews. Records: `issues/starknet.py/starknet.py-1755.md`, `issues/starknet-jvm/starknet-jvm-658.md`. [x]
