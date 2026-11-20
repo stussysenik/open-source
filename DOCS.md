@@ -2,6 +2,7 @@
 
 ## Active
 
+- Penpot review outcome matrix 2026-11-20 — all 13 unsolicited reviews assessed against author replies and post-review commits; 4 got an attributable response, 8 none, all 13 still open. Decision: leave untouched, no further engagement. Record: `docs/reviews/2026-11-20-penpot-review-decision-matrix.md`. [x]
 - Owner correction 2026-11-20 — Penpot is a no-review target: no reviews, comments or replies on others' PRs; work stays on our PRs. #13159 body cleaned, #13208/#13209 bodies already short. Unsolicited reviews are repo-dependent, never a default. Record: `tasks/lessons.md`. [x]
 - DROP 2026-11-20 — TypeGPU #2821 closed elsewhere by owner; diagnosis-only handoff at `issues/typegpu/typegpu-2821.md`, no PR, no review reply.
 - penpot review-only batch 2026-11-20 — analysed #13189/#12166/#12658 diff-only, one record each plus draft bodies under `docs/reviews/2026-11-20-penpot-review-batch.md`; #13189 COMMENT review posted after owner yes and verified on the reviews API; #12166/#12658 left unposted (both already carry EvaMarco CHANGES_REQUESTED). No code, commit or push. Records: `issues/penpot/penpot-13189.md`, `penpot-12166.md`, `penpot-12658.md`. [x]
