@@ -595,6 +595,7 @@
 
 - TypeGPU PR #3389 branch synced 2026-11-20 — `fix/array-type-mismatch` refreshed from upstream main (`1c372942` → head `4bce8e4f`) via fork temp-ref merge; BEHIND cleared to BLOCKED/MERGEABLE, awaiting maintainer review, pullfrog CI pending. No review replies. Record: `issues/typegpu/typegpu-3251-pr.md`. [ ]
 - software-mansion unoccupied sweep 2026-11-20 — owner yes; three PRs published: RNGH #4703 → #4705 (`main`), starknet.py #1738 → #1756 (`development`), enriched-markdown #1208 → #1219 (`main`); all OPEN, base/head and tips read back, no review replies or body edits. #1216 dropped invalid (JNI stub removed 2026-10-22). Records: `issues/react-native-gesture-handler/react-native-gesture-handler-4703.md`, `issues/starknet.py/starknet.py-1738.md`, `issues/enriched-markdown/enriched-markdown-1208.md`. [x]
+- enriched-markdown #1217 published 2026-11-22 as PR software-mansion/enriched-markdown#1221 (OPEN, base `main`, head `stussysenik:ci/swiftpm-app-build` @ `da8297d`): added `rn-ios-spm-build` CI job so the SwiftPM app from #1214 is compiled; one file, actionlint + YAML parse exit 0, macOS build unverified locally and disclosed in body, tip read back, no review replies. Record: `issues/enriched-markdown/enriched-markdown-1217.md`. [x]
 
 ## Tasks
 
@@ -780,3 +781,4 @@
 - 2026-11-22 — koota #324: root-caused to per-generation AND of `or` masks; fixed three query paths (`passesStaticMasks`, `passesStaticBitmasks`, `scanMaskPages`), GREEN 14/14; full gates exit 0 (test 515/515 + 28/69/57, typecheck, lint, test:build 641). [x]
 - 2026-11-22 — koota #324: record `issues/koota/koota-324.md` + `issues/README.md` row; local commit on `fix/or-across-generations`, not published. [x]
 - 2026-11-22 — koota #324: mined 30 merged community PRs (`docs/koota-pr-conventions.md`, `docs/research/2026-11-22-koota-merged-prs-raw.md`), pushed `e7a6c638` to `stussysenik/koota:fix/or-across-generations` (verified), opened PR #368 against `canary` on owner go; OPEN/MERGEABLE, title and body aligned to mined conventions and read back, no CI checks reported yet. [x]
+- 2026-11-22 — enriched-markdown #1217 SwiftPM CI build job: pushed `da8297d`, opened PR #1221 on `main`, read back OPEN with the template body, no review replies. [x]
