@@ -36,6 +36,11 @@ Native's CLI docs via Context7: `--yes` skips the dirty-pbxproj prompt.
 - No macOS runner locally, so the app build itself is unverified here.
   `.github/**` is in the filter, so this PR triggers the new job — its own CI
   is the real check. PR body states this; no checklist box falsely ticked.
+- 2026-11-22 — `gh pr checks` reports no checks. `gh run list --branch
+  ci/swiftpm-app-build --repo software-mansion/enriched-markdown` shows one
+  `completed/action_required` CI run (0s) — GitHub's outside-collaborator fork
+  gate, not executed. CI is not yet a verification signal; maintainer approval
+  of workflows is required. No green claim.
 - No `node_modules` locally. Global pre-commit hook's JS `lint` step and
   pre-push `bun test` step both fail on the uninstalled tree, not on the
   YAML diff. Used the hooks' own documented bypasses (`.skip-global-hooks`
