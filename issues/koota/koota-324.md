@@ -1,12 +1,15 @@
 # pmndrs/koota #324 — `Or(A, B)` behaves like `A, B` across bitmask generations
 
-Status: local fix, not published. 2026-11-22.
+Status: published 2026-11-22 as https://github.com/pmndrs/koota/pull/368
+(OPEN, MERGEABLE, base `canary`, no CI checks reported yet).
 Issue: https://github.com/pmndrs/koota/issues/324
 Repo: `pmndrs/koota`. Base: `canary` at
 `c2497776cbea4c35da9d094018be282ddd797cbf` (`main` is stale; `canary` is the
 active branch). Clone `~/Desktop/koota`, branch `fix/or-across-generations`,
-local commit pending. Identity `stussysenik <35629779+stussysenik@users.noreply.github.com>`.
-No fork, push, PR, issue comment or review reply — all publishing gated on owner yes.
+commit `e7a6c63837e20a4c9b4cc31db6a92016a8882e0a` pushed to
+`stussysenik/koota` and read back (GitHub `verified: true`). Identity
+`stussysenik <35629779+stussysenik@users.noreply.github.com>`.
+No issue comment or review reply posted.
 
 ## Issue
 
@@ -55,11 +58,12 @@ across groups, then require at least one.
 
 ## Conventions / publishing
 
-No `docs/koota-pr-conventions.md` yet — the target's PR history and review threads
-have not been mined. That mining is the first task once publishing is authorized
-(AGENTS.md upstream-PR gate; `docs/process.md` conventions gate). Base branch, title,
-labels and body shape follow the mined conventions, not guesses. The owner writes the
-PR message; no issue comment, self-filed issue or review reply.
+Mined 30 merged community PRs into `docs/koota-pr-conventions.md` and
+`docs/research/2026-11-22-koota-merged-prs-raw.md`. Conventions applied: base
+`canary` (#260's correct Or/Not fix only merged after retargeting as #265),
+title `🐛 core: fix Or across bitmask generations`, body `Fixes #324` plus the
+verbatim 40-trait repro, named sections and red/green counts. No PR template or
+CONTRIBUTING.md in the target. No issue comment, self-filed issue or review reply.
 
 ## Activity
 
@@ -67,3 +71,8 @@ PR message; no issue comment, self-filed issue or review reply.
   queries report entities that never had the trait). Cloned `canary`, set local
   identity, added RED repro, root-caused to per-generation AND of `or` masks.
   Fixed three query paths, GREEN 14/14, all gates exit 0. Local, unpushed.
+- 2026-11-22 — Owner go to publish. Pushed `e7a6c638` to fork branch
+  `fix/or-across-generations`, read back, GitHub `verified: true`; opened PR #368
+  against `canary`, verified OPEN/MERGEABLE and read title and body back after
+  aligning both to the mined conventions. `gh pr checks` reports no checks yet;
+  no upstream CI green claim. No issue comment or review reply.

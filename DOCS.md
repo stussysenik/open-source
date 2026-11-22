@@ -779,4 +779,4 @@
 - 2026-11-22 — koota #324: selected from a pmndrs survey over runner-up #362; cloned `canary` at `c2497776`, set local identity, RED repro `expected [ 1069 ] to include 1067` (exit 1). [x]
 - 2026-11-22 — koota #324: root-caused to per-generation AND of `or` masks; fixed three query paths (`passesStaticMasks`, `passesStaticBitmasks`, `scanMaskPages`), GREEN 14/14; full gates exit 0 (test 515/515 + 28/69/57, typecheck, lint, test:build 641). [x]
 - 2026-11-22 — koota #324: record `issues/koota/koota-324.md` + `issues/README.md` row; local commit on `fix/or-across-generations`, not published. [x]
-- 2026-11-22 — koota #324: mine PR conventions, fork, push, open PR — blocked on owner yes (owner writes PR message). [ ]
+- 2026-11-22 — koota #324: mined 30 merged community PRs (`docs/koota-pr-conventions.md`, `docs/research/2026-11-22-koota-merged-prs-raw.md`), pushed `e7a6c638` to `stussysenik/koota:fix/or-across-generations` (verified), opened PR #368 against `canary` on owner go; OPEN/MERGEABLE, title and body aligned to mined conventions and read back, no CI checks reported yet. [x]
