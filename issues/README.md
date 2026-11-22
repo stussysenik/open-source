@@ -59,6 +59,17 @@ Related: [#2521](https://github.com/software-mansion/TypeGPU/issues/2521)
 [#3302](https://github.com/software-mansion/TypeGPU/pull/3302) (maintainer-closed),
 [#3323](https://github.com/software-mansion/TypeGPU/pull/3323) (author-closed).
 
+## pmndrs/koota
+
+| Issue | State (2026-11-22) | PR | Record |
+|---|---|---|---|
+| [#324](https://github.com/pmndrs/koota/issues/324) | local fix on `canary`, branch `fix/or-across-generations`; not published (owner-gated) | — | [koota/koota-324.md](koota/koota-324.md) |
+
+Fix: `Or(A, B)` was ANDed across bitmask generations, degrading to `A, B` after
+~32 traits; three query paths now accumulate the Or hit across groups. RED→GREEN,
+full gates exit 0. Runner-up #362 not chosen. PR conventions not yet mined —
+first task on publishing authorization.
+
 ## software-mansion (unoccupied sweep, published 2026-11-20)
 
 | Issue | State (2026-11-20) | PR | Record |

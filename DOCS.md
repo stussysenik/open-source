@@ -776,3 +776,7 @@
 - 2026-11-20 — starknet.py #1738: codespell `Typos` workflow + regenerated lockfile + 3 typo fixes, commit `892bf089` on `ci/typo-checks`, PR #1756 open on `development`. [x]
 - 2026-11-20 — enriched-markdown #1208: reorder pending-style reset before emit in `toggleInlineStyle`, commit `aa9238c4` on `fix/android-inline-style-state`, PR #1219 open on `main`; no local Android toolchain, CI compiles. [x]
 - 2026-11-20 — enriched-markdown #1216 dropped invalid on current `main` (hand-written JNI codegen stub removed 2026-10-22 in `52481e5d`); no PR, no comment. [x]
+- 2026-11-22 — koota #324: selected from a pmndrs survey over runner-up #362; cloned `canary` at `c2497776`, set local identity, RED repro `expected [ 1069 ] to include 1067` (exit 1). [x]
+- 2026-11-22 — koota #324: root-caused to per-generation AND of `or` masks; fixed three query paths (`passesStaticMasks`, `passesStaticBitmasks`, `scanMaskPages`), GREEN 14/14; full gates exit 0 (test 515/515 + 28/69/57, typecheck, lint, test:build 641). [x]
+- 2026-11-22 — koota #324: record `issues/koota/koota-324.md` + `issues/README.md` row; local commit on `fix/or-across-generations`, not published. [x]
+- 2026-11-22 — koota #324: mine PR conventions, fork, push, open PR — blocked on owner yes (owner writes PR message). [ ]
