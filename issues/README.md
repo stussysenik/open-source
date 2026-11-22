@@ -145,6 +145,17 @@ locations merge. Harness RED→GREEN, two fexpr-dump tests, full flambda2 suite
 | self-found: `truncate()` returns `length+1` | PR #2837 OPEN, MERGEABLE, un-merged; head `stussysenik/logfire` | [#2837](https://github.com/pydantic/logfire/pull/2837) | [logfire/logfire-db-statement-summary-max-length.md](logfire/logfire-db-statement-summary-max-length.md) |
 | self-found: `truncate_sequence` overflows for short limits | local commit `e856aa0` on `fix/truncate-sequence-short-limit`, NOT pushed; no issue filed | — | [logfire/logfire-truncate-sequence-short-limit.md](logfire/logfire-truncate-sequence-short-limit.md) |
 
+## vuejs/core
+
+| Issue | State (2026-11-22) | PR | Record |
+|---|---|---|---|
+| [#16402](https://github.com/vuejs/core/issues/16402) | published 2026-11-22 as [PR #16405](https://github.com/vuejs/core/pull/16405) (OPEN, MERGEABLE, base `main`, head `b1ce11f6`) | [#16405](https://github.com/vuejs/core/pull/16405) | [vuejs-core/vuejs-core-16402.md](vuejs-core/vuejs-core-16402.md) |
+
+Fix: tokenizer closed dynamic directive arguments at the first `]`, truncating
+nested bracket expressions; a bracket-depth counter keeps the state until the
+matching close. RED→GREEN, full suite 4302 passed / 6 skipped, check/lint clean.
+Commit `b1ce11f6`, GitHub `verified: true`. No issue comment or review reply.
+
 ## PR body drafts
 
 | Issue | Draft | PR |
