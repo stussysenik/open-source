@@ -12,8 +12,9 @@ the same day); pre-move paths in `JOURNAL.md` are historical.
 
 | Issue | State (Paradev rows 2026-11-18) | PR | Record |
 |---|---|---|---|
-| [#6698](https://github.com/ParadevAI/Paradev/issues/6698) | issue open; PR #9887 OPEN, not draft, `BLOCKED`/`REVIEW_REQUIRED`, head `5dc64843`, no human review, maintainer edits on | [#9887](https://github.com/ParadevAI/Paradev/pull/9887) | [paradev/paradev-6698.md](paradev/paradev-6698.md) |
-| [#9288](https://github.com/ParadevAI/Paradev/issues/9288) | issue open; PR #9888 OPEN, not draft, `BLOCKED`/`REVIEW_REQUIRED`, head `3896a3a5`, no human review, maintainer edits on, complementary to #6698 | [#9888](https://github.com/ParadevAI/Paradev/pull/9888) | [paradev/paradev-9288.md](paradev/paradev-9288.md) |
+| [#6698](https://github.com/ParadevAI/Paradev/issues/6698) | issue open; PR #9887 still OPEN/unmerged (superseded by merged #10133 2026-11-22), no human review | [#9887](https://github.com/ParadevAI/Paradev/pull/9887) | [paradev/paradev-6698.md](paradev/paradev-6698.md) |
+| [#9288](https://github.com/ParadevAI/Paradev/issues/9288) | issue open; PR #9888 still OPEN/unmerged (superseded by merged #10133 2026-11-22), no human review, complementary to #6698 | [#9888](https://github.com/ParadevAI/Paradev/pull/9888) | [paradev/paradev-9288.md](paradev/paradev-9288.md) |
+| #6698 / #9288 | maintainer PR #10133 MERGED 2026-11-22 over #9887/#9888; credit by name, code not used | [#10133](https://github.com/ParadevAI/Paradev/pull/10133) | [paradev/paradev-10133.md](paradev/paradev-10133.md) |
 | [#8930](https://github.com/ParadevAI/Paradev/issues/8930) | open; claimed by sharmis-tp 2026-11-04, no PR yet | — | [paradev/paradev-8930.md](paradev/paradev-8930.md) |
 | [#9039](https://github.com/ParadevAI/Paradev/issues/9039) | open; open PR #9130 fixes it; #9052 removes the setting | [#9130](https://github.com/ParadevAI/Paradev/pull/9130) (not ours) | [paradev/paradev-9039.md](paradev/paradev-9039.md) |
 | [#9683](https://github.com/ParadevAI/Paradev/issues/9683) | open; open PR #9850 fixes it | [#9850](https://github.com/ParadevAI/Paradev/pull/9850) (not ours) | [paradev/paradev-9683.md](paradev/paradev-9683.md) |
@@ -21,7 +22,7 @@ the same day); pre-move paths in `JOURNAL.md` are historical.
 | [#4987](https://github.com/ParadevAI/Paradev/issues/4987) | open; blocked | [#9489](https://github.com/ParadevAI/Paradev/pull/9489) (not ours, fixes it) | [paradev/paradev-4987-blocked.md](paradev/paradev-4987-blocked.md) |
 | [#9669](https://github.com/ParadevAI/Paradev/issues/9669) | open, deferred | — | no record yet |
 
-Our published PRs: #6698 → [#9887](https://github.com/ParadevAI/Paradev/pull/9887), #9288 → [#9888](https://github.com/ParadevAI/Paradev/pull/9888), both 2026-11-17 and both still open/unmerged at 2026-11-18. #9271 → [#9821](https://github.com/ParadevAI/Paradev/pull/9821) was closed unmerged 2026-11-18. Still local: #8930 `fa620737e`. Duplicates, do not publish: `eca8284c0` (#9039) and `b47c70fbc` (#9683). PR body drafts live inside each record.
+Our published PRs: #6698 → [#9887](https://github.com/ParadevAI/Paradev/pull/9887), #9288 → [#9888](https://github.com/ParadevAI/Paradev/pull/9888), both 2026-11-17 and both still open/unmerged at 2026-11-22 — superseded by maintainer PR [#10133](https://github.com/ParadevAI/Paradev/pull/10133) merged 2026-11-22 (analysis: [paradev-10133.md](paradev/paradev-10133.md)). #9271 → [#9821](https://github.com/ParadevAI/Paradev/pull/9821) was closed unmerged 2026-11-18. Still local: #8930 `fa620737e`. Duplicates, do not publish: `eca8284c0` (#9039) and `b47c70fbc` (#9683). PR body drafts live inside each record.
 
 ## payloadcms/payload
 

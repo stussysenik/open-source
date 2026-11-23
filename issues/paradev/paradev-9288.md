@@ -140,3 +140,7 @@ parser state; older snapshots are sanitized without a reply.
   `3896a3a51d4516a26762aa6bd650cd283dbf3d18`, `BLOCKED`, `REVIEW_REQUIRED`;
   no human review, only CodeRabbit comments at 2026-11-17T14:59Z.
   Maintainer edits on, CLA pass. Awaiting human maintainer review.
+- 2026-11-22 — Superseded by maintainer PR #10133 (merged 2026-11-22, commit
+  `9dbcff8`): diagnosis credited by name, this PR's code not used. PR #9888
+  still OPEN/unmerged with no supersession note. Full analysis and fork:
+  [paradev-10133.md](paradev-10133.md).

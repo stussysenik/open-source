@@ -13,6 +13,7 @@
 - GOAL 2026-11-19 — "let's get more PRs done": two IREE PRs published this session (#25311 code, #25312 docs), both OPEN under review. Continue only with concrete, unclaimed, locally verifiable work; no goal tools in OpenCode, so the objective lives here. [ ]
 - penpot #13113 published 2026-11-20 as PR `penpot/penpot#13208` (OPEN/MERGEABLE/non-draft, base `develop`): `addToken` invalid-value error now reports the token value instead of the raw resolver map, matching the `:value` setter. RED→GREEN, one regression test, two DCO-signed commits, branch `issue-13113` at `4c8da9deca` pushed and read back. No review replies. Record: `issues/penpot/penpot-13113.md`. [ ]
 - penpot #13116 published 2026-11-20 as PR `penpot/penpot#13209` (OPEN/MERGEABLE/non-draft, base `develop`): `penpot.root.export()` now rejects the page root with a clear error instead of returning a 1x1 empty image (an outcome the issue accepts). RED→GREEN, one regression test, two DCO-signed commits, branch `issue-13116` at `d7810aa2bb` pushed and read back. No review replies. Record: `issues/penpot/penpot-13116.md`. [ ]
+- logfire three-lane directive 2026-11-19 — owner asked to PR unclaimed core lanes #674, #801, #2769 from one fork, one branch each. Published two: #2769 → PR `pydantic/logfire#2835` (branch `fix/skip-pending-span-2769` @ `db8e1695`) and #674 → PR `#2838` (branch `feat/set-attributes-674` @ `f02f584b`), both OPEN/MERGEABLE, tips read back. #801 held on a public-API decision: maintainer said "we need to work on this ... opt-in, since it's a lot of data" and signalled they own the design; recommended opt-in `capture_args`/`capture_return` flags in the record. Records: `issues/logfire/logfire-2769-pending-span-suppression.md`, `logfire-674-set-attributes.md`, `logfire-801-autotrace-capture.md`. [ ]
 - penpot #11809 reviewed 2026-11-19 (COMMENTED, no code): export selection with saved presets — core shortcut delivered, but body calls default shortcut and mixed-selection policy "proposed for maintainer discussion" while code ships both; mock-only single-server suffix test cannot verify the "suffix once" claim against exporter `assoc-file-name`; plus docstring, duplicated fallback and stale `.po` refs. Verified `:enabled true` is a transient UI flag, not a preset override. Diff-only review. Record: `issues/penpot/penpot-11809.md`. [ ]
 - IREE #15487 published 2026-11-19 as PR `iree-org/iree#25312` (OPEN, un-merged): documented CPU model/feature selection, `host` resolution and `#hal.executable.target` inspection via `--compile-to=input` in the CPU deployment guide. Docs only; markdownlint exit 0; no site build locally. Branch `docs/cpu-target-features` from `origin/main`, commit `dda20f8`, pushed and read back. Record: `issues/iree/iree-15487.md`. [ ]
 - penpot #11692 reviewed 2026-11-19 (COMMENTED, no code): preserve effective center stroke alignment — sound fix, verified `(get % :stroke-alignment :center)` in `bounds.cljc:135`, the flipped Taiga #7673 assertion on develop, `:inner` new-stroke default and all three `build-stroke-style-attrs` call sites; asked whether materializing `:center` into persisted data is intended and for one explicit-`:inner` color-path test. Diff-only review. Record: `issues/penpot/penpot-11692.md`. [ ]
@@ -39,6 +40,11 @@
   Pydantic, #2549/#1737 PR-claimed. No agent-doable lane remains; owner pick
   stands (arrow-rs entry or deeper logfire feature scan). No clone, PR, comment
   or push to either target. [ ]
+- FOCUS 2026-11-19 — SUPERSEDES the `good first issue` filter above: owner
+  clarified the work need not be a starter issue, only helpful and core to the
+  product. Scanning langfuse + logfire for unclaimed, maintainer-blessed core
+  work (SDK/server correctness over docs/UI polish); two research agents in
+  flight, no lane picked yet. [ ]
 - penpot #12926 reviewed 2026-11-19 (COMMENTED, no code): read-only MCP
   `get_document` first milestone for issue #12760, eight findings — auditability,
   discovery concurrency signal, SSO fail-closed product call, unused `deleted_at`,
@@ -406,6 +412,11 @@
   kill` timeouts and 8 unhandled ENOENT/trustd errors reproduce identically
   on clean `main` (189 pass) — no regression.
   Record: `issues/paradev/paradev-9288.md`.
+- 2026-11-22 — SUPERSEDES both LIVE lines above: maintainer PR #10133 MERGED
+  2026-11-22 over #9887/#9888 (commit `9dbcff8`). Diagnosis credited by name,
+  our code not used; both our PRs left OPEN with no supersession note. Credit
+  lives in the PR body only, no `Co-authored-by` trailer. Analysis and fork:
+  `issues/paradev/paradev-10133.md`. No upstream comment posted (owner gate).
 - Code-ready local PR, not yet pushed or submitted:
   - `Paradev #8930` → branch `fix/markdown-scroll-restore` @ `fa620737e`.
     Upstream: claimed by `sharmis-tp` on the issue 2026-11-04, no upstream PR
@@ -593,7 +604,6 @@
   `e856aa0` stays local. Record:
   `issues/langfuse/langfuse-python-prompt-cache-invalidate-prefix.md`. [ ]
 
-- TypeGPU PR #3389 branch synced 2026-11-20 — `fix/array-type-mismatch` refreshed from upstream main (`1c372942` → head `4bce8e4f`) via fork temp-ref merge; BEHIND cleared to BLOCKED/MERGEABLE, awaiting maintainer review, pullfrog CI pending. No review replies. Record: `issues/typegpu/typegpu-3251-pr.md`. [ ]
 - software-mansion unoccupied sweep 2026-11-20 — owner yes; three PRs published: RNGH #4703 → #4705 (`main`), starknet.py #1738 → #1756 (`development`), enriched-markdown #1208 → #1219 (`main`); all OPEN, base/head and tips read back, no review replies or body edits. #1216 dropped invalid (JNI stub removed 2026-10-22). Records: `issues/react-native-gesture-handler/react-native-gesture-handler-4703.md`, `issues/starknet.py/starknet.py-1738.md`, `issues/enriched-markdown/enriched-markdown-1208.md`. [x]
 - enriched-markdown #1217 published 2026-11-22 as PR software-mansion/enriched-markdown#1221 (OPEN, base `main`, head `stussysenik:ci/swiftpm-app-build` @ `da8297d`): added `rn-ios-spm-build` CI job so the SwiftPM app from #1214 is compiled; one file, actionlint + YAML parse exit 0, macOS build unverified locally and disclosed in body, tip read back, no review replies. Record: `issues/enriched-markdown/enriched-markdown-1217.md`. [x]
 
@@ -763,6 +773,7 @@
 - 2026-11-19 — logfire truncate_sequence short-limit guard: RED 8/GREEN 8, local commit e856aa0, publish pending owner yes. [x]
 - 2026-11-19 — langfuse-python PromptCache.invalidate prefix scope: RED 2/GREEN 2, local commit cc5d5f5, publish pending owner yes. [x]
 - 2026-11-19 — Published langfuse-python PR #2142 after owner yes: branch `fix/prompt-cache-invalidate-prefix` (`cc5d5f5`) pushed to `stussysenik/langfuse-python` and read back; PR OPEN/MERGEABLE/un-merged, commit `verified: true`, CLA/evaluate/license checks pass. Body uses the target template with inline repro; no `Fixes #`. [x]
+- TypeGPU PR #3389 branch synced 2026-11-20 — `fix/array-type-mismatch` refreshed from upstream main (`1c372942` → head `4bce8e4f`) via fork temp-ref merge; BEHIND cleared to BLOCKED/MERGEABLE, awaiting maintainer review, pullfrog CI pending. No review replies. Record: `issues/typegpu/typegpu-3251-pr.md`. [ ]
 - 2026-11-20 — penpot #13192/#13194 diff-only reviews on disk with draft bodies; both clean, zero-review; posting held on owner yes. Records: `issues/penpot/penpot-13192.md`, `penpot-13194.md`. [x]
 - 2026-11-20 — owner yes to post #13192 and #13194 COMMENT reviews, then verify both on the reviews API. [x]
 - 2026-11-20 — Posted #13192 and #13194 COMMENT reviews as `stussysenik`; both verified `COMMENTED` on the reviews API at 02:02:18Z and 02:02:19Z. No code, no commit, no push. Records: `issues/penpot/penpot-13192.md`, `penpot-13194.md`. [x]
@@ -782,4 +793,5 @@
 - 2026-11-22 — koota #324: record `issues/koota/koota-324.md` + `issues/README.md` row; local commit on `fix/or-across-generations`, not published. [x]
 - 2026-11-22 — koota #324: mined 30 merged community PRs (`docs/koota-pr-conventions.md`, `docs/research/2026-11-22-koota-merged-prs-raw.md`), pushed `e7a6c638` to `stussysenik/koota:fix/or-across-generations` (verified), opened PR #368 against `canary` on owner go; OPEN/MERGEABLE, title and body aligned to mined conventions and read back, no CI checks reported yet. [x]
 - 2026-11-22 — enriched-markdown #1217 SwiftPM CI build job: pushed `da8297d`, opened PR #1221 on `main`, read back OPEN with the template body, no review replies. [x]
+- 2026-11-22 — TresJS / Vue / Vite openness and investment check: two read-only research files written, numbers independently re-run; Tres NO-GO, Vue CONDITIONAL best of three, Vite CONDITIONAL behind Vue, three.js top similar target. No target repo touched. [x] — `docs/research/2026-11-22-tresjs-vue-vite-target-check.md`, `docs/research/2026-11-22-similar-tresjs-vue-targets.md`.
 - 2026-11-22 — vuejs/core #16402: fixed tokenizer truncating nested brackets in dynamic directive args; pushed `b1ce11f6` to `stussysenik/core-1:fix/nested-brackets-dynamic-arg` (tip read back, GitHub `verified: true`), opened PR #16405 on `main` on owner go; OPEN/MERGEABLE, body read back, full suite 4302 passed / 6 skipped, pre-push hook passed legitimately after building the global bundle + installing Playwright chromium. No issue comment or review reply. Record: `issues/vuejs-core/vuejs-core-16402.md`. [x]

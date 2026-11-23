@@ -116,3 +116,7 @@ its length so the seq anchors stay valid.
   `5dc64843e57eb31a40d33998e3081fdf8b5102c6`, `BLOCKED`, `REVIEW_REQUIRED`;
   no human review, only CodeRabbit comments at 2026-11-17T14:53Z.
   Maintainer edits on, CLA pass. Awaiting human maintainer review.
+- 2026-11-22 — Superseded by maintainer PR #10133 (merged 2026-11-22, commit
+  `9dbcff8`): diagnosis credited by name, this PR's code not used. PR #9887
+  still OPEN/unmerged with no supersession note. Full analysis and fork:
+  [paradev-10133.md](paradev-10133.md).
