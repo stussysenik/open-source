@@ -807,3 +807,4 @@
 - 2026-11-24 — harness-sdk #6321 record: replaced the stale "blocked on owner yes" Publishing section with the published PR #6511 facts. [x]
 - 2026-11-24 — Ladybird high-merge triage: NO-GO, non-maintainer PRs banned outright; research file + journal line, local commit `db0886e` pushed and read back. [x] — `docs/research/2026-11-24-ladybird-high-merge-triage.md`
 - 2026-11-24 — software-mansion high-merge triage: pick enriched-markdown #1191, runner-up reanimated #11486; #1216 confirmed stale. [x] — `docs/research/2026-11-24-software-mansion-high-merge-triage.md`
+- 2026-11-24 — hardware-credit target screens: three read-only triages; pick ArduPilot #35276, runner-up OpenROAD #12405 (maintainer-assigned), Glasgow #1285 best credit but hard LLM ban. [x] — `docs/research/2026-11-24-hardware-{eda,eda-tools,robotics}-triage.md`
