@@ -34,6 +34,28 @@ Raw output: `merge-speed.csv` (76 repos).
   change and credits you as co-author.
 - `mistralai/mistral-vibe` — CONTRIBUTING.md rejects community PRs outright.
 
+## 2026-11-24 — google-antigravity/antigravity-cli: no contribution lane
+
+Owner asked to "get a few PRs done" in `google-antigravity/antigravity-cli`.
+Live audit of the primary repo, not a speed scan:
+
+- 12 merged PRs in the repo's whole history: 9 maintainer changelogs, 3
+  community merges (all docs/config, newest 2026-07-23). No community code PR
+  has ever merged. Last merge of any kind 2026-08-14, while `main` takes daily
+  changelog commits through 1.5.16 on 2026-11-24.
+- 26 open PRs; oldest #104 from 2026-05-21. Nearly all carry zero reviews.
+- Closed unmerged: #774 removed unsafe `eval` from `title.sh`; #1499 bounded
+  stdin reads. #1499 closed after the author answered the `google-cla` bot.
+- Root files are README, CHANGELOG, `examples/`, a demo gif and
+  `.github/ISSUE_TEMPLATE`. The CLI source is not public, so product bugs
+  cannot be fixed here.
+- No CONTRIBUTING.md, PR template, CODE_OF_CONDUCT, SECURITY policy or LICENSE.
+  Google CLA gates first-time authors. 1140 open issues.
+
+Verdict: engineering surface closed; docs/examples-only surface with no merge
+record. No clone, no code, no PR. Same shape as the 2026-11-18 PostHog audit.
+Not added to `targets/shortlist.md`: not a candidate.
+
 ## Rejected on speed
 
 `shadcn-ui/ui` 1477h, `radix-ui/primitives` 828h, `GraphiteEditor/Graphite`
