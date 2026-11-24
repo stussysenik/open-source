@@ -2,6 +2,8 @@
 
 ## Active
 
+- bluesky-social/social-app recon 2026-11-24 — mined 30 merged PRs + 10 review threads; repo is merge-hostile to drive-bys, wants issue discussion before a PR. Six candidate issues triaged and all disqualified for a local fix (#12086 fixed on main, #12487 misdiagnosed, #11862 SDK-owned, #12038 backend-owned, #12050/#11793 device-only). No viable lane yet; no clone, fork, PR or issue comment. Records: `docs/bluesky-social-app-conventions.md`, `docs/research/2026-11-24-bluesky-social-app-merged-prs.md`. [ ]
+
 - harness-sdk recon 2026-11-24 — mined 30 merged PRs + 10 review threads; 8 unclaimed candidates, top picks #6334 (py AgentSkills duplicate `<available_skills>` block) and #6321 (TS offload empty tool result → dangling ref). Alternative set: #6429, #6402, #6324, #6335, #6323. Awaiting owner pick; no clone, fork, PR or issue comment. Records: `docs/harness-sdk-conventions.md`, `docs/research/2026-11-24-harness-sdk-merged-prs.md`. [ ]
 - Penpot review outcome matrix 2026-11-20 — all 13 unsolicited reviews assessed against author replies and post-review commits; 4 got an attributable response, 8 none, all 13 still open. Decision: leave untouched, no further engagement. Record: `docs/reviews/2026-11-20-penpot-review-decision-matrix.md`. [x]
 - Owner correction 2026-11-20 — Penpot is a no-review target: no reviews, comments or replies on others' PRs; work stays on our PRs. #13159 body cleaned, #13208/#13209 bodies already short. Unsolicited reviews are repo-dependent, never a default. Record: `tasks/lessons.md`. [x]
