@@ -1,7 +1,9 @@
 # harness-sdk #6321 — TS offload creates dangling refs for empty tool results
 
-Status: fixed locally on branch `fix/offload-empty-tool-result`, commit `9da1dc9`.
-Publish held on owner yes — no fork, push, PR, issue comment or review reply.
+Status: published 2026-11-24 as PR
+https://github.com/strands-agents/harness-sdk/pull/6511 on owner yes — branch
+`fix/offload-empty-tool-result`, commit `9da1dc9`, base `main`. No issue comment
+or review reply.
 Issue: https://github.com/strands-agents/harness-sdk/issues/6321
 Repo: `strands-agents/harness-sdk`, base `main` `4a7f065`. Clone
 `~/Desktop/harness-sdk`, local identity `stussysenik`. Filed by

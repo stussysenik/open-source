@@ -1,7 +1,9 @@
 # harness-sdk #6324 — TS offload pass that throws leaves consecutive same-role messages
 
-Status: fixed locally on branch `fix/offload-alternation-repair`, commit `bf717c8`.
-Publish held on owner yes — no fork, push, PR, issue comment or review reply.
+Status: published 2026-11-24 as PR
+https://github.com/strands-agents/harness-sdk/pull/6512 on owner yes — branch
+`fix/offload-alternation-repair`, commit `bf717c8`, base `main`. No issue comment
+or review reply.
 Issue: https://github.com/strands-agents/harness-sdk/issues/6324
 Repo: `strands-agents/harness-sdk`, base `main` `4a7f065`. Clone
 `~/Desktop/harness-sdk`, local identity `stussysenik`. Filed by

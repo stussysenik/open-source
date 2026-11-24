@@ -1,7 +1,9 @@
 # harness-sdk #6335 — TS AgentSkills lists skills in fetch-completion and locale order
 
-Status: fixed locally on branch `fix/skills-deterministic-order`, commit `c14ebb6`.
-Publish held on owner yes — no fork, push, PR, issue comment or review reply.
+Status: published 2026-11-24 as PR
+https://github.com/strands-agents/harness-sdk/pull/6513 on owner yes — branch
+`fix/skills-deterministic-order`, commit `c14ebb6`, base `main`. No issue comment
+or review reply.
 Issue: https://github.com/strands-agents/harness-sdk/issues/6335
 Repo: `strands-agents/harness-sdk`, base `main` `4a7f065`. Clone
 `~/Desktop/harness-sdk`, local identity `stussysenik`. Filed by
