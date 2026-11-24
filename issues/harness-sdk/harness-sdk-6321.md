@@ -67,11 +67,12 @@ The pre-commit hook warns about a pre-existing TODO at `base.ts:276`, not this c
 
 ## Publishing
 
-Blocked on explicit owner yes in the publishing turn. On yes: create
-`stussysenik/harness-sdk` fork, push `fix/offload-empty-tool-result` and read the
-tip back, open PR against `main` using the target template. Leave `## Human
-Overview` for the human — never fill it (AI policy). Title shape from mined
-conventions: `fix(context-manager): skip empty tool results`. Note in the PR
-that `#6334` is a separate lane and that #6101 is the Python precedent. Conventions:
-`docs/harness-sdk-conventions.md`; verbatim evidence:
-`docs/research/2026-11-24-harness-sdk-merged-prs.md`.
+Published 2026-11-24 as PR #6511 on owner yes. Fork
+`stussysenik/harness-sdk`; branch `fix/offload-empty-tool-result` pushed by
+explicit refspec and tip read back at `9da1dc9a5718b2888b18bc432438f2cfc6b6a6f8`,
+GitHub `verified: true`. PR read back OPEN, base `main`, head
+`fix/offload-empty-tool-result`, title `fix(context-manager): skip empty tool
+results`; `## Human Overview` left blank for a human, `Resolves #6321`, #6101
+cited as the Python precedent. No issue comment or review reply. PR body follows
+the target template: `docs/harness-sdk-conventions.md`, verbatim evidence
+`docs/research/2026-11-24-harness-sdk-merged-prs.md`. #6334 is a separate lane.
