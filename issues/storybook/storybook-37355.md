@@ -99,3 +99,18 @@ back (`gh pr view 37735 --json body`). Storybook template sections kept.
 ## Checklist
 
 - Lifecycle contract: `../CHECKLIST.md`. Current step: Step 4 — Publish (implemented + verified locally 2026-11-16; publishing is owner-gated). Step 5 — Review re-opened 2026-11-24 by Greptile on the published head.
+
+## Review fix — 2026-11-24 (Greptile P1/P2 applied)
+
+Supersedes the "Fix drafted, not applied" and "Blocker" bullets in the Review round section above: the clone now exists at `~/Desktop/storybook` and RED→GREEN ran.
+
+Both Greptile findings were re-verified against source at `67eeb1c` and fixed.
+
+- P1 — `installDirs?: string[]` added to `RunOptions` / `CommandFixRunOptions` in `automigrate/types.ts`, threaded through `applyFixes` → runner → `runFixes` → the final install sites in `automigrate/index.ts` (`doAutomigrate`) and `upgrade.ts`. `eslint-plugin.run` pushes `dirname(configPackageJsonPath)` only when it differs from `packageManager.primaryPackageJson.operationDir`. Final installs use `JsPackageManagerFactory.getPackageManager({ force: type }, dir)` (the factory's second argument is `cwd`), deduplicated with a `Set`, guarded by `!skipInstall` in `doAutomigrate` and `!dryRun && !skipInstall` in `upgrade.ts`. `multi-project.ts` carries the collector per project into `AutomigrationResult.installDirs`.
+- P2 — test rewritten with `runFix` + `vol.fromJSON` (memfs), complete typed options including `mainConfigPath`, no real `mkdtempSync` directory. `empathic/find.up` is mocked directly because the module is externalized, so a `node:fs` spy cannot reach it. A non-workspace case asserts the collector contains the config package dir.
+
+RED before the source fix: `expected [] to include '/root'` while `addDependencies` wrote `/root/package.json` (exit 1). GREEN after: 4 tests / 1 file.
+
+Fresh gates on the exact tree, re-run 2026-11-24: focused 2 files / 8 tests; automigrate + upgrade 39 files / 785 tests; `tsc --noEmit -p code/lib/cli-storybook/tsconfig.json` exit 0; `oxfmt --check` clean on 6 files; `oxlint --quiet --config .oxlintrc.json` exit 0 (`code/.oxlintrc.json` needs `eslint-plugin-storybook`, absent from the sparse install). Diff: 6 files, +134/−42.
+
+Fork head stays `67eeb1c` with six files uncommitted locally. Fork push and the owner-posted bot reply need a fresh owner yes.

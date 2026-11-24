@@ -138,3 +138,23 @@ GitHub then rejected every further `CreatePullRequest` call with
 probe against a nonexistent branch, so branches 2 and 3 stay unpublished. No
 reviewer reply or issue comment was posted. Record:
 `issues/storybook/storybook-branches.md`.
+
+## Greptile fix pass — 2026-11-24
+
+Branch 5 (`fix/storybook-37355-eslint-plugin-package`) now carries six files,
++134/−42, uncommitted on top of `67eeb1c`; this supersedes the 2-file +66/−4 row
+above. Both Greptile findings on PR #37735 were verified against source and fixed.
+
+- P1 — an `installDirs` collector threads from `RunOptions` through `applyFixes`
+  and the runners to the final install sites in `automigrate/index.ts` and
+  `upgrade.ts`; `eslint-plugin.run` adds the config package dir only when it is
+  not the primary operation dir, and final installs use the package-manager
+  factory's `cwd` argument. Installs are skipped under `--skip-install` / `--dry-run`.
+- P2 — the test uses `runFix` + memfs with full typed options; the `empathic/find`
+  `up` mock is required because that module is externalized.
+
+RED `expected [] to include '/root'` before the source fix; GREEN 4/1 after.
+Fresh gates on the exact tree: 8 focused tests, 785 automigrate + upgrade tests,
+`tsc --noEmit`, `oxfmt --check`, `oxlint --quiet` all exit 0. Local commit only —
+fork push and the owner-posted bot reply need a fresh owner yes. Full record:
+`issues/storybook/storybook-37355.md`.
