@@ -64,6 +64,38 @@ root `package.json` and received an options object with only `skipInstall` and
 PR body: `issues/storybook/storybook-37355-pr-body.md`.
 Review map: `issues/storybook/storybook-branches.md`.
 
+## Review round — 2026-11-24 (Greptile on `67eeb1c`)
+
+PR body rewritten to owner's `## What & why` BEFORE/FIX/AFTER bullets with
+RED/GREEN/gates bullets under `## Evidence`; live body patched by REST and read
+back (`gh pr view 37735 --json body`). Storybook template sections kept.
+
+- P1 `code/lib/cli-storybook/src/automigrate/fixes/eslint-plugin.ts:62` — sound.
+  `run` declares the plugin in the config's `package.json` with `skipInstall: true`;
+  the only install is `automigrate/index.ts:84-85` calling
+  `packageManager.installDependencies()` on the original manager.
+  `NPMProxy.runInstall` (`NPMProxy.ts:211-246`) switches cwd to an ancestor only
+  when `packageJsonPaths[0]` matches a declared workspace pattern, so a nested
+  non-workspace package never installs `<root>/package.json` and the root config
+  still cannot import the plugin
+- P2 `code/lib/cli-storybook/src/automigrate/fixes/eslint-plugin.test.ts:118` —
+  sound. The new test calls `eslintPlugin.run!` directly with `files: {} as any`,
+  omits `mainConfigPath`, and leaves a real `mkdtempSync` directory behind.
+  Repo convention is `runFix` plus `memfs` (`fix-test-utils.ts:30-42`,
+  `story-sort-to-main.test.ts:8-32`)
+- Fix drafted, not applied: add `deferredInstalls?: string[]` to `RunOptions`,
+  pass the collector through `applyFixes`, install each collected dir after the
+  batched install with `JsPackageManagerFactory.getPackageManager({ cwd, configDir })`,
+  skip it under `--skip-install`, and have `eslint-plugin.run` push
+  `dirname(configPackageJsonPath)` only when it differs from
+  `primaryPackageJson.operationDir`. Rewrite the test with `runFix` + `vol.fromJSON`,
+  full typed options, and a non-workspace case asserting the collector contains
+  the config package dir
+- Replies drafted for owner, none posted (`tasks/lessons.md:44`: agent drafts,
+  owner posts for bot reviews in this target)
+- Blocker: no `~/Desktop/storybook` clone and 920 MiB free, so RED→GREEN and the
+  gate suite cannot run; fork branch stays at `67eeb1c`, no push and no green claim
+
 ## Checklist
 
-- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 4 — Publish (implemented + verified locally 2026-11-16; publishing is owner-gated).
+- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 4 — Publish (implemented + verified locally 2026-11-16; publishing is owner-gated). Step 5 — Review re-opened 2026-11-24 by Greptile on the published head.
