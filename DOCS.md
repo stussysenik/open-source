@@ -227,7 +227,10 @@
   4115 snapshots pass; tsc + eslint clean. 2026-11-18 live: PR head
   `34cd676a703752caebd6cdfa64c3619d44009707`, base `feature`, MERGEABLE,
   un-merged; all checks pass except `Visual Regression Diff Wait Approve`
-  (pending — needs maintainer approval). Record: `issues/ant-design/ant-design-59630.md`.
+  (pending — needs maintainer approval). 2026-11-24: `yoyo837` requested changes —
+  the fix moves to rc-select; upstream PR `react-component/select#1264` opened,
+  wrapper patch superseded, PR #59906 left OPEN / CHANGES_REQUESTED.
+  Record: `issues/ant-design/ant-design-59630.md`.
 
 - ant-design shortlist scan closed 2026-11-18: no unclaimed fast-merge bug left.
   #59768, #59635, #59683, #54677 already fixed or folded into #59722; #59453 /
@@ -808,3 +811,4 @@
 - 2026-11-24 — Ladybird high-merge triage: NO-GO, non-maintainer PRs banned outright; research file + journal line, local commit `db0886e` pushed and read back. [x] — `docs/research/2026-11-24-ladybird-high-merge-triage.md`
 - 2026-11-24 — software-mansion high-merge triage: pick enriched-markdown #1191, runner-up reanimated #11486; #1216 confirmed stale. [x] — `docs/research/2026-11-24-software-mansion-high-merge-triage.md`
 - 2026-11-24 — hardware-credit target screens: three read-only triages; pick ArduPilot #35276, runner-up OpenROAD #12405 (maintainer-assigned), Glasgow #1285 best credit but hard LLM ban. [x] — `docs/research/2026-11-24-hardware-{eda,eda-tools,robotics}-triage.md`
+- 2026-11-24 — rc-select #1264: moved the autocomplete default fix upstream after yoyo837's CHANGES_REQUESTED on ant-design#59906; fork + clone, RED→GREEN, full gates exit 0, commit `0990851` pushed and read back, PR OPEN on `master`. Releases stay maintainer-side; no ant-design quick fix was unclaimed. [x] — `issues/ant-design/ant-design-59630.md`
