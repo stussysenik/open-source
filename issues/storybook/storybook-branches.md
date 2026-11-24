@@ -120,3 +120,21 @@ All drafted bodies use the `#### Manual testing` heading the template requires.
 
 This pass made no fork, push, PR, or issue comment. It did not touch PRs #37487
 or #37488.
+
+## Publication pass — 2026-11-24
+
+Live re-check: all five issues open; both existing PRs open. Fork branch heads
+read back from GitHub matched every recorded commit. #37487 passed all three
+contribution-bot stages and was marked verified; only maintainer labels remain.
+#37488 has a new Greptile P1 from 2026-11-23 (`docgenSpecifier: ''` bypasses the
+installed TypeScript version; fix is `specifier || 'typescript'` plus an empty
+string test). No clone exists at `~/Desktop/storybook` and the volume has 880 MiB
+free, so that fix is not attempted here.
+
+Published branch 5 as PR #37735 `CLI: Install the ESLint plugin beside its
+config` against `next`, using `issues/storybook/storybook-37355-pr-body.md`.
+GitHub then rejected every further `CreatePullRequest` call with
+`FORBIDDEN — stussysenik does not have the correct permissions`, including a
+probe against a nonexistent branch, so branches 2 and 3 stay unpublished. No
+reviewer reply or issue comment was posted. Record:
+`issues/storybook/storybook-branches.md`.

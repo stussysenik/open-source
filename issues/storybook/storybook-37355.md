@@ -1,8 +1,9 @@
 # Storybook #37355 — eslintPlugin installs the plugin in the wrong package
 
-Status: implemented and verified, waiting on owner to publish. 2026-11-16.
+Status: PR #37735 open on `next`, published 2026-11-24.
 Issue: https://github.com/storybookjs/storybook/issues/37355
-Base: `next` at `5aea8b6`. Publishing is an owner gate.
+PR: https://github.com/storybookjs/storybook/pull/37735
+Base: `next` at `5aea8b6`. Fork head at publish: `67eeb1c` (match).
 
 ## Why this issue
 
