@@ -118,6 +118,8 @@ Selected from `docs/research/2026-11-20-software-mansion-unoccupied.md`. Dropped
 | Issue | State (2026-11-18) | PR | Record |
 |---|---|---|---|
 | [#59630](https://github.com/ant-design/ant-design/issues/59630) | open, 5 comments, maintainer-agreed `off` default, zero open PR refs at push | [#59906](https://github.com/ant-design/ant-design/pull/59906) (ours; OPEN, base `feature`, MERGEABLE, un-merged) | [ant-design/ant-design-59630.md](ant-design/ant-design-59630.md) |
+| [#59841](https://github.com/ant-design/ant-design/issues/59841) | open, 1 comment, unclaimed; smallest candidate in triage | [#59980](https://github.com/ant-design/ant-design/pull/59980) (ours; OPEN, base `master`, MERGEABLE, un-merged) | [ant-design/ant-design-59841.md](ant-design/ant-design-59841.md) |
+| [#48884](https://github.com/ant-design/ant-design/issues/48884) | open, 9 comments, last updated 2025-05-09, no linked PR | [#59981](https://github.com/ant-design/ant-design/pull/59981) (ours; OPEN, base `master`, MERGEABLE, un-merged) | [ant-design/ant-design-48884.md](ant-design/ant-design-48884.md) |
 
 ## penpot/penpot
 
