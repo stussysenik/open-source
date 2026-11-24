@@ -8,6 +8,16 @@ rows re-verified 2026-11-18 via `gh pr view`; all other repos remain at the
 2026-11-17 check. Records moved into per-repo folders 2026-11-17 (argent moved
 the same day); pre-move paths in `JOURNAL.md` are historical.
 
+## strands-agents/harness-sdk
+
+| Issue | State (2026-11-24) | PR | Record |
+|---|---|---|---|
+| [#6321](https://github.com/strands-agents/harness-sdk/issues/6321) | open; fixed locally, publish held on owner yes | — | [harness-sdk/harness-sdk-6321.md](harness-sdk/harness-sdk-6321.md) |
+| [#6334](https://github.com/strands-agents/harness-sdk/issues/6334) | open; competing claimant `ishtiaq-ahmed-dev`, surface before publishing | — | no record yet |
+
+Mined conventions: `docs/harness-sdk-conventions.md`; evidence:
+`docs/research/2026-11-24-harness-sdk-merged-prs.md`.
+
 ## ParadevAI/Paradev
 
 | Issue | State (Paradev rows 2026-11-18) | PR | Record |
