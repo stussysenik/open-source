@@ -142,8 +142,9 @@ reviewer reply or issue comment was posted. Record:
 ## Greptile fix pass — 2026-11-24
 
 Branch 5 (`fix/storybook-37355-eslint-plugin-package`) now carries six files,
-+134/−42, uncommitted on top of `67eeb1c`; this supersedes the 2-file +66/−4 row
-above. Both Greptile findings on PR #37735 were verified against source and fixed.
++134/−42, committed as `181168217f` on top of `67eeb1c`; this supersedes the
+2-file +66/−4 row above. Both Greptile findings on PR #37735 were verified
+against source and fixed.
 
 - P1 — an `installDirs` collector threads from `RunOptions` through `applyFixes`
   and the runners to the final install sites in `automigrate/index.ts` and
@@ -155,6 +156,28 @@ above. Both Greptile findings on PR #37735 were verified against source and fixe
 
 RED `expected [] to include '/root'` before the source fix; GREEN 4/1 after.
 Fresh gates on the exact tree: 8 focused tests, 785 automigrate + upgrade tests,
-`tsc --noEmit`, `oxfmt --check`, `oxlint --quiet` all exit 0. Local commit only —
-fork push and the owner-posted bot reply need a fresh owner yes. Full record:
-`issues/storybook/storybook-37355.md`.
+`tsc --noEmit`, `oxfmt --check`, `oxlint --quiet` all exit 0. Local commit
+`181168217f` only — fork push and the owner-posted bot reply need a fresh owner
+yes. Full record: `issues/storybook/storybook-37355.md`.
+
+## Greptile P1 on PR #37488 — 2026-11-24
+
+Branch 4 (`fix/storybook-37377-ts-declared-version`) was at fork tip `1cb1dd5`
+with no local branch; it was recreated from the remote tracking ref. Greptile's
+P1 (2026-11-23) was verified at source: `docgen-typescript.ts:16` used
+`specifier ?? 'typescript'`, so `docgenSpecifier: ''` reached
+`readTypeScriptPackageForDocgen`, could not resolve `''/package.json`, and fell
+back to the declared range instead of the installed TypeScript.
+
+- Fix: `specifier || 'typescript'` — one line in
+  `code/lib/cli-storybook/src/automigrate/helpers/docgen-typescript.ts`.
+- RED test in `fixes/typescript-dependency.test.ts`: an empty `docgenSpecifier`
+  with declared `>=6` and installed TypeScript 7.0.2 must notify at version
+  `7.0.2`; the mock throws for any specifier other than `typescript`, modelling
+  the real resolver. RED `expected null to deeply equal { version: '7.0.2' }`.
+- GREEN 40/40 in that file; fresh gates on the exact tree: 39 files / 787 tests
+  across automigrate + `upgrade.test.ts`, `tsc --noEmit`, `oxfmt --check`,
+  `oxlint --quiet` all exit 0. Diff 2 files, +26/−1.
+- Local commit `603553fd63` (`CLI: Treat an empty docgen specifier as default`),
+  authored as `stussysenik`. Fork push and the owner-posted bot reply need a
+  fresh owner yes.
