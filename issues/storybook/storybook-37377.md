@@ -143,12 +143,30 @@ drafted for the author to post; the agent does not post in this repo.
 
 - Lifecycle contract: `../CHECKLIST.md`. Current step: Step 5 — Review (PR #37488 open on next; waiting on valentinpalkovic/ndelangen; labels ask pending).
 
-## New Greptile P1 — 2026-11-23
+## New Greptile P1 — 2026-11-23 (superseded 2026-11-24)
 
 Head `1cb1dd5` is on the fork and is the PR head. A new inline finding says
 `docgenSpecifier: ''` reaches `specifier ?? 'typescript'` as an empty string, so
 the installed TypeScript 7 package is skipped and the declared `>=6` range is
 read as `6.0.0`. Fix is one line — `const effectiveSpecifier = specifier || 'typescript'` —
-plus an empty-string regression test. Not applied: `~/Desktop/storybook` is
-absent and the volume has 880 MiB free, so neither the clone nor a dependency
-install fits. No green claim is made on this branch.
+plus an empty-string regression test. The earlier "not applied" note (clone
+absent, 880 MiB free) is superseded by the section below.
+
+## Greptile P1 applied — 2026-11-24
+
+Branch `fix/storybook-37377-ts-declared-version` was recreated from the fork
+tracking ref at `1cb1dd5` and the fix applied locally as `603553fd63`
+`CLI: Treat an empty docgen specifier as default`, authored as `stussysenik`.
+
+- Source: `specifier ?? 'typescript'` → `||` in
+  `code/lib/cli-storybook/src/automigrate/helpers/docgen-typescript.ts:16`.
+- Regression test in `fixes/typescript-dependency.test.ts`: an empty
+  `docgenSpecifier` with declared `>=6` and installed TypeScript 7.0.2 must
+  notify at version `7.0.2`; the mock throws for any specifier other than
+  `typescript`.
+- RED `expected null to deeply equal { version: '7.0.2' }` → GREEN 40/40 in that
+  file; fresh gates 39 files / 787 tests across automigrate + `upgrade.test.ts`,
+  `tsc --noEmit`, `oxfmt --check`, `oxlint --quiet` all exit 0. Diff 2 files,
+  +26/−1.
+- Local commit only — fork push and the owner-posted bot reply need a fresh
+  owner yes. Draft reply: `issues/storybook/greptile-reply-drafts-2026-11-24.md`.
