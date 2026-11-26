@@ -190,3 +190,9 @@ fast path; each record keeps its own dated log.
 Every record carries a lifecycle checklist pointer to
 [CHECKLIST.md](CHECKLIST.md), the single home of the triage → fix → gates →
 publish → review → close contract and the per-repo gate quick reference.
+
+## software-mansion/react-native-svg
+
+| Issue | State (2026-11-26) | PR | Record |
+|---|---|---|---|
+| [#3067](https://github.com/software-mansion/react-native-svg/issues/3067) | PR OPEN, `BLOCKED`, head `cac7f8e`, first fork PR | [#3137](https://github.com/software-mansion/react-native-svg/pull/3137) (ours) | [react-native-svg/react-native-svg-3067.md](react-native-svg/react-native-svg-3067.md) |

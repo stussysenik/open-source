@@ -2,6 +2,14 @@
 
 ## Active
 
+- software-mansion/react-native-svg PR #3137 published 2026-11-26 against
+  `main`: never-drawn `RenderableView` clears parent caches before the early
+  return, so an Android `ClipPath` rebuilds when its child `Rect` changes.
+  RED 1 → GREEN 0 structural repro, `yarn test` (lint + tsc) exit 0;
+  spotless red on clean `main` too; no device or Gradle run — body says so.
+  OPEN, `BLOCKED`, head `cac7f8e`. Record:
+  `issues/react-native-svg/react-native-svg-3067.md`.
+
 - bluesky-social/social-app recon 2026-11-24 — mined 30 merged PRs + 10 review threads; repo is merge-hostile to drive-bys, wants issue discussion before a PR. Six candidate issues triaged and all disqualified for a local fix (#12086 fixed on main, #12487 misdiagnosed, #11862 SDK-owned, #12038 backend-owned, #12050/#11793 device-only). No viable lane yet; no clone, fork, PR or issue comment. Records: `docs/bluesky-social-app-conventions.md`, `docs/research/2026-11-24-bluesky-social-app-merged-prs.md`. [ ]
 
 - harness-sdk recon 2026-11-24 — mined 30 merged PRs + 10 review threads; 8 unclaimed candidates, top picks #6334 (py AgentSkills duplicate `<available_skills>` block) and #6321 (TS offload empty tool result → dangling ref). Alternative set: #6429, #6402, #6324, #6335, #6323. Awaiting owner pick; no clone, fork, PR or issue comment. Records: `docs/harness-sdk-conventions.md`, `docs/research/2026-11-24-harness-sdk-merged-prs.md`. [ ] [superseded by the 2026-11-24 "Yes do these too!" below]
