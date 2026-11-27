@@ -1,0 +1,7 @@
+---
+fixes:
+  - |
+    Fixed :meth:`.CouplingMap.make_symmetric` to return its edges in a stable
+    sorted order, instead of an order that depended on the process hash seed.
+    This makes the target of a :class:`~qiskit.providers.fake_provider.GenericBackendV2`
+    built from a symmetrised coupling map reproducible across runs.

@@ -10,116 +10,133 @@
   OPEN, `BLOCKED`, head `cac7f8e`. Record:
   `issues/react-native-svg/react-native-svg-3067.md`.
 
-- bluesky-social/social-app recon 2026-11-24 — mined 30 merged PRs + 10 review threads; repo is merge-hostile to drive-bys, wants issue discussion before a PR. Six candidate issues triaged and all disqualified for a local fix (#12086 fixed on main, #12487 misdiagnosed, #11862 SDK-owned, #12038 backend-owned, #12050/#11793 device-only). No viable lane yet; no clone, fork, PR or issue comment. Records: `docs/bluesky-social-app-conventions.md`, `docs/research/2026-11-24-bluesky-social-app-merged-prs.md`. [ ]
+- FreeCAD PR #34638 published 2026-11-26 against `main`: keep full frequency
+  values instead of rounding them to two decimals before the multistep pipeline.
+  RED 1 → GREEN 0 from the exact `step_time` block, `py_compile` exit 0; no
+  build, pre-commit or CalculiX run — body says so. OPEN, MERGEABLE,
+  head `b1a744d`, checkbox unchecked. Record: `issues/freecad/freecad-33978.md`.
 
-- harness-sdk recon 2026-11-24 — mined 30 merged PRs + 10 review threads; 8 unclaimed candidates, top picks #6334 (py AgentSkills duplicate `<available_skills>` block) and #6321 (TS offload empty tool result → dangling ref). Alternative set: #6429, #6402, #6324, #6335, #6323. Awaiting owner pick; no clone, fork, PR or issue comment. Records: `docs/harness-sdk-conventions.md`, `docs/research/2026-11-24-harness-sdk-merged-prs.md`. [ ] [superseded by the 2026-11-24 "Yes do these too!" below]
-- harness-sdk #6321 fixed locally 2026-11-24 — `_isOffloadable` now skips empty `ToolResultBlock.content` (mirrors Python #6101); RED 2 → GREEN 2, full unit 7066 passed, type-check/lint/format exit 0. Commit `9da1dc9` on `fix/offload-empty-tool-result`, identity `stussysenik`. Published on owner yes 2026-11-24 as PR #6511 (https://github.com/strands-agents/harness-sdk/pull/6511), fork branch pushed and verified, read back OPEN on `main`. No issue comment or review reply. Record: `issues/harness-sdk/harness-sdk-6321.md`. [x]
-- harness-sdk #6334 next 2026-11-24 — py `AgentSkills` re-injects `<available_skills>` after state resets; has a competing claimant `ishtiaq-ahmed-dev`, surface before any publishing. [ ]
-- harness-sdk #6324 fixed locally 2026-11-24 — TS offload pass now repairs alternation in a `finally`, so a thrown/cancelled pass still leaves a provider-acceptable history (mirrors Python #6101). RED two consecutive assistants → GREEN, full file 197/197; full unit 7065 passed / 8 skipped, type-check/lint/format exit 0. Commit `bf717c8` on `fix/offload-alternation-repair`, identity `stussysenik`. Published on owner yes 2026-11-24 as PR #6512 (https://github.com/strands-agents/harness-sdk/pull/6512), fork branch pushed and verified, read back OPEN on `main`. No issue comment or review reply. Record: `issues/harness-sdk/harness-sdk-6324.md`. [x]
-- harness-sdk #6335 fixed locally 2026-11-24 — TS `AgentSkills` now inserts URL skills in source order after all fetches and sorts parent directories by code unit, so `<available_skills>` is stable across process starts. Two RED repros (reverse fetch completion, inverted locale collation) → GREEN 41/41; full unit 7066 passed / 8 skipped, type-check/lint/format exit 0. Commit `c14ebb6` on `fix/skills-deterministic-order`, identity `stussysenik`. Published on owner yes 2026-11-24 as PR #6513 (https://github.com/strands-agents/harness-sdk/pull/6513), fork branch pushed and verified, read back OPEN on `main`. No issue comment or review reply. Record: `issues/harness-sdk/harness-sdk-6335.md`. [x]
-- harness-sdk #6429 skipped 2026-11-24 — active claimant `jjohnnystwsss` proposed the same per-tool-call-ID tracer fix and awaits maintainer scope confirmation; consistent with the #6334 skip. No work, no issue comment. [x]
-- Penpot review outcome matrix 2026-11-20 — all 13 unsolicited reviews assessed against author replies and post-review commits; 4 got an attributable response, 8 none, all 13 still open. Decision: leave untouched, no further engagement. Record: `docs/reviews/2026-11-20-penpot-review-decision-matrix.md`. [x]
-- Owner correction 2026-11-20 — Penpot is a no-review target: no reviews, comments or replies on others' PRs; work stays on our PRs. #13159 body cleaned, #13208/#13209 bodies already short. Unsolicited reviews are repo-dependent, never a default. Record: `tasks/lessons.md`. [x]
-- DROP 2026-11-20 — TypeGPU #2821 closed elsewhere by owner; diagnosis-only handoff at `issues/typegpu/typegpu-2821.md`, no PR, no review reply.
-- penpot review-only batch 2026-11-20 — analysed #13189/#12166/#12658 diff-only, one record each plus draft bodies under `docs/reviews/2026-11-20-penpot-review-batch.md`; #13189 COMMENT review posted after owner yes and verified on the reviews API; #12166/#12658 left unposted (both already carry EvaMarco CHANGES_REQUESTED). No code, commit or push. Records: `issues/penpot/penpot-13189.md`, `penpot-12166.md`, `penpot-12658.md`. [x]
+- software-mansion/starknet-jvm PR #661 published 2026-11-26 against `main`:
+  codespell CI with vendored/build paths skipped and three owned typos fixed.
+  RED 65 → GREEN 0, `gh actions-lock --no-fix` all 6 workflows valid; no Gradle
+  run — CI config and strings only. OPEN, MERGEABLE, head `5dc14ef`.
+  Record: `issues/starknet-jvm/starknet-jvm-648.md`.
 
-- oxcaml lane PAUSED 2026-11-19 — removed the local 12G clone `/Users/senik/Desktop/oxcaml/` to free disk. PR `oxcaml/oxcaml#8185` stays OPEN/MERGEABLE and branch `fix/flambda2-switch-dedup` is pushed on the fork; nothing lost, re-clone to resume. Record: `issues/oxcaml/8111.md`. [ ]
-- Self-found logfire SQL-escape CTE fix local 2026-11-19 — branch `fix/sql-escape-cte-count` off `origin/main` (`9aa221b0`); `db_statement_summary.py:outside_parentheses` now consumes backslash-escaped characters inside single-quoted SQL literals, so later CTEs are counted. RED 1 → GREEN 30, ruff/pyright clean. Local commit, publish held on owner yes. Record: `issues/logfire/logfire-sql-escape-cte.md`. [ ]
-- Two self-found SDK bugs fixed locally, publish pending owner yes 2026-11-19 — logfire `truncate_sequence` small-limit guard (`e856aa0`, RED 8/GREEN 8) and langfuse-python `PromptCache.invalidate` prefix scope (`cc5d5f5`, RED 2/GREEN 2). Both verified with full-suite controls (no new failures), gates clean, commits as `stussysenik`. Body drafts and repros in the records; no fork push, PR, issue or reviewer reply. Records: `issues/logfire/logfire-truncate-sequence-short-limit.md`, `issues/langfuse/langfuse-python-prompt-cache-invalidate-prefix.md`. [ ]
-- GOAL 2026-11-19 — "let's get more PRs done": two IREE PRs published this session (#25311 code, #25312 docs), both OPEN under review. Continue only with concrete, unclaimed, locally verifiable work; no goal tools in OpenCode, so the objective lives here. [ ]
-- penpot #13113 published 2026-11-20 as PR `penpot/penpot#13208` (OPEN/MERGEABLE/non-draft, base `develop`): `addToken` invalid-value error now reports the token value instead of the raw resolver map, matching the `:value` setter. RED→GREEN, one regression test, two DCO-signed commits, branch `issue-13113` at `4c8da9deca` pushed and read back. No review replies. Record: `issues/penpot/penpot-13113.md`. [ ]
-- penpot #13116 published 2026-11-20 as PR `penpot/penpot#13209` (OPEN/MERGEABLE/non-draft, base `develop`): `penpot.root.export()` now rejects the page root with a clear error instead of returning a 1x1 empty image (an outcome the issue accepts). RED→GREEN, one regression test, two DCO-signed commits, branch `issue-13116` at `d7810aa2bb` pushed and read back. No review replies. Record: `issues/penpot/penpot-13116.md`. [ ]
-- logfire three-lane directive 2026-11-19 — owner asked to PR unclaimed core lanes #674, #801, #2769 from one fork, one branch each. Published two: #2769 → PR `pydantic/logfire#2835` (branch `fix/skip-pending-span-2769` @ `db8e1695`) and #674 → PR `#2838` (branch `feat/set-attributes-674` @ `f02f584b`), both OPEN/MERGEABLE, tips read back. #801 held on a public-API decision: maintainer said "we need to work on this ... opt-in, since it's a lot of data" and signalled they own the design; recommended opt-in `capture_args`/`capture_return` flags in the record. Records: `issues/logfire/logfire-2769-pending-span-suppression.md`, `logfire-674-set-attributes.md`, `logfire-801-autotrace-capture.md`. [ ]
-- penpot #11809 reviewed 2026-11-19 (COMMENTED, no code): export selection with saved presets — core shortcut delivered, but body calls default shortcut and mixed-selection policy "proposed for maintainer discussion" while code ships both; mock-only single-server suffix test cannot verify the "suffix once" claim against exporter `assoc-file-name`; plus docstring, duplicated fallback and stale `.po` refs. Verified `:enabled true` is a transient UI flag, not a preset override. Diff-only review. Record: `issues/penpot/penpot-11809.md`. [ ]
-- IREE #15487 published 2026-11-19 as PR `iree-org/iree#25312` (OPEN, un-merged): documented CPU model/feature selection, `host` resolution and `#hal.executable.target` inspection via `--compile-to=input` in the CPU deployment guide. Docs only; markdownlint exit 0; no site build locally. Branch `docs/cpu-target-features` from `origin/main`, commit `dda20f8`, pushed and read back. Record: `issues/iree/iree-15487.md`. [ ]
-- penpot #11692 reviewed 2026-11-19 (COMMENTED, no code): preserve effective center stroke alignment — sound fix, verified `(get % :stroke-alignment :center)` in `bounds.cljc:135`, the flipped Taiga #7673 assertion on develop, `:inner` new-stroke default and all three `build-stroke-style-attrs` call sites; asked whether materializing `:center` into persisted data is intended and for one explicit-`:inner` color-path test. Diff-only review. Record: `issues/penpot/penpot-11692.md`. [ ]
-- penpot #10668 reviewed 2026-11-19 (COMMENTED, no code): applyToken with omitted properties — HARD stale base (`CONFLICTING`/`DIRTY`, `develop@a006a12a`; `application.cljs` hunk targets refactored `apply-action` block, 20 of the diff's test names already on develop); `Fixes #9290` contradicts body's disclaimer and leaves the reported validation error unaddressed; `#js []`→defaults invented (docs say only "if omitted"); proxy switch also stops explicit-attribute toggling; "439 tests" counted on stale base. Idiomatic `with-meta`, compliant title, clean CHANGES.md. Diff-only review. Record: `issues/penpot/penpot-10668.md`. [ ]
-- penpot #12626 reviewed 2026-11-19 (COMMENTED, no code): exporter zip flush race — two-phase sync (archiver end/close + finalize, out finish/close) sound, but title lacks emoji prefix, both tests thread `->` into promesa `fmap [f p]` so the rejection test passes vacuously, "physically flushed" overstates (no fsync), error path can hang (no zip-error→settle, `@failure` read only before `close-zip`), no valid RED repro. Diff-only review. Record: `issues/penpot/penpot-12626.md`. [ ]
-- FOCUS 2026-11-19 — SUPERSEDES the langfuse + logfire focus lines below: owner picked `iree-org/iree` as the next target after the AI-policy check. Primary-source assessment in `targets/iree.md`: GO for docs/Python-bindings work, NO-GO for compiler work; main active (HEAD `8071457`, 2026-11-18), AI allowed with `Assisted-by:` disclosure, no PR template, DCO + pre-commit gates. Four unclaimed issues shortlisted; #18018 recommended first. No clone, fork, PR or issue comment. [ ]
-- iree #20247 published 2026-11-19 as PR `iree-org/iree#25311` (OPEN, un-merged): added the missing `main` symbol to `iree.build.__main__` so the `iree-build` console script imports, with a regression test in `build_api`. RED exit 1 → GREEN exit 0 via stub repro; black/py_compile/bazel_to_cmake pass; full CTest not run locally (no built bindings). Fork created, branch pushed and read back. Record: `issues/iree/iree-20247.md`. [ ]
-- penpot #12415 reviewed 2026-11-19 (COMMENTED, no code): recover stalled MCP WebSocket handshake for issue #11570, four findings — recovery on resume waits up to 30 s (resume/reconnect no-op on CONNECTING, frozen-tab timers paused), CLOSING/CLOSED socket with delayed onclose can wedge, fixed deadline can retire slow handshakes, one capital block-comment nit; affirmed honest `Refs` scoping and sound late-event/heartbeat guards. Diff-only review. Record: `issues/penpot/penpot-12415.md`. [ ]
-- penpot #12494 reviewed 2026-11-19 (COMMENTED, no code): configurable MCP heartbeat threshold, four findings — manual CHANGES.md edit violates CONTRIBUTING.md, knob ignores #11885's `frozen`-branch failure, closing already-fixed #10323 wrong, high override reintroduces the hang; plus parseInt/judgement calls. Verified against source. Record: `issues/penpot/penpot-12494.md`. [ ]
-- penpot #12492 reviewed 2026-11-19 (COMMENTED, no code): opt-in MCP JSON replies + bounded shutdown for issue #12497, six findings — shutdown ordering drops the unknown-outcome reply, shutdown test swallows fetch failure, default-path shutdown change needs confirming, two style nits, undocumented `PENPOT_MCP_JSON_RESPONSE` flag; plus private-state/duplication judgement calls. Diff-only review; no SDK node_modules locally. Record: `issues/penpot/penpot-12492.md`. [ ]
-- FOCUS 2026-11-19 — SUPERSEDES the two-track langfuse + logfire lane pair below.
-  Triage found no unclaimed, locally reproducible, in-scope bug in either repo:
-  #20340 fixed on main (PR #1974), #1799 disproved by repro, #2706 hosted-only,
-  #1516 upstream-blocked, #2549 → PR #2585 and #1737 → PR #2086 claimed. Both
-  clones clean on `main`; no fork, PR or issue comment. langfuse #20456 stays open,
-  blocked on a maintainer click (ping drafted, owner posts). Owner pick: `apache/arrow-rs`
-  Rust entry (74.5h median, 9 help wanted, ICLA) or keep scanning logfire's 98
-  feature issues. Record: `docs/research/2026-11-19-two-track-lane-triage.md`. [ ]
-- FOCUS 2026-11-19 — defradb + riscv-boom assessed and rejected: both NO-GO under
-  stop-loss (`targets/defradb.md`, `targets/riscv-boom.md`). Owner then directed
-  continue on langfuse + logfire. Re-read of `docs/research/2026-11-19-two-track-lane-triage.md`
-  shows both lanes were closed earlier today: #20340 fixed on main, #1799
-  disproved by repro, #2706 hosted-server-only, #1516 upstream-blocked in
-  Pydantic, #2549/#1737 PR-claimed. No agent-doable lane remains; owner pick
-  stands (arrow-rs entry or deeper logfire feature scan). No clone, PR, comment
-  or push to either target. [ ]
-- FOCUS 2026-11-19 — SUPERSEDES the `good first issue` filter above: owner
-  clarified the work need not be a starter issue, only helpful and core to the
-  product. Scanning langfuse + logfire for unclaimed, maintainer-blessed core
-  work (SDK/server correctness over docs/UI polish); two research agents in
-  flight, no lane picked yet. [ ]
-- penpot #12926 reviewed 2026-11-19 (COMMENTED, no code): read-only MCP
-  `get_document` first milestone for issue #12760, eight findings — auditability,
-  discovery concurrency signal, SSO fail-closed product call, unused `deleted_at`,
-  collapsed error messages, triplicated query type, global 409 mapping, comment nit.
-  Diff-only review; no Clojure toolchain locally. Record: `issues/penpot/penpot-12926.md`. [ ]
-- oxcaml #8111 — PR #8185 open on `oxcaml/oxcaml:main` from
-  `stussysenik:fix/flambda2-switch-dedup` @ `c5ab6dfc45` after owner
-  authorization; read back OPEN, MERGEABLE, closes #8111. Harness RED→GREEN,
-  two fexpr-dump tests, full flambda2 suite 209 passed / 0 failed; formatting
-  clean under ocamlformat 0.29.0 and `80ch.sh` (full `@fmt` blocked by a
-  pre-existing `simd/dune` duplicate rule). Next: maintainer review; no
-  in-thread posting. Records: `issues/oxcaml/8111.md`,
-  `docs/oxcaml-pr-conventions.md`. [ ]
-- FOCUS 2026-11-19 — stay on penpot. The open-design #9536 exploration was a misread of "close more" and is withdrawn; no PR, comment or push touched that repo. penpot PR #13159 is open draft on `develop`; #13134 still `needs triage`, no milestone. [ ]
-- FOCUS 2026-11-19 — SUPERSEDES the langfuse-sole line: owner expanded to two
-  tracks, langfuse + `pydantic/logfire`. langfuse #20456 stays open and blocked on
-  a maintainer click (ping drafted, owner posts); second langfuse lane is
-  unclaimed #20340 `get_prompt(max_retries=0)` in `langfuse/langfuse-python`.
-  logfire lane is unclaimed #2706 (OAuth EU-region resource points at US host);
-  headline logfire bugs #2789/#2549/#2544/#2237/#2234 all have open PRs. Clone
-  and mine conventions for both repos before code; no PR, merge or ping without
-  owner yes. Plan: `tasks/plan.md`; record: `issues/langfuse/langfuse-20449.md`.
-- penpot #13134 published 2026-11-19 as draft PR #13159 against `develop`:
-  head `stussysenik:issue-13134` @ `0ed616d`, `verified: true`, MERGEABLE.
-  `ErrorResponse` marks explicit plugin failures with `isError: true`;
-  `Tool.executeAndReport` returns it instead of a plain `TextResponse`.
-  RED 14 pass / 1 fail → GREEN 15/15; full server suite 130 pass / 0 fail;
-  fmt/build/types clean; penpot commit validators 7/7. Draft skips the two
-  milestone gates, MCP CI and commit checker; issue has no milestone and our
-  token cannot set one. `Closes #13134` created the closing reference; the
-  explicit `scripts/gh.py link-issue` call was denied for lack of permission.
-  Mark ready once a maintainer milestones the issue.
-  Record: `issues/penpot/penpot-13134.md`; conventions: `docs/penpot-conventions.md`.
-- MERGE LOOP VERDICT 2026-11-18: no merge achieved. Live sweep of 39 open PRs
-  across 14 target repos; every repo reports `viewerPermission: READ`, so no
-  self-merge is possible and a merge requires a maintainer's click. All agent-
-  doable catches are cleared: opencode #64701 has a clean `opencodejr` PASS
-  ("no new concerns") plus human verification on Windows 11 (duplicate #64722
-  closed in its favour); ant-design #59906's maintainer `lijianan` merged
-  `feature` into the branch at 16:01Z and both prior asks are satisfied;
-  Storybook #37488's stage-3 changes-requested has no posted body, and its triage
-  before/after evidence was never added (production blocked: `pnpm` broken,
-  16 GiB free, posting owner-gated); argent/langfuse/open-design replies, CLA
-  signing and the merge itself are owner gates. The block is a maintainer click,
-  not a code defect. Record: `issues/storybook/storybook-37377.md`.
-- PostHog target CLOSED 2026-11-18, no work shipped: all three queues audited,
-  no viable lane — fork PRs cannot merge as authored (co-author credit only),
-  the five `good first issue` are dead, and every fresh bug in `posthog` /
-  `posthog-js` carries the `self-driving` gate with a competing PR inside a day.
-  Evidence and issue→PR map: `targets/research-log.md` §2026-11-18; cross-case
-  lesson in `LEARNING.md`.
-- LIVE: langfuse #20449 published 2026-11-18 as PR #20456 against `main`, branch
-  `fix/date-range-full-preset-name`, commit `6dad511` on
-  `stussysenik/langfuse`, open, MERGEABLE. `rangeFromString()` now accepts full
-  date-range preset names as well as abbreviations, guarded by the view's
-  allowlist. RED 2 → GREEN 10; web lint, typecheck, format clean; full client
-  suite 596/598 files with two pre-existing posthog timeouts under parallel
-  load. CLA signing and a registered signing key remain the owner's steps.
-  Record: `issues/langfuse/langfuse-20449.md`.
+- software-mansion/starknet.py PR #1761 published 2026-11-26 against `development`:
+  PR-only stale bot, 60 days to stale and 14 to close, issues untouched.
+  RED 1 → GREEN 0 structural check, action lock and YAML parse clean; no live
+  scheduled run. OPEN, MERGEABLE, head `3630689`.
+  Record: `issues/starknet-py/starknet-py-1737.md`.
+
+- FreeCAD PR #34636 published 2026-11-26 against `main`: find `"; "` only
+  outside parenthesis comments in CAM's `Command::setFromGCode()`, so a
+  comment survives save/reopen. RED 1 → GREEN 0 by compiling the exact method
+  with clang++ (5 cases); no build, pre-commit or runtime — body says so.
+  OPEN, MERGEABLE, head `d6f48a7`, checkbox unchecked.
+  Record: `issues/freecad/freecad-34607.md`.
+
+- FreeCAD PR #34637 published 2026-11-26 against `main`: keep the equation
+  type's dependency priority in `_equation_creator()`; creation order is only
+  a fallback. RED 1 → GREEN 0 on the real clone, `py_compile` exit 0; no
+  build, pre-commit or Elmer solve — body says so. OPEN, MERGEABLE,
+  head `7f68781`, checkbox unchecked.
+  Record: `issues/freecad/freecad-34383.md`.
+
+- FreeCAD PR #34634 published 2026-11-26 against `main`: guard non-positive
+  referenced volume in Elmer's heat writer so a 2D body raises `WriteError`
+  instead of writing `Heat Source = Real inf`. RED 1 → GREEN 0 on the real
+  clone, `py_compile` exit 0; no build, pre-commit or Elmer run — body says so.
+  OPEN, MERGEABLE, head `e7af1c6`, AI responsibility checkbox unchecked.
+  Record: `issues/freecad/freecad-34416.md`.
+
+- FreeCAD PR #34635 published 2026-11-26 against `main`: Elmer's Heat, Flow and
+  StaticCurrent writers track assigned bodies so an unreferenced material fills
+  only unassigned bodies. RED 1 → GREEN 0 on all three writers, `py_compile`
+  exit 0; no build, pre-commit or Elmer run — body says so. OPEN, MERGEABLE,
+  head `99fce41`, AI responsibility checkbox unchecked.
+  Record: `issues/freecad/freecad-34384.md`.
+
+- FreeCAD PR #34633 published 2026-11-26 against `main`: one character in
+  `gui_hyperlink.py:95` so dashes survive hyperlink detection. RED 1 → GREEN 0
+  on the real clone; no build, pre-commit or GUI proof — body says so.
+  OPEN, MERGEABLE, head `9e7f707`, commit unsigned, AI responsibility checkbox
+  unchecked pending owner review. Record: `issues/freecad/freecad-34572.md`.
+
+- FreeCAD #34572 and Qiskit #17459 prepped 2026-11-26, both RED 1 → GREEN 0 on
+  standalone repro scripts, both WITHOUT a PR. Neither target permits an agent
+  to present work: FreeCAD's AI_POLICY.md requires human presentation and
+  `Assisted-by:` trailers; Qiskit's CONTRIBUTING.md forbids agent posting and
+  requires a signed CLA. Disk fell 3.4 GiB → 886 MiB, so full builds were not
+  attempted. Records: `issues/freecad/freecad-34572.md`,
+  `issues/qiskit/qiskit-17459.md`. Conventions: `docs/freecad-pr-conventions.md`,
+  `docs/qiskit-pr-conventions.md`. Gate evidence:
+  `docs/research/2026-11-26-freecad-qiskit-preflight.md`.
+
+- software-mansion/cairols PR #1452 published 2026-11-18 against `main`: removed
+  the separate `cargo-machete` install/run CI steps and regenerated
+  `actions.lock`. RED 1 → GREEN 0, `gh actions-lock --verify` exit 0 across 6
+  workflows, `cargo +1.94 check --locked` exit 0. PR OPEN, MERGEABLE,
+  `REVIEW_REQUIRED`, head `55e8845f83`. Partial fix for #1427 (cairols only),
+  so the body says `Refs #1427`. Record: `issues/cairols/cairols-1427.md`.
+
+- software-mansion/starknet.py PR #1755 published 2026-11-18 against `development`:
+  Dependabot now updates GitHub Actions monthly alongside pip. Scratch Ruby/YAML
+  assertion RED 1 → GREEN 0, `gh actions-lock --verify` exit 0 with all 6
+  workflows valid, no workflow or lockfile change. PR OPEN, MERGEABLE,
+  `REVIEW_REQUIRED`, commit `19b1385697`. Record: `issues/starknet-py/starknet-py-1736.md`.
+
+- Owner-postable review nudges for all six open software-mansion PRs drafted at
+  `docs/review-nudges-2026-11-18.md` — maintainer names, exact text and the
+  already-asked caveat on argent #2001. The owner posts; the agent does not.
+
+- software-mansion/starknet-jvm PR #658 published 2026-11-18 against `main`:
+  shared dependency versions now live in `gradle/libs.versions.toml` and both
+  `lib` and `android` use catalog accessors, so JAR/AAR versions cannot drift.
+  RED exit 1 → GREEN exit 0, `gradlew help` and `:lib:compileKotlin` exit 0,
+  `:lib:test -x compileContracts` 309/5/43 identical to clean base. PR OPEN,
+  MERGEABLE, `REVIEW_REQUIRED`, commit `3176b7782c`. Record:
+  `issues/starknet-jvm/starknet-jvm-652.md`.
+
+- MLX lane opened 2026-11-18: `ml-explore/mlx#4905` fix is complete and local on
+  `~/Desktop/mlx` branch `fix/argmax-argmin-0d-keepdims` (2 files, +8/-2). RED
+  `ValueError: vector` -> GREEN shape `()`/value 0, full suite 1031 pass / 9 skip
+  / 18055 subtests, pre-commit and stream-args clean; claim CLEAR against 2046
+  open PRs. Uncommitted and unpublished by design — MLX `AGENTS.md` bans agent
+  commit/PR prose, push, PR and reviewer replies; the owner writes and publishes.
+  Untouched high-value follow-up: #4904 (bf16 SDPA gradients). Record:
+  `issues/mlx/mlx-4905.md`.
+
+- Second MLX fix complete 2026-11-18: #4800 (CPU qqmm ignores nvfp4 global
+  scales). RED `9216` vs expected `1152` -> GREEN exact match; full suite
+  1032 pass / 9 skip / 18055 subtests, pre-commit clean on the formatted tree.
+  Two one-concern branches exist: #4905 live on `fix/argmax-argmin-0d-keepdims`,
+  #4800 saved as a verified patch for `fix/qqmm-nvfp4-cpu-global-scale`
+  (path in the record). Both remain uncommitted and unpublished — MLX's rules
+  make commit/PR prose, push, PR and replies owner-only. Record:
+  `issues/mlx/mlx-4800.md`.
+
+- Software-mansion focus set 2026-11-18 from a 38-repo org sweep. TypeGPU
+  deprioritised (single-maintainer taste, review starvation); fast-close lane
+  `agentic-engineering#48` (docs-only, no PR, 27.8h precedent), engineering lane
+  `react-native-svg#3074` (TS-only Strict-API migration). AI allowed in all
+  repos checked; no binding rule, disclosure customary, org guide says owner
+  writes PR prose. Existing #3389/#2001/#2002 blocked on maintainer review only.
+  Verdict and raw evidence: `docs/research/2026-11-18-software-mansion-org-sweep.md`.
+
+- First new software-mansion pick locked 2026-11-18: `agentic-engineering#48`,
+  a docs-only factual correction (0 comments, 0 open PRs, 27.8h merge precedent).
+  `react-native-executorch#1581` was evaluated and rejected — merged PR #1586
+  (2026-11-02) already implements its first three checkboxes. Ten-task plan,
+  full-repro gates and owner gates: `issues/agentic-engineering/agentic-engineering-48.md`.
+
+- software-mansion/agentic-engineering PR #49 published 2026-11-18 against `main`:
+  the Model pricing section now says the 38/27 counts come from OpenAI's tokenizer
+  and gives the Claude figures (about 65/42). Scratch repro RED exit 1 → GREEN
+  exit 0; `bun run check` and `bun run build` exit 0 on exact commit `b94321e6cf`;
+  rendered before/after screenshots captured. PR OPEN, MERGEABLE, `REVIEW_REQUIRED`,
+  no CI workflows run on the fork, issue #48 cross-referenced. Unsigned commit —
+  key passphrase unavailable, unsigned merges are normal in this repo. Record:
+  `issues/agentic-engineering/agentic-engineering-48.md`.
 
 - TypeGPU #3389 two review passes on 2026-11-18, both from pullfrog. Corrected
   finding `r4593322149`: runtime untyped array literals of different element
@@ -134,6 +151,30 @@
   `issues/typegpu/typegpu-3251-inline-reply.md`. Record:
   `issues/typegpu/typegpu-3251.md`.
 
+- llama.cpp #32335 fix ready 2026-11-18: `issues/llama-cpp/llama-cpp-32335.md`
+  — sanitized parse error in `common/json.cpp` plus regression test; RED 2/3
+  failed -> GREEN 3/3, server-component 58/260/0, final ctest 74/74 after
+  keeping the `parse error` prefix required by `test-jinja`. Worktree
+  `~/Desktop/llama.cpp-json`, branch `fix/json-parse-error-no-echo`, no
+  commit/push/PR. Owner writes PR text and publishes.
+
+- llama.cpp merge standard mined 2026-11-18:
+  `docs/llama-cpp-pr-conventions.md` from
+  `docs/research/2026-11-18-llamacpp-merged-prs-raw.md` (30 community merges,
+  5-10 review threads). Owner must fill the PR template's `## Requirements`
+  with an AI disclosure. No remote action.
+
+- llama.cpp #32401 fix ready 2026-11-18: `issues/llama-cpp/llama-cpp-32401.md`
+  — RED 2.019 -> GREEN 0.155, ctest 74/74, test-backend-ops MTL0 19359/19359;
+  branch `fix/iq3-s-zero-subblock`, 2 files, no commit/push/PR. Owner writes PR
+  text and publishes.
+
+- llama.cpp adopted as the AI/PR target 2026-11-18:
+  `docs/research/2026-11-18-llamacpp-switch.md` — native Mac build (CPU/Metal/
+  Accelerate); AI allowed with disclosure but the owner writes all prose and
+  gates commit/push/PR; one open PR, regression test required. 15 outsider PRs
+  merged 2026-11-16..18. vLLM and LLVM ruled out. No remote action.
+
 - vLLM first-PR triage 2026-11-18: `docs/research/2026-11-18-vllm-first-pr-candidates.md`.
   Rust Frontend is the live outsider lane; #68343 (NixlStats 7 vs 9 fields) is
   the only unclaimed Mac-testable candidate. #41437 already fixed; #63507,
@@ -144,44 +185,7 @@
   (MLX/Metal/Swift) and Valeo (embedded C/C++) are separate lanes. vLLM's
   AGENTS.md bans pure agent PRs and tiny one-off edits, so one substantive
   tested PR is the merge path. No remote action; owner pick of company lane open.
-- LIVE: opencode #64647 published 2026-11-18 as PR #64701 against `dev`, open, maintainer edits on, branch `client-unit-conditions`, commits `31ffbd1` + `81303c1`. `test:unit` used a non-existent `solid` condition, so reactive tests hit `solid-js/dist/server.js` and never updated. Switched unit/watch to `--conditions=browser`, fixed five store-proxy assertions, and added a permanent reactivity regression test. RED probe: server `dist/server.js` memo stayed 2, browser `dist/solid.js` memo became 4. Full unit 2772/0, `check` 35/35. Bot review PASS with one Nit; adopted `unwrap` in `81303c1`, reply `6985180465` posted. Record: `issues/opencode/opencode-64647.md`.
 - LIVE: opencode #64644 published 2026-11-18 as PR #64672 against `dev`, open, maintainer edits on, branch `keep-clone-directory`, commits `c56baf7` + `3389de8`. Home now keeps a chosen sibling-clone directory through add, reload and new-session creation while the server's project id carries identity. Bot review pass 1 fixed: new-session resolution uses the persisted project id when `forDirectory` misses, removed-project selections clear, and the start test matches production lookup. Browser proof: base footer `/home/senik/repo`, fixed `/home/senik/repo-copy`, with before/after captures on `pr-assets-63541`. Focused 21/21, app unit 2776/0, `bun run check` 35/35. Review reply `6984385495` posted; next bot review pending. Record: `issues/opencode/opencode-64644.md`.
-- OpenCode campaign resumed 2026-11-18 at owner directive "let's work on all
-  of them, I like working on opencode". Scope: the unclaimed, macOS-testable
-  issues surfaced 2026-11-18 — #63613, #64689, #64420. #63613 dropped (already
-  fixed upstream by merged PR #63803). #64689 dropped (not reproducible:
-  `model.providerID` survives import verbatim through schema → projector → DB;
-  RED test passed green from the start, maintainer bot also could not reproduce;
-  test removed, clone clean). #64420 FIX COMPLETE and PUSHED: one-line fallback in
-  `theme.tsx` plus RED/GREEN regression test with a framebuffer assertion;
-  `bun run check` 35/35, 7 theme/config suites 86/0. Commit `e97f6a1557`
-  rebased onto dev `ae88eb6a7a` and pushed to
-  `stussysenik/opencode:theme-config-reset` (read back). PR creation BLOCKED by
-  the repo's concurrent-open-PR cap of 3 for non-writers — we hold #64650,
-  #64672, #64701 (3rd opened 16:37 UTC, 4th failed ~17:54 UTC), confirmed via
-  the GraphQL `CreatePullRequest` permission error + REST 404 pattern in
-  `hermes-agent#144309`. Not a rate limit (core 4868/5000, GraphQL 4996/5000,
-  no 429), not issues (10 open), not global PRs (40 open); cap is per-repo.
-  Owner chose to wait — no bypass request, no PR closed; draft probe confirmed
-  drafts count toward the cap. Trigger: any of the 3 PRs closes, then recheck
-  live claim and open. Prepared body at
-  `/private/var/folders/7c/76yhd2613nn5c9y_h7ksv5vm0000gn/T/opencode/pr-body.md`.
-  Recheck live for a competitor PR before opening. Claimed issues
-  (#64693/#64687/#64405/#64632) and PR #64650 (#63541, waiting on a maintainer)
-  stay off this track. Goal-loop control tools are not wired in this OpenCode
-  harness, so this ledger is the objective record. Work one issue at a time:
-  RED repro, smallest fix, full gates, recheck claim live, then owner-gated
-  push/PR. Conventions: `docs/opencode-conventions.md`.
-
-- Design-system target triage 2026-11-18: owner proposed carbon, radix and mui.
-  All three NO-GO on community merge latency via primary-source research by
-  three background agents; full evidence in
-  `docs/research/2026-11-18-{carbon,radix-primitives,mui-material-ui}-target-check.md`.
-  Shortlist figures for radix and mui corrected, carbon added to Rejected.
-  Fastest design-adjacent lane is `nexu-io/open-design` (2.4h median, 211
-  community merges in 30d, 72 GFI, conventions doc present, our PR #9490 open);
-  owner pick pending.
-
 - vercel/ai #23602 published 2026-11-18 as PR #25205 against `main`: Fikra
   OpenAI-compatible provider page under
   `content/providers/04-openai-compatible-providers/44-fikra.mdx` plus one index
@@ -235,10 +239,7 @@
   4115 snapshots pass; tsc + eslint clean. 2026-11-18 live: PR head
   `34cd676a703752caebd6cdfa64c3619d44009707`, base `feature`, MERGEABLE,
   un-merged; all checks pass except `Visual Regression Diff Wait Approve`
-  (pending — needs maintainer approval). 2026-11-24: `yoyo837` requested changes —
-  the fix moves to rc-select; upstream PR `react-component/select#1264` opened,
-  wrapper patch superseded, PR #59906 left OPEN / CHANGES_REQUESTED.
-  Record: `issues/ant-design/ant-design-59630.md`.
+  (pending — needs maintainer approval). Record: `issues/ant-design/ant-design-59630.md`.
 
 - ant-design shortlist scan closed 2026-11-18: no unclaimed fast-merge bug left.
   #59768, #59635, #59683, #54677 already fixed or folded into #59722; #59453 /
@@ -395,8 +396,7 @@
 - LIVE: Storybook PR #37488 `CLI: Use the declared TypeScript version for
   docgen checks` opened 2026-11-16 on
   `stussysenik:fix/storybook-37377-ts-declared-version` → `next`. Closes
-  Storybook #37377. Now 5 files +99/−9 at head `1cb1dd536` (the original
-  `36200fa` commit was 4 files +46/−7). Staff-engineer verification on the exact
+  Storybook #37377. Four files +46/−7. Staff-engineer verification on the exact
   pushed tree: red 2 fails by reverting only the source files, green 70/70,
   broad suites 1046/1046, fmt/lint/CLI tsc exit 0; core tsc's 16 errors are all
   in untouched files. Maintainer edits on, AI tool disclosed, issue
@@ -431,11 +431,6 @@
   kill` timeouts and 8 unhandled ENOENT/trustd errors reproduce identically
   on clean `main` (189 pass) — no regression.
   Record: `issues/paradev/paradev-9288.md`.
-- 2026-11-22 — SUPERSEDES both LIVE lines above: maintainer PR #10133 MERGED
-  2026-11-22 over #9887/#9888 (commit `9dbcff8`). Diagnosis credited by name,
-  our code not used; both our PRs left OPEN with no supersession note. Credit
-  lives in the PR body only, no `Co-authored-by` trailer. Analysis and fork:
-  `issues/paradev/paradev-10133.md`. No upstream comment posted (owner gate).
 - Code-ready local PR, not yet pushed or submitted:
   - `Paradev #8930` → branch `fix/markdown-scroll-restore` @ `fa620737e`.
     Upstream: claimed by `sharmis-tp` on the issue 2026-11-04, no upstream PR
@@ -603,28 +598,6 @@
   Full ranked shortlist and gate details:
   `docs/research/2026-11-17-opencode-high-mergeability.md`.
 - Tooling: stay on this OpenCode setup. No second agent runtime.
-- FOCUS 2026-11-19 — SUPERSEDES the iree pick and the two-track-lane-triage
-  verdict: owner said "continue working on the langfuse and logfire good job".
-  Every issue lane was dead, so self-found two code bugs and fixed them
-  RED→GREEN: logfire `truncate()` off-by-one (local `b5f36a9`) and langfuse
-  `auto_decorate_methods_with` staticmethod unwrap (`441ee95`). Published
-  2026-11-19 after owner yes: logfire issue #2836 + PR #2837, langfuse-python
-  PR #2141 (no issue — repo blocks non-collaborator issue creation). Both OPEN,
-  MERGEABLE, un-merged; GitHub reports `verified: true` on both pushed commits.
-  Records: `issues/logfire/logfire-db-statement-summary-max-length.md`,
-  `issues/langfuse/langfuse-python-staticmethod-auto-decorate.md`. [ ]
-- FOCUS 2026-11-19 — SUPERSEDES the "publish pending owner yes" clause for
-  langfuse-python in the two-SDK-bugs line above. Owner chose "Publish the local
-  fix": branch `fix/prompt-cache-invalidate-prefix` (`cc5d5f5`) pushed to
-  `stussysenik/langfuse-python` and read back; PR `langfuse/langfuse-python#2142`
-  OPEN, MERGEABLE, un-merged, commit `verified: true`, CLA/evaluate/license
-  checks pass. Body follows the target template with the repro inline; no
-  `Fixes #` (repo blocks non-collaborator issue creation). Logfire fix
-  `e856aa0` stays local. Record:
-  `issues/langfuse/langfuse-python-prompt-cache-invalidate-prefix.md`. [ ]
-
-- software-mansion unoccupied sweep 2026-11-20 — owner yes; three PRs published: RNGH #4703 → #4705 (`main`), starknet.py #1738 → #1756 (`development`), enriched-markdown #1208 → #1219 (`main`); all OPEN, base/head and tips read back, no review replies or body edits. #1216 dropped invalid (JNI stub removed 2026-10-22). Records: `issues/react-native-gesture-handler/react-native-gesture-handler-4703.md`, `issues/starknet.py/starknet.py-1738.md`, `issues/enriched-markdown/enriched-markdown-1208.md`. [x]
-- enriched-markdown #1217 published 2026-11-22 as PR software-mansion/enriched-markdown#1221 (OPEN, base `main`, head `stussysenik:ci/swiftpm-app-build` @ `da8297d`): added `rn-ios-spm-build` CI job so the SwiftPM app from #1214 is compiled; one file, actionlint + YAML parse exit 0, macOS build unverified locally and disclosed in body, tip read back, no review replies. Record: `issues/enriched-markdown/enriched-markdown-1217.md`. [x]
 
 ## Tasks
 
@@ -732,6 +705,15 @@
 - 2026-11-18 — TypeGPU #3389: reproduce pullfrog's corrected finding `r4593322149` (runtime untyped literals emit invalid WGSL) as a RED test. [x]
 - 2026-11-18 — TypeGPU #3389: root-cause to snippet relabeling; reject always-throw (breaks `comptime.test.ts:135`), fix at `ArrayExpression[$resolve]` keeping real types through permissive actions. [x] — commit `28033e1`.
 - 2026-11-18 — TypeGPU #3389: full gates (17/17 targeted, 31/31 with comptime, source 4088 / built 3590 pass, types/style/circular-deps clean, deno timeouts proven pre-existing), push, draft owner reply. [x] — PR head `28033e1`, MERGEABLE.
+- 2026-11-18 — Sweep 38 software-mansion repos on primary GitHub data; rank outside-contributor lanes and verify candidate issues against open PRs. [x] — `docs/research/2026-11-18-software-mansion-org-sweep.md`.
+- 2026-11-18 — Pick first new software-mansion issue and recheck it for a competing PR immediately before coding. [ ]
+- 2026-11-18 — Get reviewer attention on #3389 / #2001 / #2002; owner posts the nudges. [ ]
+- 2026-11-18 — agentic #48: recheck claim live and mine 30 merged PRs plus 5–10 review threads. [x]
+- 2026-11-18 — agentic #48: clone upstream, create fork, baseline `bun check` + `bun build` green. [x]
+- 2026-11-18 — agentic #48: write scratch RED check on the clean tree (exit 1) and capture output. [x]
+- 2026-11-18 — agentic #48: add the one factual sentence to `model-pricing.mdx`, no promo link. [x]
+- 2026-11-18 — agentic #48: GREEN check plus full gates on the exact tree, commit `b94321e6cf`. [x] — unsigned, key passphrase unavailable.
+- 2026-11-18 — agentic #48: push branch and open PR #49; record before/after screenshots. [x] — PR OPEN, MERGEABLE, REVIEW_REQUIRED.
 - 2026-11-18 — TypeGPU #3389: close pullfrog's unnamed-struct diagnostic thread by rendering both error sides structurally (`describeType`). [x] — `37768ed`.
 - 2026-11-18 — TypeGPU #3389: re-run gates after `37768ed` (17/17 targeted, 31/31 with comptime, 4089 source, types/style/circular-deps clean). [x]
 - 2026-11-18 — Capture the #3389 review-loop lesson in `ULTIMATE.md` §16 (four rows) and `docs/typegpu-pr-conventions.md` § Review loop mechanics; add the shared-file staging rule to `AGENTS.md`. [x]
@@ -739,89 +721,15 @@
 - 2026-11-18 — Mine 30 merged community PRs + seven review threads; write `docs/ant-design-pr-conventions.md`. [x]
 - 2026-11-18 — Scan recent ant-design issues against linked PRs and the open-PR map; confirm no unclaimed fast-merge bug. [x]
 - 2026-11-18 — Owner pick the fork: bank #59906 and take "a few more PRs" to a repo with unclaimed bugs, or stay on #59842 accepting the upstream cssinjs dependency. [ ]
-- 2026-11-18 — Mine fresh langfuse/langfuse PR conventions from 30 merged community PRs and 12 review threads; write `docs/langfuse-pr-conventions.md`. [x]
-- 2026-11-18 — Scan langfuse/langfuse, langchainjs and langgraphjs issue queues; confirm visible candidates are claimed, fixed, or need a design decision; self-file langfuse #20449 with an offline repro. [x]
-- 2026-11-18 — langfuse #20449: RED test on `rangeFromString` with full preset names (2 failed, 8 passed). [x]
-- 2026-11-18 — langfuse #20449: allowlist-guarded full-name fix, GREEN 10/10, format/lint/typecheck clean, full client suite with two proven load flakes. [x]
-- 2026-11-18 — langfuse #20449: commit `6dad511`, push, open PR #20456 with the target template; verify open/MERGEABLE. [x]
-- 2026-11-18 — Owner: work all unclaimed opencode issues; objective recorded in Active (no goal tools in OpenCode). [x]
-- 2026-11-18 — opencode #63613: branch off dev, reproduce COLORTERM=truecolor RED. [superseded — already fixed upstream by merged PR #63803 via commit c523434e36; #63620 closed unmerged but its fix landed. Issue left open/stale. No work needed.]
-- 2026-11-18 — opencode #63613: pin rgb capability in test, GREEN, full gates, recheck claim. [superseded — see above]
-- 2026-11-18 — opencode #64689: reproduce session-import providerID rewrite RED. [dropped — not reproducible; providerID preserved verbatim through schema → projector → DB, RED passed green from start, maintainer bot also could not reproduce; test removed, clone clean.]
-- 2026-11-18 — opencode #64420: reproduce theme-reset RED. [x] — two removal cases fail with `Expected: "opencode" / Received: "tokyonight"` on base.
-- 2026-11-18 — opencode #64420: one-line `?? "opencode"` fallback in theme effect plus early-return removal; GREEN with framebuffer assertion, RED re-verified after reverting the fix. [x]
-- 2026-11-18 — opencode #64420: full gates — `bun run check` 35/35 (repo-pinned bun 1.4.4), `typecheck:tsc` 33/33, 7 theme/config suites 86 pass / 0 fail. [x]
-- 2026-11-18 — opencode #64420: issue record `issues/opencode/opencode-64420.md` and journal entry; local fix pending commit. [x]
-- 2026-11-18 — opencode #64420: recheck claim live for competitor PR, owner yes, signed commit, push, open PR. [ ]
+- 2026-11-18 — starknet-jvm #652: verify current-main duplication, no open PR, Gradle baseline, scratch RED. [x]
+- 2026-11-18 — starknet-jvm #652: add `gradle/libs.versions.toml` and convert both module build files; GREEN plus `help`/`compileKotlin` gates. [x] — commit `3176b77`.
+- 2026-11-18 — starknet-jvm #652: clean-base control for `:lib:test -x compileContracts` (309/5/43 identical). [x]
+- 2026-11-18 — starknet-jvm #652: fork, push, open PR #658, record evidence. [x] — PR MERGEABLE, REVIEW_REQUIRED.
+- 2026-11-18 — starknet.py #1736: verify no github-actions ecosystem on `development`, no PR, scratch RED. [x]
+- 2026-11-18 — starknet.py #1736: add github-actions dependabot entry, GREEN, YAML and actions-lock gates. [x] — commit `19b1385`.
+- 2026-11-18 — starknet.py #1736: fork, push, open PR #1755 against `development`, record evidence. [x]
+- 2026-11-18 — Draft owner-postable nudges for all six open software-mansion PRs. [x] — `docs/review-nudges-2026-11-18.md`.
+- 2026-11-18 — cairols #1427: prove step still on `main`, no PR, scratch RED. [x]
+- 2026-11-18 — cairols #1427: delete four CI lines, regenerate `actions.lock`, GREEN, YAML and cargo gates. [x] — commit `55e8845`.
+- 2026-11-18 — cairols #1427: fork, push, open PR #1452, add @Arcticae nudge. [x] — PR MERGEABLE, REVIEW_REQUIRED.
 - 2026-11-18 — Compare OpenCV, Expo, Angular, Flutter and google/heir on AI-agent merge probability, read each repo's AI rules and record the human intervention split. [x] — `docs/research/2026-11-18-oss-focus-ai-merge-decision.md`.
-- 2026-11-19 — penpot #13134: mine 30 merged PRs + review threads, write `docs/penpot-conventions.md` (What/Why/How body, `Closes #N` + `gh.py link-issue`, DCO, milestone gates). [x]
-- 2026-11-19 — penpot #13134: root-cause to `Tool.executeAndReport` returning plain `TextResponse` on `PluginTaskError`; add `ErrorResponse` type and RED test (14/1 fail). [x]
-- 2026-11-19 — penpot #13134: return `ErrorResponse` from the catch path, GREEN 15/15; full gates — server suite 130/0, fmt/build/types clean, commit validators 7/7. [x]
-- 2026-11-19 — penpot #13134: commit `0ed616d` and push to fork `issue-13134`, read back with `git ls-remote`, GitHub `verified: true`; PR body drafted in record. [x]
-- 2026-11-19 — penpot #13134: verify live `develop` lacks `ErrorResponse`, correct the mined note, add MCP CI/gate findings to `docs/penpot-conventions.md`, push `60dc1f1`. [x]
-- 2026-11-19 — penpot #13134: owner authorized publishing; opened draft PR #13159 against `develop`, verified draft/base/head/mergeable and closing reference to #13134. [x]
-- 2026-11-19 — penpot #13134: `gh.py link-issue` denied (no `AddCloseIssueReferences` permission); `Closes #13134` in the body already created the closing reference. [x]
-- 2026-11-19 — penpot #13134: mark PR #13159 ready once a maintainer milestones the issue, then verify both milestone gates and MCP CI. [ ]
-- 2026-11-19 — open-design #9536: parked with RED repro on branch `issue-9536`; resume at dependency install, then boot-merge fix and full gates. [ ]
-- 2026-11-19 — open-design #9536 target withdrawn; owner corrected that the work is penpot. [x]
-- 2026-11-19 — Owner expanded AI/ML focus to two tracks, langfuse + logfire; close-none confirmed — no PR closed, none duplicated. [x]
-- 2026-11-19 — Two-track plan written to `tasks/plan.md`; live claim audit: langfuse #20340/#20462 unclaimed, #20346/#20371/#20251/#20249 have open PRs; logfire #2706/#2779/#2769/#2810 unclaimed, headline bugs all claimed. [x]
-- 2026-11-19 — langfuse: clone `langfuse-python`, mine conventions, RED repro for #20340; owner lane approval first. [ ] [superseded by the 2026-11-19 two-track lane triage — #20340 fixed on main, #1799 disproved; no clean lane]
-- 2026-11-19 — logfire: clone `pydantic/logfire`, mine conventions, RED repro for #2706; owner lane approval first. [ ] [superseded by the 2026-11-19 two-track lane triage — #2706 hosted-only, #1516 upstream-blocked, #2549/#1737 claimed; no clean lane]
-- 2026-11-19 — langfuse #20456: draft maintainer ping for owner to post; no self-ping. [ ]
-- 2026-11-19 — oxcaml #8111: verify root cause in `create_switch` + `apply_cont_expr.ml:compare`, guard idiom from `cfg_merge_blocks.ml:62-63`. [x]
-- 2026-11-19 — oxcaml #8111: normalise debuginfo on dedup key under `not gdwarf_may_alter_codegen`, keep original as value; rebuild/install. [x]
-- 2026-11-19 — oxcaml #8111: two fexpr-dump regression tests (default single raise; DWARF-flag two arms), harness RED→GREEN, full flambda2 suite 209/0. [x]
-- 2026-11-19 — oxcaml #8111: format clean (ocamlformat 0.29.0, `80ch.sh`), commit `c5ab6dfc45`, push to fork, read back; PR draft in record. [x]
-- 2026-11-19 — oxcaml #8111: owner authorization to open PR against `oxcaml/oxcaml:main` from `stussysenik:fix/flambda2-switch-dedup`. [x]
-- 2026-11-19 — oxcaml #8111: mine 30 merged PRs / six review threads / CI workflows, write `docs/oxcaml-pr-conventions.md`; owner says "let's try"; open PR #8185 and read back OPEN, MERGEABLE, closes #8111, disclosure intact. [x]
-- 2026-11-19 — oxcaml #8111: await maintainer review on PR #8185; no in-thread posting. [ ]
-- 2026-11-19 — oxcaml #8111: full `make -s test` incomplete at 40m (1102 passed, disk 98% link error, `macos-lldb-arm64` attach); caveat PATCHed into PR #8185 body via REST and read back, boot-compiler green. [x]
-- 2026-11-19 — defradb + riscv-boom target checks complete: both NO-GO under stop-loss, keep current lanes. Evidence `targets/defradb.md`, `targets/riscv-boom.md`. [x]
-- 2026-11-19 — Two-track lane triage: audited both queues, disproved #20340/#1799/#2706/#1516 and the claimed #2549/#1737; both clones clean on `main`, no fork/PR/comment. [x] — `docs/research/2026-11-19-two-track-lane-triage.md`.
-- 2026-11-19 — Record the supersession in `JOURNAL.md`, `DOCS.md` and `tasks/plan.md`; commit and push to origin/main. [x]
-- 2026-11-19 — Owner picks the next route: arrow-rs Rust entry (recommended) or continued logfire feature-issue scan. [ ] [superseded by the 2026-11-19 FOCUS to continue langfuse + logfire]
-- 2026-11-19 — langfuse + logfire: self-found two code bugs after every issue lane came back dead; both reproduced live RED before any edit. [x]
-- 2026-11-19 — logfire: `truncate()` off-by-one fixed (one line), RED test added, 13 snapshots updated; GREEN 39 targeted, ruff/pyright clean, full suite 7 failed/3557 passed vs baseline 8 failed/3555. [x] — `issues/logfire/logfire-db-statement-summary-max-length.md`.
-- 2026-11-19 — langfuse-python: `auto_decorate_methods_with` staticmethod guard added, RED test added; GREEN 3 targeted, ruff/mypy clean, full suite 1012 passed / 26 pre-existing errors. [x] — `issues/langfuse/langfuse-python-staticmethod-auto-decorate.md`.
-- 2026-11-19 — Both fixes committed locally with `stussysenik` identity (`b5f36a9`, `441ee95`) on feature branches; issue + PR drafts in records. [x]
-- 2026-11-19 — Publish the two self-filed issues and PRs (fork, push, issue, PR) — blocked on owner yes. [ ] [closed by the owner's 2026-11-19 "Open the PRs for all"]
-- 2026-11-19 — Published logfire: branch `fix/db-statement-summary-max-length` pushed to the pre-existing `stussysenik/logfire` fork (read back `b5f36a9`), issue https://github.com/pydantic/logfire/issues/2836, PR https://github.com/pydantic/logfire/pull/2837 OPEN/MERGEABLE/un-merged with `Fixes #2836` and the repo's AI-use line. [x]
-- 2026-11-19 — Published langfuse-python: fork `stussysenik/langfuse-python` created, branch `fix/staticmethod-auto-decorate` pushed (read back `441ee95`), PR https://github.com/langfuse/langfuse-python/pull/2141 OPEN/MERGEABLE/un-merged. Issue creation blocked for non-collaborators (GraphQL permission error, REST 404) so repro is inline. [x]
-- 2026-11-19 — Verified both pushes: head repo forks correct, author `stussysenik`, GitHub `verified: true` on both commits. #20456 left untouched and unposted. [x]
-- 2026-11-19 — logfire truncate_sequence short-limit guard: RED 8/GREEN 8, local commit e856aa0, publish pending owner yes. [x]
-- 2026-11-19 — langfuse-python PromptCache.invalidate prefix scope: RED 2/GREEN 2, local commit cc5d5f5, publish pending owner yes. [x]
-- 2026-11-19 — Published langfuse-python PR #2142 after owner yes: branch `fix/prompt-cache-invalidate-prefix` (`cc5d5f5`) pushed to `stussysenik/langfuse-python` and read back; PR OPEN/MERGEABLE/un-merged, commit `verified: true`, CLA/evaluate/license checks pass. Body uses the target template with inline repro; no `Fixes #`. [x]
-- TypeGPU PR #3389 branch synced 2026-11-20 — `fix/array-type-mismatch` refreshed from upstream main (`1c372942` → head `4bce8e4f`) via fork temp-ref merge; BEHIND cleared to BLOCKED/MERGEABLE, awaiting maintainer review, pullfrog CI pending. No review replies. Record: `issues/typegpu/typegpu-3251-pr.md`. [ ]
-- 2026-11-20 — penpot #13192/#13194 diff-only reviews on disk with draft bodies; both clean, zero-review; posting held on owner yes. Records: `issues/penpot/penpot-13192.md`, `penpot-13194.md`. [x]
-- 2026-11-20 — owner yes to post #13192 and #13194 COMMENT reviews, then verify both on the reviews API. [x]
-- 2026-11-20 — Posted #13192 and #13194 COMMENT reviews as `stussysenik`; both verified `COMMENTED` on the reviews API at 02:02:18Z and 02:02:19Z. No code, no commit, no push. Records: `issues/penpot/penpot-13192.md`, `penpot-13194.md`. [x]
-- 2026-11-20 — penpot #13193 diff-only review analysed; centering and light-theme contrast fixes both verified in source, no blocking findings. [x]
-- 2026-11-20 — owner said "continue closing new Penpot PR issues"; treated as post authorization for this turn. [x]
-- 2026-11-20 — Posted #13193 COMMENT review as `stussysenik`, verified `COMMENTED` on the reviews API at 02:10:28Z. Record: `issues/penpot/penpot-13193.md`. [x]
-- 2026-11-20 — penpot #13160 diff-only review analysed; three shortcuts-doc cell fixes all verified in source, no blocking findings. [x]
-- 2026-11-20 — #13160 COMMENT review drafted at /tmp, not posted; needs fresh owner yes (the prior yes was spent on #13193). [ ]
-- 2026-11-20 — Posted #13160 COMMENT review as `stussysenik`, verified `COMMENTED` on the reviews API at 02:20:32Z; supersedes the pending item above. Record: `issues/penpot/penpot-13160.md`. [x]
-- Two software-mansion PR fixes pushed 2026-11-20 — owner said "fix these", TypeGPU #3389 excluded. #1755 dependabot actions group (`53953f6`) and #658 full Gradle version catalog (`950ab1c`); both branch tips read back, PR heads match. No Gradle run (no Java), no PR body edits, no reviews. Records: `issues/starknet.py/starknet.py-1755.md`, `issues/starknet-jvm/starknet-jvm-658.md`. [x]
-- 2026-11-20 — RNGH #4703: one-line docs fix (`disallowInterruption: true`), commit `0448bab` on `docs/native-gesture-disallow-interruption`, PR #4705 open on `main`. [x]
-- 2026-11-20 — starknet.py #1738: codespell `Typos` workflow + regenerated lockfile + 3 typo fixes, commit `892bf089` on `ci/typo-checks`, PR #1756 open on `development`. [x]
-- 2026-11-20 — enriched-markdown #1208: reorder pending-style reset before emit in `toggleInlineStyle`, commit `aa9238c4` on `fix/android-inline-style-state`, PR #1219 open on `main`; no local Android toolchain, CI compiles. [x]
-- 2026-11-20 — enriched-markdown #1216 dropped invalid on current `main` (hand-written JNI codegen stub removed 2026-10-22 in `52481e5d`); no PR, no comment. [x]
-- 2026-11-22 — koota #324: selected from a pmndrs survey over runner-up #362; cloned `canary` at `c2497776`, set local identity, RED repro `expected [ 1069 ] to include 1067` (exit 1). [x]
-- 2026-11-22 — koota #324: root-caused to per-generation AND of `or` masks; fixed three query paths (`passesStaticMasks`, `passesStaticBitmasks`, `scanMaskPages`), GREEN 14/14; full gates exit 0 (test 515/515 + 28/69/57, typecheck, lint, test:build 641). [x]
-- 2026-11-22 — koota #324: record `issues/koota/koota-324.md` + `issues/README.md` row; local commit on `fix/or-across-generations`, not published. [x]
-- 2026-11-22 — koota #324: mined 30 merged community PRs (`docs/koota-pr-conventions.md`, `docs/research/2026-11-22-koota-merged-prs-raw.md`), pushed `e7a6c638` to `stussysenik/koota:fix/or-across-generations` (verified), opened PR #368 against `canary` on owner go; OPEN/MERGEABLE, title and body aligned to mined conventions and read back, no CI checks reported yet. [x]
-- 2026-11-22 — enriched-markdown #1217 SwiftPM CI build job: pushed `da8297d`, opened PR #1221 on `main`, read back OPEN with the template body, no review replies. [x]
-- 2026-11-22 — TresJS / Vue / Vite openness and investment check: two read-only research files written, numbers independently re-run; Tres NO-GO, Vue CONDITIONAL best of three, Vite CONDITIONAL behind Vue, three.js top similar target. No target repo touched. [x] — `docs/research/2026-11-22-tresjs-vue-vite-target-check.md`, `docs/research/2026-11-22-similar-tresjs-vue-targets.md`.
-- 2026-11-22 — vuejs/core #16402: fixed tokenizer truncating nested brackets in dynamic directive args; pushed `b1ce11f6` to `stussysenik/core-1:fix/nested-brackets-dynamic-arg` (tip read back, GitHub `verified: true`), opened PR #16405 on `main` on owner go; OPEN/MERGEABLE, body read back, full suite 4302 passed / 6 skipped, pre-push hook passed legitimately after building the global bundle + installing Playwright chromium. No issue comment or review reply. Record: `issues/vuejs-core/vuejs-core-16402.md`. [x]
-- 2026-11-24 — harness-sdk #6334: owner overrode the claimant/abandoned stash decision — restored the idempotent-injection fix on `fix/skills-idempotent-injection` (commit `712aa1e`), pushed fork tip read back (`verified: true`), opened PR #6514 on `main`, claimant named in the PR, no issue comment or review reply; record `issues/harness-sdk/harness-sdk-6334.md`. [x]
-- 2026-11-24 — harness-sdk #6321 record: replaced the stale "blocked on owner yes" Publishing section with the published PR #6511 facts. [x]
-- 2026-11-24 — Ladybird high-merge triage: NO-GO, non-maintainer PRs banned outright; research file + journal line, local commit `db0886e` pushed and read back. [x] — `docs/research/2026-11-24-ladybird-high-merge-triage.md`
-- 2026-11-24 — software-mansion high-merge triage: pick enriched-markdown #1191, runner-up reanimated #11486; #1216 confirmed stale. [x] — `docs/research/2026-11-24-software-mansion-high-merge-triage.md`
-- 2026-11-24 — hardware-credit target screens: three read-only triages; pick ArduPilot #35276, runner-up OpenROAD #12405 (maintainer-assigned), Glasgow #1285 best credit but hard LLM ban. [x] — `docs/research/2026-11-24-hardware-{eda,eda-tools,robotics}-triage.md`
-- 2026-11-24 — rc-select #1264: moved the autocomplete default fix upstream after yoyo837's CHANGES_REQUESTED on ant-design#59906; fork + clone, RED→GREEN, full gates exit 0, commit `0990851` pushed and read back, PR OPEN on `master`. Releases stay maintainer-side; no ant-design quick fix was unclaimed. [x] — `issues/ant-design/ant-design-59630.md`
-- 2026-11-24 — ArduPilot #35276 GNSS fixed-offset OOB read fixed and published as PR https://github.com/ArduPilot/ardupilot/pull/35365 (base master, commit 473f469, fork tip read back); ASan RED exit 134 to GREEN exit 0, in-tree gtest 1 failed to 0 failed; CI pending at publication, full suite and SITL unverified locally. No issue comment or review reply. Record: issues/ardupilot/ardupilot-35276.md. [x]
-- 2026-11-24 — ant-design #59841 Popover `unique` smooth transition, mirroring the shipped Tooltip path, published as PR https://github.com/ant-design/ant-design/pull/59980 (base master, commit `9318b41`, fork tip read back, MERGEABLE); RED→GREEN focused test, 28 suites / 635 tests, tsc + eslint + biome + remark clean; 10 files, 254/4 lines. No browser screenshots. No issue comment or review reply. Record: issues/ant-design/ant-design-59841.md. [x]
-- 2026-11-24 — ant-design #48884 Sider breakpoint tokens fixed by deriving `dimensionMaxMap` from `screen<Breakpoint>Min - 0.02` via `useToken()`, published as PR https://github.com/ant-design/ant-design/pull/59981 (base master, commit `d7701ff`, fork tip read back, MERGEABLE); RED `991.98px` → GREEN `1299.98px`, Layout 8 suites / 82 tests, tsc + eslint + biome clean; 2 files, 55/11 lines. No browser screenshots. No issue comment or review reply. Record: issues/ant-design/ant-design-48884.md. [x]
-- 2026-11-24 — Storybook #37735: Greptile P1 (deferred install misses a non-workspace config package) and P2 (test bypasses runFix/memfs) fixed on `fix/storybook-37355-eslint-plugin-package`; RED `expected [] to include '/root'` → GREEN 4/1, fresh gates 8 focused + 785 broad tests, tsc, oxfmt, oxlint all exit 0, 6 files +134/−42; local commit, fork push and owner-posted reply pending owner yes. [x] — `issues/storybook/storybook-37355.md`
-- 2026-11-24 — Storybook #37488: Greptile P1 (empty `docgenSpecifier` bypasses installed TypeScript) fixed by `specifier || 'typescript'`; RED `expected null to deeply equal { version: '7.0.2' }` → GREEN 40/40, fresh gates 39 files / 787 tests, tsc, oxfmt, oxlint all exit 0, 2 files +26/−1; local commit `603553fd63`, fork push and owner-posted reply pending owner yes. [x] — `issues/storybook/storybook-branches.md`

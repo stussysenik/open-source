@@ -11,3 +11,4 @@ The high-level name for this is reviewer-think-first: before pushing, spend a fe
 - one sentence
 - clarity
 - brevity
+- also sort of expect the average time it'll take to do it all!! expected time

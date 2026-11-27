@@ -27,6 +27,8 @@ open-source/
     open-design/         open-design-9481 record + PR body
     argent/              argent records + patches (1969, 1971)
     payload/             payload records (19482); #19690 shortlist in docs/payload-first-pr.md
+    freecad/             freecad-34572 record, patch, verify script
+    qiskit/              qiskit-17459 record, patch, reno note, verify script
   targets/               research data, never copied target code
   tasks/lessons.md       corrections, read at session start
   notes/                 owner-written markdown, hands-off
@@ -45,10 +47,15 @@ open-source/
 | TypeGPU #3251 | `~/Desktop/typegpu` | `fix/array-type-mismatch` @ `f878d81` | PR #3389 open, source + built suites green, issue fully fixed |
 | payload #19690 | `~/Desktop/payload` | `fix/doc-controls-narrow-viewport` @ `a11107d6bf` | PR #19695 open on `3.x`, fork `stussysenik/payload` |
 | payload #19482 | `~/Desktop/payload` | `fix/storage-vercel-blob-server-entry` @ `4fb3e00d46` | PR #19696 open on `3.x`, fork `stussysenik/payload` |
-| oxcaml #8111 | `~/Desktop/oxcaml` | `fix/flambda2-switch-dedup` @ `c5ab6dfc45` | PR [#8185](https://github.com/oxcaml/oxcaml/pull/8185) open on `main`, fork `stussysenik/oxcaml`, MERGEABLE |
-| RNGH #4703 | `~/Desktop/react-native-gesture-handler` | `docs/native-gesture-disallow-interruption` @ `0448babc` | PR [#4705](https://github.com/software-mansion/react-native-gesture-handler/pull/4705) open on `main`, fork `stussysenik/react-native-gesture-handler` |
-| starknet.py #1738 | `~/Desktop/starknet.py` | `ci/typo-checks` @ `892bf089` | PR [#1756](https://github.com/software-mansion/starknet.py/pull/1756) open on `development`, fork `stussysenik/starknet.py` |
-| enriched-markdown #1208 | `~/Desktop/enriched-markdown` | `fix/android-inline-style-state` @ `aa9238c4` | PR [#1219](https://github.com/software-mansion/enriched-markdown/pull/1219) open on `main`, fork `stussysenik/enriched-markdown` |
+| FreeCAD #34572 | `~/Desktop/freecad` | `fix/draft-hyperlink-dashes` @ `9e7f707` | PR #34633 open on `main`, fork `stussysenik/FreeCAD`, unsigned |
+| FreeCAD #34416 | `~/Desktop/freecad` | `fix/elmer-total-power-2d` @ `e7af1c6` | PR #34634 open on `main`, fork `stussysenik/FreeCAD` |
+| FreeCAD #34384 | `~/Desktop/freecad` | `fix/elmer-material-references` @ `99fce41` | PR #34635 open on `main`, fork `stussysenik/FreeCAD` |
+| FreeCAD #34607 | `~/Desktop/freecad` | `fix/cam-comment-annotation` @ `d6f48a7` | PR #34636 open on `main`, fork `stussysenik/FreeCAD` |
+| FreeCAD #34383 | `~/Desktop/freecad` | `fix/elmer-equation-priority` @ `7f68781` | PR #34637 open on `main`, fork `stussysenik/FreeCAD` |
+| FreeCAD #33978 | `~/Desktop/freecad` | `fix/fem-frequency-step-time` @ `b1a744d` | PR #34638 open on `main`, fork `stussysenik/FreeCAD` |
+| starknet-jvm #648 | `~/Desktop/starknet-jvm` | `ci/typos-check` @ `5dc14ef` | PR #661 open on `main`, fork `stussysenik/starknet-jvm` |
+| starknet.py #1737 | `~/Desktop/starknet-py` | `ci/stale-prs` @ `3630689` | PR #1761 open on `development`, fork `stussysenik/starknet.py` |
+| Qiskit #17459 | no clone | patch only | patched locally 2026-11-26, no PR — agent posting forbidden |
 
 A fork is created only when the owner authorizes a PR. No worktree is open:
 there is one in-flight change per clone. Never edit one repo's source from

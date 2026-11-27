@@ -20,8 +20,9 @@ review record.
 Before any branch exists, all six must hold:
 
 - Issue is open and unassigned.
-- `gh search prs --repo ParadevAI/Paradev --state open -- "<keywords>"` returns
-  no matching open PR. Keyword search is evidence, not proof; recheck at PR time.
+- No related open PR, by the paginated title/body reference map in
+  `docs/oss-playbook.md` §12. Keyword search and issue-timeline links are
+  hints, not proof; recheck immediately before the push.
 - The fix fits one conventional commit and one concern.
 - The diff is the smallest that proves the fix. Touch the fewest files; no new
   file, abstraction, or drive-by edit unless no seam exists. Count the files

@@ -124,12 +124,3 @@ A changed mind is a new line marking the old one superseded, never an edit.
   maintainer-edit/CLA boxes and "unpublished" lifecycle lines all go stale the
   moment the PR exists. Sync the record to the live body (diff it) before
   closing the task; a record that contradicts the live PR is worse than none.
-- 2026-11-18 — PostHog's bug queues are AI-commoditized: every fresh bug in
-  `PostHog/posthog` and `posthog-js` gets a `posthog self-driving` bot comment
-  within hours and a competing PR within a day (#5770→#5772, #5695→#5704,
-  #5785→#5798); `PostHog/posthog` fork PRs get no backend CI, cannot merge as
-  authored, and land only as co-author credit after an engineer recreates the
-  change. The engineering surface is effectively closed; the real lesson is that
-  a small-bug lane in a mature OSS repo is now a signal chase with near-zero
-  merge odds, and the scarce skill is a substantive red-first fix with full gates
-  in a repo where community PRs actually merge. Evidence: `targets/research-log.md`.

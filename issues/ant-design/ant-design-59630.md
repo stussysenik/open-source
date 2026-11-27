@@ -48,25 +48,3 @@ references. The 3 open PRs matching `new-password` are Input-password PRs
 default in the issue thread (yoyo837 and zombieJ, 2026-11-13). Upstream
 react-component/select#1249 closed COMPLETED; upstream default unchanged, so
 the fix belongs in the antd wrapper.
-
-## Superseded 2026-11-24 — fix moved upstream
-
-`yoyo837` requested changes on PR #59906 on 2026-11-24: "let's make the change
-in rc-select and cut releases for Select, Cascader, and TreeSelect". QDyanbing
-and zombieJ asked for the same in the inline thread. The wrapper patch above
-is superseded; the source default now changes in rc-select.
-
-Fork `stussysenik/select` created 2026-11-24, cloned to `~/Desktop/select`,
-branch `fix/autocomplete-default-off`. One-line source change at
-`src/SelectInput/Input.tsx:174` (`'new-password'` → `'off'`), plus the README
-default and nine snapshots. RED at `tests/Select.test.tsx:1442`
-(`Expected: "off", Received: "new-password"`), GREEN after the edit. Gates all
-exit 0: 24 suites / 466 tests / 21 snapshots, `tsc`, `lint` (38 pre-existing
-warnings, 0 errors), `compile`, prettier, `git diff --check`. Commit `0990851`
-pushed and read back with `git ls-remote`.
-
-Upstream PR: https://github.com/react-component/select/pull/1264 — OPEN,
-`fix: default autocomplete to off`, base `master`, `Closes #1249`. npm releases
-for `@rc-component/{select,cascader,tree-select}` stay maintainer-side; this
-account has no publish rights. PR #59906 stays OPEN / CHANGES_REQUESTED; no
-reviewer reply was posted.

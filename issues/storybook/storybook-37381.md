@@ -250,11 +250,3 @@ watching it print.
 ## Checklist
 
 - Lifecycle contract: `../CHECKLIST.md`. Current step: Step 5 — Review (PR #37487 open on next; waiting on valentinpalkovic/ndelangen; labels ask pending).
-
-## Bot review outcome — 2026-11-24
-
-`storybook-contribution-review[bot]` marked all three stages passed on `c6974e7`:
-architecture, code quality and runtime verification. It ran the CLI on fixtures
-for both base and head and confirmed before/after messages and untouched files.
-PR head on the fork still reads `c6974e7`. Only the `bug`/`qa:*` labels remain,
-which contributors cannot apply.

@@ -1,10 +1,10 @@
 # Open Design #9481 → PR #9490 — Design Files tab cannot be closed
 
 Status: PR open — [#9490](https://github.com/nexu-io/open-design/pull/9490)
-(`fix/design-files-tab-close-pr1`, commits `fdc80b8` + `087f401`, 8 files,
-+285/−25). `nettee` (Looper) requested changes on the dropped
-`designFilesTabHidden` field; fixed and pushed `087f401` with route-level
-regression tests. Awaiting re-review and green CI.
+(`fix/design-files-tab-close-pr1`, commits `fdc80b8` + `087f401`, 9 files,
++285/−25). `nettee` (Looper) APPROVED `087f401` with `outcome=clean`; all 34
+check runs on that head are success or skipped. Merge waits on manual QA,
+product sign-off and the duplicate-PR comparison — not on code.
 No `Fixes #9481`; the issue stays open.
 Opened: 2026-11-16 upstream. Record created: 2026-11-16.
 
@@ -169,4 +169,41 @@ closability slice is open as PR #9490; the other two commits remain local.
 
 ## Checklist
 
-- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 5 — Review (PR #9490 open; nettee APPROVED; CI green; merge waits on owner + merge-party).
+- Lifecycle contract: `../CHECKLIST.md`. Current step: Step 5 — Review (PR #9490 open; nettee APPROVED; CI green; merge waits on QA + product sign-off + duplicate comparison + merge-party).
+
+## Duplicate PR comparison — 2026-11-18
+
+`lefarcen` asked both authors to compare #9490 with #9542 before either lands.
+
+- #9542 (xxiaoxiong, opened 2026-11-18 11:45): 36 files, +501/−59, 12 commits.
+  `CHANGES_REQUESTED` from `nettee` on three P1 findings; `Validate workspace`
+  and `Web workspace tests (1/2)` failing; `needs-design-review`.
+- Two of its P1s are outside #9481: OpenRouter BYOK model routing in
+  `apps/daemon/src/runtimes/byok-opencode.ts` and nested zero-byte exclusion in
+  `apps/daemon/src/collab/vela-cli-resource-adapter.ts`. The third — hidden tab
+  still rendered and selectable — is handled in #9490 by swapping in a reopen
+  `Tab` with `data-testid="design-files-tab-reopen"`.
+- #9490 keeps `designFilesTabHidden` in the daemon tabs API as a validated
+  boolean with a route round-trip test. #9542's body describes per-project
+  localStorage.
+- Verdict: #9490 is the focused closability slice (9 files, APPROVED, green).
+  #9542 bundles unrelated daemon changes and is red.
+
+### Waiting on — 2026-11-18
+
+- Manual QA pass: `lefarcen` said hold off self-merging until QA is looped in.
+- Product sign-off: `needs-product-review` on #9490; `design-approved` already set.
+- Duplicate resolution: comparison above; owner posts it, agent does not.
+- Maintainer merge: only ivy-ting/gg, nettee and AmyShang-alt merge, via merge queue.
+- GitHub still reports `mergeable_state: unstable` though every check is success
+  or skipped. Repo gate, not a code failure.
+
+### Draft for owner to post on #9490 — not posted
+
+> Compared #9542 with #9490 as requested. #9490 is the focused closability
+> slice (9 files, +285/−25, nettee APPROVED, all checks green) and persists the
+> hidden state through the daemon tabs API with a route round-trip test. #9542
+> carries 36 files and three P1 findings — two unrelated to #9481 (BYOK
+> OpenRouter routing, nested zero-byte exclusion) and one where the hidden
+> Design Files tab stays selectable. Please let #9490 be the one that lands;
+> QA and product sign-off can proceed here.

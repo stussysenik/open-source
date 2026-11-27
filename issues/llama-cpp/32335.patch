@@ -1,0 +1,66 @@
+diff --git a/common/json.cpp b/common/json.cpp
+index 37713cef2..0c90f6f8c 100644
+--- a/common/json.cpp
++++ b/common/json.cpp
+@@ -8,6 +8,7 @@
+ #include <iterator>
+ #include <new>
+ #include <set>
++#include <string>
+ #include <unordered_map>
+ #include <vector>
+ 
+@@ -204,6 +205,9 @@ common_json common_json::parse(const std::string & text) {
+         common_json out;
+         as_json(&out) = ordered_json::parse(text);
+         return out;
++    } catch (const ordered_json::parse_error & e) {
++        // nlohmann echoes the offending input in the message; keep the position only
++        throw common_json_error("parse error at byte " + std::to_string(e.byte));
+     } catch (const std::exception & e) {
+         throw common_json_error(e.what());
+     }
+diff --git a/tests/test-server-component.cpp b/tests/test-server-component.cpp
+index bef83e1eb..3e5c7af2a 100644
+--- a/tests/test-server-component.cpp
++++ b/tests/test-server-component.cpp
+@@ -1,5 +1,6 @@
+ #include "testing.h"
+ 
++#include "../common/json.h"
+ #include "../tools/server/server-chat.h"
+ #include "../tools/server/server-common.h"
+ #include "../tools/server/server-decision.h"
+@@ -936,6 +937,24 @@ static void test_pcm_f32_to_s16(testing & t) {
+     t.assert_true ("empty",          pcm_f32_to_s16(nullptr, 0).empty());
+ }
+ 
++static void test_json_parse_error_no_echo(testing & t) {
++    const std::string marker = "MARKER private prompt";
++    const std::string bad = "{\"messages\":[{\"role\":\"user\",\"content\":\"" + marker + "\x01\"}]}";
++
++    bool thrown = false;
++    std::string message;
++    try {
++        common_json::parse(bad);
++    } catch (const common_json_error & e) {
++        thrown = true;
++        message = e.what();
++    }
++
++    t.assert_true("parse error throws", thrown);
++    t.assert_true("message has byte position", message.find("parse error at byte") != std::string::npos);
++    t.assert_true("message does not echo input", message.find(marker) == std::string::npos);
++}
++
+ int main(int argc, char ** argv) {
+     testing t;
+ 
+@@ -952,6 +971,7 @@ int main(int argc, char ** argv) {
+     t.test("utf8",          test_utf8);
+     t.test("sse",           test_sse);
+     t.test("json_helpers",  test_json_helpers);
++    t.test("json_parse_error_no_echo", test_json_parse_error_no_echo);
+     t.test("lora_helpers",  test_lora_helpers);
+     t.test("server_prompt_reuse", test_server_prompt_reuse);
+     t.test("server_pipe",   test_server_pipe);

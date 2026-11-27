@@ -16,23 +16,10 @@ excluding bots, dependency bumps, and org members. Measured 2026-11-16.
 ## Rejected
 
 - `immich-app/immich` — bans LLM-written PRs.
-- `PostHog/posthog` — fork PRs cannot merge directly (co-author credit only).
-  Live 2026-11-18: all five `good first issue` dead, every fresh bug pre-researched
-  by the `self-driving` bot and mostly PR-claimed within a day; satellite
-  `posthog-js` bugs also claimed. Evidence: `targets/research-log.md` §2026-11-18.
+- `PostHog/posthog` — fork PRs cannot merge directly.
 - `mistralai/mistral-vibe` — no community PRs.
-- `shadcn-ui/ui` 1477h, `nuxt/nuxt` 472h — too slow to be worth the ramp.
-- `radix-ui/primitives` — 0 community merges in 30d to 2026-11-18, last `main`
-  commit 2026-10-14, 156 open PRs; ~1194h median over 60–90d. The old 828h
-  figure is not reproducible from primary data. Evidence:
-  `docs/research/2026-11-18-radix-primitives-target-check.md`.
-- `mui/material-ui` — 168.7h median in 30d to 2026-11-18 (189.8h substantive),
-  15% of substantive PRs under 24h, 21 CI checks, stale bot, 0 open
-  `good first issue`. The old 139h figure is superseded. Evidence:
-  `docs/research/2026-11-18-mui-material-ui-target-check.md`.
-- `carbon-design-system/carbon` — 130.8h median in 30d to 2026-11-18, 17%
-  under 24h; DCO plus 2 developer and 1 design approval on visual changes.
-  Evidence: `docs/research/2026-11-18-carbon-target-check.md`.
+- `shadcn-ui/ui` 1477h, `radix-ui/primitives` 828h, `nuxt/nuxt` 472h,
+  `mui/material-ui` 139h — too slow to be worth the ramp.
 - `facebookresearch` (org) — 104 stale `good first issue` issues, newest
   2025-07; faiss 1 and xformers 0 community merges in 30d; Meta CLA required.
   Evidence: `docs/research/2026-11-18-facebookresearch-org-check.md`.
@@ -51,3 +38,17 @@ WATCH (open lanes, verify CLA/CI first). Details and sources:
   2026-11-18, median 179h, three under 24h; no labeled starter issues. Google
   CLA plus an `AGENTS.md` ban on AI co-authors; unclaimed bugs #1981 and #1971.
   Evidence: `docs/research/2026-11-18-google-deepmind-org-check.md`.
+
+## Added 2026-11-26 — owner request
+
+- `Qiskit/qiskit` — CONTRIBUTOR FRIENDLY WITH GATES. Squash, 11.6d median,
+  mandatory CLA, full fork CI, reno notes, AI disclosure template.
+  "It is forbidden to allow an agent to post any content autonomously to the
+  Qiskit repository" — owner submits. Pick #17459. Conventions:
+  `docs/qiskit-pr-conventions.md`.
+- `FreeCAD/FreeCAD` — SLOW, DISCLOSED-AI ALLOWED. Mixed merge method, 21.7d
+  median, no CLA/DCO, mandatory `Assisted-by:` trailers, required macOS/Windows
+  CI gated behind maintainer `Approved:` labels. AI policy requires human
+  presentation. Pick #34572. Conventions: `docs/freecad-pr-conventions.md`.
+- Both: local build blocked at 886 MiB free (started at 3.4 GiB). Evidence:
+  `docs/research/2026-11-26-freecad-qiskit-preflight.md`.

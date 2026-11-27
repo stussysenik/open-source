@@ -1,0 +1,20 @@
+--- a/qiskit/transpiler/coupling.py
++++ b/qiskit/transpiler/coupling.py
+@@ -244,8 +244,17 @@
+     def make_symmetric(self):
+         """
+         Convert uni-directional edges into bi-directional.
++
++        The edges are returned in sorted order, independent of the process hash seed.
+         """
+         self.graph.make_symmetric()
++        # rustworkx appends the reverse edges in a hash-dependent order.
++        graph = rx.PyDiGraph(multigraph=False)
++        graph.add_nodes_from(list(self.graph.nodes()))
++        graph.add_edges_from(
++            sorted(self.graph.weighted_edge_list(), key=lambda edge: edge[:2])
++        )
++        self.graph = graph
+         self._dist_matrix = None  # invalidate
+         self._is_symmetric = None  # invalidate
+ 

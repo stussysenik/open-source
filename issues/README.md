@@ -8,23 +8,12 @@ rows re-verified 2026-11-18 via `gh pr view`; all other repos remain at the
 2026-11-17 check. Records moved into per-repo folders 2026-11-17 (argent moved
 the same day); pre-move paths in `JOURNAL.md` are historical.
 
-## strands-agents/harness-sdk
-
-| Issue | State (2026-11-24) | PR | Record |
-|---|---|---|---|
-| [#6321](https://github.com/strands-agents/harness-sdk/issues/6321) | open; fixed locally, publish held on owner yes | — | [harness-sdk/harness-sdk-6321.md](harness-sdk/harness-sdk-6321.md) |
-| [#6334](https://github.com/strands-agents/harness-sdk/issues/6334) | open; competing claimant `ishtiaq-ahmed-dev`, surface before publishing | — | no record yet |
-
-Mined conventions: `docs/harness-sdk-conventions.md`; evidence:
-`docs/research/2026-11-24-harness-sdk-merged-prs.md`.
-
 ## ParadevAI/Paradev
 
 | Issue | State (Paradev rows 2026-11-18) | PR | Record |
 |---|---|---|---|
-| [#6698](https://github.com/ParadevAI/Paradev/issues/6698) | issue open; PR #9887 still OPEN/unmerged (superseded by merged #10133 2026-11-22), no human review | [#9887](https://github.com/ParadevAI/Paradev/pull/9887) | [paradev/paradev-6698.md](paradev/paradev-6698.md) |
-| [#9288](https://github.com/ParadevAI/Paradev/issues/9288) | issue open; PR #9888 still OPEN/unmerged (superseded by merged #10133 2026-11-22), no human review, complementary to #6698 | [#9888](https://github.com/ParadevAI/Paradev/pull/9888) | [paradev/paradev-9288.md](paradev/paradev-9288.md) |
-| #6698 / #9288 | maintainer PR #10133 MERGED 2026-11-22 over #9887/#9888; credit by name, code not used | [#10133](https://github.com/ParadevAI/Paradev/pull/10133) | [paradev/paradev-10133.md](paradev/paradev-10133.md) |
+| [#6698](https://github.com/ParadevAI/Paradev/issues/6698) | issue open; PR #9887 OPEN, not draft, `BLOCKED`/`REVIEW_REQUIRED`, head `5dc64843`, no human review, maintainer edits on | [#9887](https://github.com/ParadevAI/Paradev/pull/9887) | [paradev/paradev-6698.md](paradev/paradev-6698.md) |
+| [#9288](https://github.com/ParadevAI/Paradev/issues/9288) | issue open; PR #9888 OPEN, not draft, `BLOCKED`/`REVIEW_REQUIRED`, head `3896a3a5`, no human review, maintainer edits on, complementary to #6698 | [#9888](https://github.com/ParadevAI/Paradev/pull/9888) | [paradev/paradev-9288.md](paradev/paradev-9288.md) |
 | [#8930](https://github.com/ParadevAI/Paradev/issues/8930) | open; claimed by sharmis-tp 2026-11-04, no PR yet | — | [paradev/paradev-8930.md](paradev/paradev-8930.md) |
 | [#9039](https://github.com/ParadevAI/Paradev/issues/9039) | open; open PR #9130 fixes it; #9052 removes the setting | [#9130](https://github.com/ParadevAI/Paradev/pull/9130) (not ours) | [paradev/paradev-9039.md](paradev/paradev-9039.md) |
 | [#9683](https://github.com/ParadevAI/Paradev/issues/9683) | open; open PR #9850 fixes it | [#9850](https://github.com/ParadevAI/Paradev/pull/9850) (not ours) | [paradev/paradev-9683.md](paradev/paradev-9683.md) |
@@ -32,7 +21,7 @@ Mined conventions: `docs/harness-sdk-conventions.md`; evidence:
 | [#4987](https://github.com/ParadevAI/Paradev/issues/4987) | open; blocked | [#9489](https://github.com/ParadevAI/Paradev/pull/9489) (not ours, fixes it) | [paradev/paradev-4987-blocked.md](paradev/paradev-4987-blocked.md) |
 | [#9669](https://github.com/ParadevAI/Paradev/issues/9669) | open, deferred | — | no record yet |
 
-Our published PRs: #6698 → [#9887](https://github.com/ParadevAI/Paradev/pull/9887), #9288 → [#9888](https://github.com/ParadevAI/Paradev/pull/9888), both 2026-11-17 and both still open/unmerged at 2026-11-22 — superseded by maintainer PR [#10133](https://github.com/ParadevAI/Paradev/pull/10133) merged 2026-11-22 (analysis: [paradev-10133.md](paradev/paradev-10133.md)). #9271 → [#9821](https://github.com/ParadevAI/Paradev/pull/9821) was closed unmerged 2026-11-18. Still local: #8930 `fa620737e`. Duplicates, do not publish: `eca8284c0` (#9039) and `b47c70fbc` (#9683). PR body drafts live inside each record.
+Our published PRs: #6698 → [#9887](https://github.com/ParadevAI/Paradev/pull/9887), #9288 → [#9888](https://github.com/ParadevAI/Paradev/pull/9888), both 2026-11-17 and both still open/unmerged at 2026-11-18. #9271 → [#9821](https://github.com/ParadevAI/Paradev/pull/9821) was closed unmerged 2026-11-18. Still local: #8930 `fa620737e`. Duplicates, do not publish: `eca8284c0` (#9039) and `b47c70fbc` (#9683). PR body drafts live inside each record.
 
 ## payloadcms/payload
 
@@ -70,28 +59,31 @@ Related: [#2521](https://github.com/software-mansion/TypeGPU/issues/2521)
 [#3302](https://github.com/software-mansion/TypeGPU/pull/3302) (maintainer-closed),
 [#3323](https://github.com/software-mansion/TypeGPU/pull/3323) (author-closed).
 
-## pmndrs/koota
+## software-mansion/cairols
 
-| Issue | State (2026-11-22) | PR | Record |
+| Issue | State (2026-11-26) | PR | Record |
 |---|---|---|---|
-| [#324](https://github.com/pmndrs/koota/issues/324) | published 2026-11-22 as [PR #368](https://github.com/pmndrs/koota/pull/368) (OPEN, MERGEABLE, base `canary`) | — | [koota/koota-324.md](koota/koota-324.md) |
+| [#1427](https://github.com/software-mansion/cairols/issues/1427) | issue open; PR #1452 MERGED 2026-11-20; cairols-only slice | [#1452](https://github.com/software-mansion/cairols/pull/1452) (ours) | [cairols/cairols-1427.md](cairols/cairols-1427.md) |
 
-Fix: `Or(A, B)` was ANDed across bitmask generations, degrading to `A, B` after
-~32 traits; three query paths now accumulate the Or hit across groups. RED→GREEN,
-full gates exit 0. Runner-up #362 not chosen. PR conventions not yet mined —
-first task on publishing authorization.
+## software-mansion/starknet.py
 
-## software-mansion (unoccupied sweep, published 2026-11-20)
-
-| Issue | State (2026-11-20) | PR | Record |
+| Issue | State (2026-11-26) | PR | Record |
 |---|---|---|---|
-| [#4703](https://github.com/software-mansion/react-native-gesture-handler/issues/4703) | open; docs fix | [#4705](https://github.com/software-mansion/react-native-gesture-handler/pull/4705) (ours; open on `main`, `0448babc`) | [react-native-gesture-handler/react-native-gesture-handler-4703.md](react-native-gesture-handler/react-native-gesture-handler-4703.md) |
-| [#1738](https://github.com/software-mansion/starknet.py/issues/1738) | open; maintainer-requested typo CI | [#1756](https://github.com/software-mansion/starknet.py/pull/1756) (ours; open on `development`, `892bf089`) | [starknet.py/starknet.py-1738.md](starknet.py/starknet.py-1738.md) |
-| [#1208](https://github.com/software-mansion/enriched-markdown/issues/1208) | open; Android state bug | [#1219](https://github.com/software-mansion/enriched-markdown/pull/1219) (ours; open on `main`, `aa9238c4`) | [enriched-markdown/enriched-markdown-1208.md](enriched-markdown/enriched-markdown-1208.md) |
-| [#1217](https://github.com/software-mansion/enriched-markdown/issues/1217) | open; SwiftPM CI gap | [#1221](https://github.com/software-mansion/enriched-markdown/pull/1221) (ours; open on `main`, `da8297d`) | [enriched-markdown/enriched-markdown-1217.md](enriched-markdown/enriched-markdown-1217.md) |
+| [#1736](https://github.com/software-mansion/starknet.py/issues/1736) | PR #1755 MERGED 2026-11-23 | [#1755](https://github.com/software-mansion/starknet.py/pull/1755) (ours) | [starknet-py/starknet-py-1736.md](starknet-py/starknet-py-1736.md) |
+| [#1737](https://github.com/software-mansion/starknet.py/issues/1737) | PR #1761 OPEN, MERGEABLE, head `3630689`, base `development` | [#1761](https://github.com/software-mansion/starknet.py/pull/1761) (ours) | [starknet-py/starknet-py-1737.md](starknet-py/starknet-py-1737.md) |
 
-Selected from `docs/research/2026-11-20-software-mansion-unoccupied.md`. Dropped:
-[#1216](https://github.com/software-mansion/enriched-markdown/issues/1216) — invalid on current `main` (hand-written JNI stub removed 2026-10-22), no PR; evidence in the #1208 record. No review replies on any of the three PRs.
+## software-mansion/agentic-engineering
+
+| Issue | State (2026-11-18) | PR | Record |
+|---|---|---|---|
+| [#48](https://github.com/software-mansion/agentic-engineering/issues/48) | issue open; PR #49 OPEN, MERGEABLE, `REVIEW_REQUIRED`, head `b94321e6cf`, no CI workflows on fork | [#49](https://github.com/software-mansion/agentic-engineering/pull/49) (ours) | [agentic-engineering/agentic-engineering-48.md](agentic-engineering/agentic-engineering-48.md) |
+
+## software-mansion/starknet-jvm
+
+| Issue | State (2026-11-26) | PR | Record |
+|---|---|---|---|
+| [#652](https://github.com/software-mansion/starknet-jvm/issues/652) | PR #658 MERGED 2026-11-23 | [#658](https://github.com/software-mansion/starknet-jvm/pull/658) (ours) | [starknet-jvm/starknet-jvm-652.md](starknet-jvm/starknet-jvm-652.md) |
+| [#648](https://github.com/software-mansion/starknet-jvm/issues/648) | PR #661 OPEN, MERGEABLE, head `5dc14ef`, base `main` | [#661](https://github.com/software-mansion/starknet-jvm/pull/661) (ours) | [starknet-jvm/starknet-jvm-648.md](starknet-jvm/starknet-jvm-648.md) |
 
 ## nexu-io/open-design
 
@@ -118,56 +110,20 @@ Selected from `docs/research/2026-11-20-software-mansion-unoccupied.md`. Dropped
 | Issue | State (2026-11-18) | PR | Record |
 |---|---|---|---|
 | [#59630](https://github.com/ant-design/ant-design/issues/59630) | open, 5 comments, maintainer-agreed `off` default, zero open PR refs at push | [#59906](https://github.com/ant-design/ant-design/pull/59906) (ours; OPEN, base `feature`, MERGEABLE, un-merged) | [ant-design/ant-design-59630.md](ant-design/ant-design-59630.md) |
-| [#59841](https://github.com/ant-design/ant-design/issues/59841) | open, 1 comment, unclaimed; smallest candidate in triage | [#59980](https://github.com/ant-design/ant-design/pull/59980) (ours; OPEN, base `master`, MERGEABLE, un-merged) | [ant-design/ant-design-59841.md](ant-design/ant-design-59841.md) |
-| [#48884](https://github.com/ant-design/ant-design/issues/48884) | open, 9 comments, last updated 2025-05-09, no linked PR | [#59981](https://github.com/ant-design/ant-design/pull/59981) (ours; OPEN, base `master`, MERGEABLE, un-merged) | [ant-design/ant-design-48884.md](ant-design/ant-design-48884.md) |
 
-## penpot/penpot
+## ggml-org/llama.cpp
 
-| Issue | State (2026-11-19) | PR | Record |
+| Issue | State (2026-11-18) | PR | Record |
 |---|---|---|---|
-| [#13134](https://github.com/penpot/penpot/issues/13134) | open, `needs triage`, no milestone, 0 comments; fix committed and pushed to fork `issue-13134` @ `0ed616d`, PR not published (milestone gates block) | — | [penpot/penpot-13134.md](penpot/penpot-13134.md) |
+| [#32401](https://github.com/ggml-org/llama.cpp/issues/32401) | open; local fix on `fix/iq3-s-zero-subblock`, RED->GREEN and all gates green, no commit/push/PR | — | [llama-cpp/llama-cpp-32401.md](llama-cpp/llama-cpp-32401.md) |
+| [#32335](https://github.com/ggml-org/llama.cpp/issues/32335) | open; local fix in worktree `~/Desktop/llama.cpp-json`, branch `fix/json-parse-error-no-echo`, RED->GREEN and server suite green, no commit/push/PR | — | [llama-cpp/llama-cpp-32335.md](llama-cpp/llama-cpp-32335.md) |
 
-Fix: `ErrorResponse` type marks explicit plugin failures with `isError: true`.
-Regression 14→15, full server suite 130/0, fmt/build/types clean, commit validators 7/7.
-PR body draft in the record; publishing waits on a maintainer milestone + owner yes.
+## ml-explore/mlx
 
-## oxcaml/oxcaml
-
-| Issue | State (2026-11-19) | PR | Record |
+| Issue | State (2026-11-18) | PR | Record |
 |---|---|---|---|
-| [#8111](https://github.com/oxcaml/oxcaml/issues/8111) | open, maintainer-written, 1 comment, labels `flambda2` + `dwarf and debugging`; PR #8185 open on `main`, MERGEABLE, closes the issue | [#8185](https://github.com/oxcaml/oxcaml/pull/8185) | [oxcaml/8111.md](oxcaml/8111.md) |
-
-Fix: flambda2 `create_switch` normalises debuginfo on the dedup key when
-debugging does not take precedence, so identical raise arms from two source
-locations merge. Harness RED→GREEN, two fexpr-dump tests, full flambda2 suite
-209 passed / 0 failed. PR opened after owner authorization; conventions in
-`docs/oxcaml-pr-conventions.md`.
-
-## langfuse/langfuse-python and langfuse/langfuse
-
-| Issue | State (2026-11-19) | PR | Record |
-|---|---|---|---|
-| self-found: `auto_decorate_methods_with` unwraps staticmethods | PR #2141 OPEN, MERGEABLE, un-merged; head `stussysenik/langfuse-python`, no issue (repo blocks non-collaborator issue creation) | [#2141](https://github.com/langfuse/langfuse-python/pull/2141) | [langfuse/langfuse-python-staticmethod-auto-decorate.md](langfuse/langfuse-python-staticmethod-auto-decorate.md) |
-| self-found: `PromptCache.invalidate` evicts name-prefixed prompts | PR #2142 OPEN, MERGEABLE, un-merged, `verified: true`; head `fix/prompt-cache-invalidate-prefix` @ `cc5d5f5` pushed and read back; no issue (repo blocks non-collaborator issue creation) | [#2142](https://github.com/langfuse/langfuse-python/pull/2142) | [langfuse/langfuse-python-prompt-cache-invalidate-prefix.md](langfuse/langfuse-python-prompt-cache-invalidate-prefix.md) |
-| [#20449](https://github.com/langfuse/langfuse/issues/20449) | PR open, MERGEABLE, un-merged; awaits maintainer click | [#20456](https://github.com/langfuse/langfuse/pull/20456) | [langfuse/langfuse-20449.md](langfuse/langfuse-20449.md) |
-
-## pydantic/logfire
-
-| Issue | State (2026-11-19) | PR | Record |
-|---|---|---|---|
-| self-found: `truncate()` returns `length+1` | PR #2837 OPEN, MERGEABLE, un-merged; head `stussysenik/logfire` | [#2837](https://github.com/pydantic/logfire/pull/2837) | [logfire/logfire-db-statement-summary-max-length.md](logfire/logfire-db-statement-summary-max-length.md) |
-| self-found: `truncate_sequence` overflows for short limits | local commit `e856aa0` on `fix/truncate-sequence-short-limit`, NOT pushed; no issue filed | — | [logfire/logfire-truncate-sequence-short-limit.md](logfire/logfire-truncate-sequence-short-limit.md) |
-
-## vuejs/core
-
-| Issue | State (2026-11-22) | PR | Record |
-|---|---|---|---|
-| [#16402](https://github.com/vuejs/core/issues/16402) | published 2026-11-22 as [PR #16405](https://github.com/vuejs/core/pull/16405) (OPEN, MERGEABLE, base `main`, head `b1ce11f6`) | [#16405](https://github.com/vuejs/core/pull/16405) | [vuejs-core/vuejs-core-16402.md](vuejs-core/vuejs-core-16402.md) |
-
-Fix: tokenizer closed dynamic directive arguments at the first `]`, truncating
-nested bracket expressions; a bracket-depth counter keeps the state until the
-matching close. RED→GREEN, full suite 4302 passed / 6 skipped, check/lint clean.
-Commit `b1ce11f6`, GitHub `verified: true`. No issue comment or review reply.
+| [#4905](https://github.com/ml-explore/mlx/issues/4905) | open; local fix on `fix/argmax-argmin-0d-keepdims`, uncommitted, no push/PR; claim CLEAR | — | [mlx/mlx-4905.md](mlx/mlx-4905.md) |
+| [#4800](https://github.com/ml-explore/mlx/issues/4800) | open; local fix saved as a patch for `fix/qqmm-nvfp4-cpu-global-scale`, uncommitted, no push/PR; claim CLEAR | — | [mlx/mlx-4800.md](mlx/mlx-4800.md) |
 
 ## PR body drafts
 
@@ -190,6 +146,23 @@ fast path; each record keeps its own dated log.
 Every record carries a lifecycle checklist pointer to
 [CHECKLIST.md](CHECKLIST.md), the single home of the triage → fix → gates →
 publish → review → close contract and the per-repo gate quick reference.
+
+## Qiskit/qiskit
+
+| Issue | State (2026-11-26) | PR | Record |
+|---|---|---|---|
+| [#17459](https://github.com/Qiskit/qiskit/issues/17459) | patched locally; RED 1 → GREEN 0; no PR — agent posting forbidden by CONTRIBUTING.md | — | [qiskit/qiskit-17459.md](qiskit/qiskit-17459.md) |
+
+## FreeCAD/FreeCAD
+
+| Issue | State (2026-11-26) | PR | Record |
+|---|---|---|---|
+| [#34572](https://github.com/FreeCAD/FreeCAD/issues/34572) | PR #34633 OPEN, MERGEABLE, head `9e7f707`, unsigned, responsibility checkbox unchecked | [#34633](https://github.com/FreeCAD/FreeCAD/pull/34633) (ours) | [freecad/freecad-34572.md](freecad/freecad-34572.md) |
+| [#34416](https://github.com/FreeCAD/FreeCAD/issues/34416) | PR #34634 OPEN, MERGEABLE, head `e7af1c6`, responsibility checkbox unchecked | [#34634](https://github.com/FreeCAD/FreeCAD/pull/34634) (ours) | [freecad/freecad-34416.md](freecad/freecad-34416.md) |
+| [#34384](https://github.com/FreeCAD/FreeCAD/issues/34384) | PR #34635 OPEN, MERGEABLE, head `99fce41`, responsibility checkbox unchecked | [#34635](https://github.com/FreeCAD/FreeCAD/pull/34635) (ours) | [freecad/freecad-34384.md](freecad/freecad-34384.md) |
+| [#34607](https://github.com/FreeCAD/FreeCAD/issues/34607) | PR #34636 OPEN, MERGEABLE, head `d6f48a7`, responsibility checkbox unchecked | [#34636](https://github.com/FreeCAD/FreeCAD/pull/34636) (ours) | [freecad/freecad-34607.md](freecad/freecad-34607.md) |
+| [#34383](https://github.com/FreeCAD/FreeCAD/issues/34383) | PR #34637 OPEN, MERGEABLE, head `7f68781`, responsibility checkbox unchecked | [#34637](https://github.com/FreeCAD/FreeCAD/pull/34637) (ours) | [freecad/freecad-34383.md](freecad/freecad-34383.md) |
+| [#33978](https://github.com/FreeCAD/FreeCAD/issues/33978) | PR #34638 OPEN, MERGEABLE, head `b1a744d`, responsibility checkbox unchecked | [#34638](https://github.com/FreeCAD/FreeCAD/pull/34638) (ours) | [freecad/freecad-33978.md](freecad/freecad-33978.md) |
 
 ## software-mansion/react-native-svg
 

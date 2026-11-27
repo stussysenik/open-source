@@ -43,6 +43,8 @@ is to earn the *next* merge, not just this one.
    CONTRIBUTING, LICENSE, Security policy) is the first-contact read.
    Labels like `good first issue` / `help wanted` are the on-ramp —
    unlabeled work gets asked in-issue first (GitHub docs; opensource.guide).
+6. Check for a related open PR before code (§12) and again before the push.
+   Issue-timeline links and keyword search are hints, not the check.
 
 ## 3. Landing in an unfamiliar repo (first hour)
 
@@ -173,3 +175,50 @@ walking. Exceeding twice → pick a different target; record why.
   over AI slop).
 - Forking without reading (PRs opened before CONTRIBUTING, closed by CLA or
   Danger without anyone reading the code).
+
+## 12. Related-open-PR check (before any push)
+
+Default posture: code-ready local work is published, not parked. The only
+automatic stop is a related open PR. The owner still authorizes every push
+and PR creation; a parked branch must name the blocker that parks it.
+
+Run the check twice — at triage and again immediately before the push. The
+second run is the one that counts: #9683 was clear until an upstream PR
+landed hours later
+(`docs/research/2026-11-17-paradev-9850-9130-learning.md:117`).
+
+1. Full set, paginated. A 30-result keyword search is not a check.
+   `gh api "repos/O/R/pulls?state=open&per_page=100" --paginate
+    --jq '.[] | "#\(.number)\t\(.title)\t\(.body)"'`
+   Paradev carried 739 open PRs; one API page sees 30.
+
+2. Primary source: the title/body reference map over every open PR.
+   Extract `#<number>` and full `.../issues/<number>` links; map issue →
+   PR. Paradev #4987 was missed by the issue timeline's `cross-referenced`
+   events; the map found #9489
+   (`issues/paradev/paradev-4987-blocked.md:21-26`).
+
+3. Secondary scan, trigger only. Search distinctive identifiers from our
+   diff — file paths, function names, exact error strings — in open PR
+   titles/bodies with `gh search prs --repo O/R --state open`. A hit means
+   open and read that PR. Keyword silence is not proof of no duplicate.
+
+4. Read every candidate. Check state, `draft`, head SHA, `updated_at`,
+   `gh pr diff`, and reviews. Same root cause or same function → DUPLICATE.
+   Same issue, different symptom → RELATED-DIFFERENT, publish with a
+   one-line note. Draft PRs still reserve the work; a stale draft is a
+   judgment call, not a free pass.
+
+5. A claim is not a PR. An issue comment like "I'm working on this" is a
+   soft blocker: name it and decide. Never publish over an active
+   maintainer claim by silence. A non-maintainer claim with no PR and no
+   activity is evidence, not a veto.
+
+6. Verdict in the issue record, with timestamp and the exact command:
+   CLEAR — name the strongest contrary candidate and why it differs.
+   DUPLICATE — do not push; keep the branch as reference; reconsider only
+   if the PR closes without merge and the issue is still open.
+   RELATED-DIFFERENT — publish; mention the other PR in the body.
+
+7. After publishing, recheck at review time. A PR that appears later does
+   not earn a second PR from us — reply in the existing thread.
