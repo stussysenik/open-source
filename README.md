@@ -1,40 +1,26 @@
 # open-source
 
-Campaign repo for open-source contribution work: target selection, issue triage,
-PR log, and evidence.
+Evidence repository for open-source contributions: target shortlist, per-repo conventions, issue records and PR proof.
 
-The global mandate lives in `~/Desktop/ULTIMATE.md/ULTIMATE.md`. This repo
-carries deltas only.
+**Reviewed 2026-11-27** · 2026-11-16 → 2026-11-26 · 202 commits
 
-## Layout
+- **What it is** — Markdown campaign board with one ledger (`DOCS.md`), an append-only journal and a record per upstream issue.
+- **Focus** — Make contribution quality compound: mine merged PRs before writing code, then keep the proof reviewable.
+- **Learning outcome** — Pick a target, read its PR conventions, reproduce a bug RED→GREEN and leave a dated record.
+- **Innovation** — Roughly 30 recent merged community PRs are treated as the spec; `docs/<repo>-pr-conventions.md` encodes gates and reviewer reflexes for targets from llama.cpp to FreeCAD and Qiskit.
+- **Build** — 10 days, 202 commits
 
-- `DOCS.md` — Active board and Tasks ledger
-- `JOURNAL.md` — why decisions were made, append-only
-- `LEARNING.md` — the learning log, append-only
-- `AGENTS.md` — rules for this repo
-- `docs/process.md` — how work is verified and reviewed
-- `docs/paradev-conventions.md` — upstream Paradev issue/PR/CLA/check format
-- `docs/storybook-pr-conventions.md` — upstream Storybook PR body/template/check format
-- `docs/storybook-playbook.md` — one-page runbook from issue pick to maintainer reply
-- `docs/typegpu-pr-conventions.md` — upstream TypeGPU title/body/check/review standard
-- `docs/ant-design-pr-conventions.md` — upstream ant-design base/changelog/forbidden-path/CI rules
-- `docs/decisions/` — numbered ADRs, one decision per file
-- `docs/reviews/` — dated, reviewable problem briefs before code
-- `docs/mocks/` — one full treatment per open issue; `docs/mocks/README.md` indexes all 13
-- `docs/problem-solution.md` — dated campaign context and progress
-- `docs/structure.md` — current layout and the multi-project shape
-- `issues/` — one record per issue, sorted into a per-repo folder (`paradev/`,
-  `storybook/`, `typegpu/`, `open-design/`, `argent/`), with `README.md`
-  as the link-only rundown per repo
-- `notes/` — owner-written markdown, hands-off
-- `targets/shortlist.md` — selected and rejected repos
-- `targets/issues.md` — concrete first issues
-- `targets/merge-speed.csv` — 76 measured repos, raw data
-- `targets/matrix.md` — blank scoring matrix to fill in
-- `targets/research-log.md` — method and policy findings
-- `tasks/lessons.md` — corrections, read at session start
+## Screenshots / evidence
 
-## Work model
+![Before](issues/agentic-engineering/agentic-48-before.png)
+![After](issues/agentic-engineering/agentic-48-after.png)
 
-One clone per target fork. A worktree is only for a second in-flight PR in the
-same fork.
+Before/after pair committed for issue agentic-48 — the only captured visual evidence here.
+
+## Run
+
+No runnable surface — markdown campaign repo, not an app.
+
+## Details
+
+`targets/merge-speed.csv` measures 76 repos; `notes/` is owner-written and hands-off. `DOCS.md`, `JOURNAL.md` and `LEARNING.md` are shared with live agents, so stage by explicit path.
