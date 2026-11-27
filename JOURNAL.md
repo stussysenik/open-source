@@ -1209,3 +1209,4 @@ marking the old one superseded.
 
 - Rewrote README.md as an engineering-portfolio showcase from the prior README, AGENTS.md and git history
 - Evidence: issues/agentic-engineering/agentic-48-before.png and agentic-48-after.png (both existing)
+2026-11-27 — desktop sync: local work pushed to remote; tip verified against remote ref
