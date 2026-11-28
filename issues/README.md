@@ -110,6 +110,7 @@ Related: [#2521](https://github.com/software-mansion/TypeGPU/issues/2521)
 | Issue | State (2026-11-18) | PR | Record |
 |---|---|---|---|
 | [#59630](https://github.com/ant-design/ant-design/issues/59630) | open, 5 comments, maintainer-agreed `off` default, zero open PR refs at push | [#59906](https://github.com/ant-design/ant-design/pull/59906) (ours; OPEN, base `feature`, MERGEABLE, un-merged) | [ant-design/ant-design-59630.md](ant-design/ant-design-59630.md) |
+| [#59805](https://github.com/ant-design/ant-design/issues/59805) | open; maintainer sent the same fix upstream; open upstream PR `react-slick#127` | — (SKIPPED; closed antd #59806 was the same fix) | [ant-design/ant-design-59805.md](ant-design/ant-design-59805.md) |
 
 ## ggml-org/llama.cpp
 

@@ -1210,3 +1210,4 @@ marking the old one superseded.
 - Rewrote README.md as an engineering-portfolio showcase from the prior README, AGENTS.md and git history
 - Evidence: issues/agentic-engineering/agentic-48-before.png and agentic-48-after.png (both existing)
 2026-11-27 — desktop sync: local work pushed to remote; tip verified against remote ref
+- 2026-11-28 — ant-design #59805: built an antd-local `inert` sync fix for hidden Carousel slides (RED focused test → GREEN, 5 suites / 436 tests, tsc + eslint + biome clean), then stopped at prior art — closed antd #59806 carried the identical fix and maintainer QDyanbing directed it upstream, with open `react-slick#127` already on the job. The target-only PR snapshot missed both cross-repo timeline refs. Fix reverted, branch deleted, no PR, no issue comment. Generalised into `ULTIMATE.md` §16 `antd-prior-art`. Record: `issues/ant-design/ant-design-59805.md`.

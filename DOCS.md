@@ -248,6 +248,12 @@
   maintainer buy-in, #59842 (`cssVar.key` host-only), needs an upstream
   `@ant-design/cssinjs` selector change plus a version bump — not a fast PR. Conventions from the 30-PR mine at `docs/ant-design-pr-conventions.md`.
 
+- ant-design #59805 screened out 2026-11-28: local antd `inert` fix built and
+  verified but abandoned — closed #59806 carried the same fix and a maintainer
+  directed it upstream, with open `react-slick#127` already owning it. The
+  target-only PR snapshot missed both cross-repo timeline refs. Lesson recorded
+  in `ULTIMATE.md` §16 `antd-prior-art`. Record: `issues/ant-design/ant-design-59805.md`.
+
 - Sweep PAUSED 2026-11-18 at owner request. 8 payload PRs shipped, all open/unmerged:
   #19695, #19696, #19698–#19703. Evaluated and skipped: #17775 (maintainer design
   question, needs a Next 16 runtime build), #19189 (already fixed on 3.x HEAD by
@@ -733,3 +739,4 @@
 - 2026-11-18 — cairols #1427: delete four CI lines, regenerate `actions.lock`, GREEN, YAML and cargo gates. [x] — commit `55e8845`.
 - 2026-11-18 — cairols #1427: fork, push, open PR #1452, add @Arcticae nudge. [x] — PR MERGEABLE, REVIEW_REQUIRED.
 - 2026-11-18 — Compare OpenCV, Expo, Angular, Flutter and google/heir on AI-agent merge probability, read each repo's AI rules and record the human intervention split. [x] — `docs/research/2026-11-18-oss-focus-ai-merge-decision.md`.
+- 2026-11-28 — ant-design #59805: screened out before publish; closed PR #59806 carried the same inert fix and a maintainer "fix upstream" direction, with open upstream `react-slick#127`. Local fix reverted, branch deleted, no PR. [x] — `issues/ant-design/ant-design-59805.md`
